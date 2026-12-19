@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<title>SecretLink — Kirish</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Pinyon+Script&display=swap">
+<style>
+body{margin:0}
+a{color:#642B3B}a:hover{color:#4A1F2B}
+.gr{background-image:url(/_blob/f4ea41cee98a193cb1ef9827d7cc91b8);background-size:320px}
+.b1{transition:background-color .2s,transform .2s}.b1:hover{background-color:#4E2130!important}.b1:active{transform:translateY(1px)}
+.b2{transition:background-color .2s}.b2:hover{background-color:rgba(41,37,34,.05)!important}
+.fld{transition:border-color .2s,box-shadow .2s}.fld:hover{border-color:rgba(41,37,34,.6)!important}.fld:focus{border-color:#642B3B!important;outline:none;box-shadow:0 0 0 3px rgba(100,43,59,.15)}
+.ln{text-decoration:none;background-image:linear-gradient(currentColor,currentColor);background-size:0 1px;background-repeat:no-repeat;background-position:0 100%;transition:background-size .3s}.ln:hover{background-size:100% 1px}
+:focus-visible{outline:2px solid #642B3B;outline-offset:3px}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+<div style="container-type: inline-size; min-height: 100vh; display: flex; flex-wrap: wrap; background-color: #F5F0E7; color: #292522; font-family: 'DM Sans', 'Helvetica Neue', Arial, sans-serif">
+<aside class="gr" style="flex: 1 1 520px; background-color: #642B3B; color: #F5F0E7; padding: 48px clamp(24px, 5cqi, 72px); box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between; gap: 48px">
+<a href="Main.dc.html" style="color: #F5F0E7; text-decoration: none; font-family: 'Cormorant Garamond', Garamond, serif; font-size: 30px">Secret<em style="color: #D9C29A">Link</em></a>
+<div style="display: flex; flex-direction: column; gap: 40px; align-items: flex-start">
+<div style="width: min(420px, 100%); transform: rotate(-4deg); filter: drop-shadow(0 26px 30px rgba(0,0,0,.35))"><dc-import name="Envelope" paper="#F1EADF" liner="#642B3B" seal-color="#B49A70" monogram="S" hint-size="100%,280px"></dc-import></div>
+<p style="margin: 0; max-width: 440px; font-family: 'Cormorant Garamond', Garamond, serif; font-style: italic; font-size: 34px; line-height: 1.2">Ba’zi narsalar shunchalik qadrliki, oddiy xabarga sig‘maydi.</p>
+</div>
+<span style="font-size: 13px; color: rgba(245,240,231,.75)">Xatlaringiz odatiy holda maxfiy. Biz ularni hech qachon o‘qimaymiz va sotmaymiz.</span>
+</aside>
+
+<main style="flex: 999 1 480px; min-width: 0; display: flex; align-items: center; justify-content: center; padding: 56px clamp(24px, 5cqi, 72px); box-sizing: border-box">
+<div style="width: 100%; max-width: 420px; display: flex; flex-direction: column; gap: 28px">
+<div role="tablist" aria-label="Hisob" style="display: flex; gap: 28px; border-bottom: 1px solid rgba(41,37,34,.16)">
+<sc-for list="{{tabs}}" as="t" hint-placeholder-count="2"><button type="button" role="tab" aria-selected="{{t.sel}}" onClick="{{t.pick}}" style="{{t.style}}">{{t.label}}</button></sc-for>
+</div>
+<h1 style="margin: 0; font-family: 'Cormorant Garamond', Garamond, 'Times New Roman', serif; font-weight: 400; font-size: 52px; line-height: 1">{{title}}</h1>
+
+<sc-if value="{{done}}" hint-placeholder-val="{{ false }}">
+<div role="status" style="display: flex; flex-direction: column; gap: 16px; padding: 24px; border: 1px solid #2F5D46; background-color: #EEF2EC">
+<strong style="font-weight: 600; color: #2F5D46">Pochtangizni tekshiring.</strong>
+<span style="font-size: 15px; line-height: 1.6; color: #292522">{{email}} manziliga kirish havolasini yubordik. U bir marta ishlaydi va 15 daqiqada eskiradi.</span>
+<a href="D01-Archive.dc.html" class="ln" style="align-self: flex-start; color: #292522; font-weight: 500">Arxivingizga o‘tish&nbsp;&nbsp;→</a>
+</div>
+</sc-if>
+
+<sc-if value="{{notDone}}" hint-placeholder-val="{{ true }}">
+<form onSubmit="{{submit}}" novalidate style="display: flex; flex-direction: column; gap: 20px">
+<sc-if value="{{isRegister}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<label for="nm" style="font-size: 13px; font-weight: 500">Ismingiz <span style="font-weight: 400; color: #5E5650">— xatlar shu nom bilan imzolanadi</span></label>
+<input id="nm" class="fld" type="text" autocomplete="name" placeholder="Amir Karimov" style="min-height: 52px; padding: 0 16px; border: 1px solid rgba(41,37,34,.35); border-radius: 2px; background-color: #FBF8F2; font-family: inherit; font-size: 16px; color: #292522">
+</div>
+</sc-if>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<label for="em" style="font-size: 13px; font-weight: 500">Email</label>
+<input id="em" class="fld" type="email" autocomplete="email" value="{{email}}" onChange="{{setEmail}}" aria-invalid="{{invalid}}" aria-describedby="emErr" placeholder="siz@example.com" style="{{emailStyle}}">
+<sc-if value="{{hasError}}" hint-placeholder-val="{{ false }}"><span id="emErr" role="alert" style="font-size: 13px; color: #9B2C2C">{{error}}</span></sc-if>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; justify-content: space-between"><label for="pw" style="font-size: 13px; font-weight: 500">Parol</label><a href="#pw" class="ln" style="font-size: 13px; color: #5E5650">Unutdingizmi?</a></div>
+<div style="position: relative">
+<input id="pw" class="fld" type="{{pwType}}" autocomplete="current-password" placeholder="Kamida 10 ta belgi" style="width: 100%; box-sizing: border-box; min-height: 52px; padding: 0 64px 0 16px; border: 1px solid rgba(41,37,34,.35); border-radius: 2px; background-color: #FBF8F2; font-family: inherit; font-size: 16px; color: #292522">
+<button type="button" onClick="{{togglePw}}" aria-label="{{pwLabel}}" style="position: absolute; right: 4px; top: 4px; height: 44px; min-width: 56px; border: 0; background: transparent; font-family: inherit; font-size: 13px; color: #642B3B; cursor: pointer">{{pwBtn}}</button>
+</div>
+</div>
+<button type="submit" class="b1" aria-busy="{{loading}}" style="min-height: 54px; border: 0; border-radius: 2px; background-color: #642B3B; color: #F5F0E7; font-family: inherit; font-size: 15px; font-weight: 500; letter-spacing: .04em; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 12px">
+<sc-if value="{{isLoading}}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" style="width: 16px; height: 16px; border: 2px solid rgba(245,240,231,.35); border-top-color: #F5F0E7; border-radius: 50%; animation: spin .8s linear infinite"></span></sc-if>
+<span>{{cta}}</span>
+</button>
+</form>
+<div style="display: flex; align-items: center; gap: 14px; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: #5E5650"><span style="flex: 1; height: 1px; background-color: rgba(41,37,34,.16)"></span>yoki<span style="flex: 1; height: 1px; background-color: rgba(41,37,34,.16)"></span></div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+<button type="button" class="b2" style="min-height: 52px; border: 1px solid rgba(41,37,34,.35); border-radius: 2px; background-color: transparent; font-family: inherit; font-size: 14px; color: #292522; cursor: pointer">Google orqali davom etish</button>
+<button type="button" class="b2" style="min-height: 52px; border: 1px solid rgba(41,37,34,.35); border-radius: 2px; background-color: transparent; font-family: inherit; font-size: 14px; color: #292522; cursor: pointer">Apple orqali davom etish</button>
+</div>
+</sc-if>
+<p style="margin: 0; font-size: 13px; line-height: 1.6; color: #5E5650">Davom etib, shartlarimiz va maxfiylik siyosatiga rozilik bildirasiz. Xatni ochish uchun hech qachon hisob talab qilinmaydi.</p>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1000}}'>
+class Component extends DCLogic {
+renderVals() {
+const st = this.state || {};
+const mode = st.mode || 'signin';
+const email = st.email ?? '';
+const error = st.error || '';
+const loading = !!st.loading;
+const tab = (on) => 'min-height:48px;padding:0;border:0;background:transparent;font-family:inherit;font-size:15px;cursor:pointer;margin-bottom:-1px;border-bottom:2px solid ' + (on ? '#642B3B' : 'transparent') + ';color:' + (on ? '#292522' : '#5E5650') + ';font-weight:' + (on ? '500' : '400');
+const tabs = [['signin', 'Kirish'], ['register', 'Hisob ochish']].map(([id, label]) => ({ label, sel: String(id === mode), pick: () => this.setState({ mode: id, error: '' }), style: tab(id === mode) }));
+const submit = (e) => {
+if (e && e.preventDefault) e.preventDefault();
+if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { this.setState({ error: email ? 'Manzilda nimadir yetishmayapti — @ belgisidan keyingi qismni tekshiring.' : 'Xat yozadigan emailingizni kiriting.' }); return; }
+this.setState({ error: '', loading: true });
+setTimeout(() => this.setState({ loading: false, done: true }), 1200);
+};
+return {
+tabs, email, error, hasError: !!error, invalid: String(!!error), isRegister: mode === 'register',
+title: mode === 'register' ? 'Arxivingizni boshlang.' : 'Xush kelibsiz.',
+cta: loading ? 'Kirilmoqda…' : (mode === 'register' ? 'Hisob ochish' : 'Kirish'),
+loading: String(loading), isLoading: loading, done: !!st.done, notDone: !st.done,
+setEmail: (e) => this.setState({ email: e.target.value, error: '' }),
+emailStyle: 'min-height:52px;padding:0 16px;border-radius:2px;background-color:#FBF8F2;font-family:inherit;font-size:16px;color:#292522;border:1px solid ' + (error ? '#9B2C2C' : 'rgba(41,37,34,.35)'),
+submit, pwType: st.showPw ? 'text' : 'password', pwBtn: st.showPw ? 'Yashirish' : 'Ko‘rsatish', pwLabel: st.showPw ? 'Parolni yashirish' : 'Parolni ko‘rsatish', togglePw: () => this.setState({ showPw: !st.showPw })
+};
+}
+}
+</script>
+</body>
+</html>

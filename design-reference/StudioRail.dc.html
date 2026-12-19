@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<title>Studiya qadamlari</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Pinyon+Script&display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<nav aria-label="Xat bosqichlari" style="box-sizing: border-box; width: 100%; height: 100%; min-height: 640px; padding: 32px 24px 28px; background-color: #EFE8DD; border-right: 1px solid rgba(41,37,34,.14); font-family: 'DM Sans', 'Helvetica Neue', Arial, sans-serif; color: #292522; display: flex; flex-direction: column; gap: 28px">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<span style="font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: #6E5836">Qoralama</span>
+<span style="font-family: 'Cormorant Garamond', Garamond, serif; font-size: 26px; line-height: 1.1">{{title}}</span>
+</div>
+<ol style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 2px">
+<sc-for list="{{steps}}" as="s" hint-placeholder-count="10">
+<li><a href="{{s.href}}" aria-current="{{s.current}}" class="rail" style="{{s.style}}"><span style="{{s.numStyle}}">{{s.num}}</span><span style="flex: 1">{{s.label}}</span><sc-if value="{{s.done}}" hint-placeholder-val="{{ false }}"><svg width="14" height="14" viewBox="0 0 14 14" aria-label="bajarildi" role="img"><path d="M2 7.5 L5.5 11 L12 3.5" fill="none" stroke="#6E5836" stroke-width="1.6"></path></svg></sc-if></a></li>
+</sc-for>
+</ol>
+<div style="margin-top: auto; display: flex; flex-direction: column; gap: 14px; padding-top: 20px; border-top: 1px solid rgba(41,37,34,.14)">
+<span role="status" style="display: flex; align-items: center; gap: 8px; font-size: 13px; color: #5E5650"><span aria-hidden="true" style="width: 7px; height: 7px; border-radius: 50%; background-color: #2F5D46"></span>{{saved}}</span>
+<a href="D03-Drafts.dc.html" style="font-size: 14px; color: #292522; min-height: 44px; display: flex; align-items: center">Saqlash va chiqish</a>
+</div>
+</nav>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"step":{"editor":"int","min":1,"max":10,"default":3},"title":{"editor":"text","default":"Leylaga xat"},"saved":{"editor":"text","default":"Saqlandi · hozirgina"},"$preview":{"width":260,"height":900}}'>
+class Component extends DCLogic {
+renderVals() {
+const cur = this.props.step ?? 3;
+const defs = [['Munosabat', 'S01-Occasion'], ['Qabul qiluvchi', 'S02-Recipient'], ['Xat', 'S03-Letter'], ['Suratlar va media', 'S04-Media'], ['Qog‘oz va mum', 'S05-Theme'], ['Syurpriz', 'S06-Surprise'], ['Qulf va vaqt', 'S07-Privacy'], ['Ko‘rinish', 'S08-Preview'], ['Tekshirish va yuborish', 'S09-Review']];
+const steps = defs.map(([label, f], i) => {
+const n = i + 1;
+const isCur = n === cur;
+const done = n < cur;
+return {
+label, href: f + '.dc.html', num: String(n).padStart(2, '0'), done, current: isCur ? 'step' : 'false',
+style: 'display:flex;align-items:center;gap:14px;min-height:44px;padding:0 12px;border-radius:2px;text-decoration:none;font-size:14px;' + (isCur ? 'background-color:#F5F0E7;color:#642B3B;font-weight:500;box-shadow:0 1px 0 rgba(41,37,34,.08)' : done ? 'color:#292522' : 'color:#5E5650'),
+numStyle: 'font-family:Cormorant Garamond,Garamond,serif;font-size:17px;width:22px;' + (isCur ? 'color:#642B3B' : 'color:#6E5836')
+};
+});
+return { steps, title: this.props.title ?? 'Leylaga xat', saved: this.props.saved ?? 'Saqlandi · hozirgina' };
+}
+}
+</script>
+</body>
+</html>

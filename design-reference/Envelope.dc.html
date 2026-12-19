@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<title>Konvert</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Pinyon+Script&display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="position: relative; width: 100%; container-type: inline-size; font-family: 'DM Sans', 'Helvetica Neue', Arial, sans-serif; color: #292522">
+<sc-if value="{{closed}}" hint-placeholder-val="{{ true }}">
+<div style="position: relative; width: 100%; aspect-ratio: 3 / 2">
+<svg viewBox="0 0 600 400" width="100%" height="100%" role="img" aria-label="{{label}}" style="display: block">
+<rect x="0" y="0" width="600" height="400" fill="{{paper}}"></rect>
+<path d="M0,0 L0,400 L282,214 Z" fill="#000000" fill-opacity="0.045"></path>
+<path d="M600,0 L600,400 L318,214 Z" fill="#000000" fill-opacity="0.045"></path>
+<path d="M0,400 L300,190 L600,400 Z" fill="#FFFFFF" fill-opacity="0.05" stroke="#292522" stroke-opacity="0.12" stroke-width="1"></path>
+<path d="M0,4 L600,4 L320,246 Q300,262 280,246 Z" fill="#000000" fill-opacity="0.08"></path>
+<path d="M0,0 L600,0 L318,236 Q300,250 282,236 Z" fill="{{paper}}" stroke="#292522" stroke-opacity="0.14" stroke-width="1"></path>
+<rect x="0.5" y="0.5" width="599" height="399" fill="none" stroke="#292522" stroke-opacity="0.16"></rect>
+</svg>
+<div class="gr" aria-hidden="true" style="position: absolute; inset: 0; opacity: .85; pointer-events: none"></div>
+<sc-if value="{{showSeal}}" hint-placeholder-val="{{ true }}">
+<div style="position: absolute; left: 50%; top: 59%; width: 19%; transform: translate(-50%, -50%) rotate(-8deg)">
+<dc-import name="WaxSeal" color="{{sealColor}}" monogram="{{monogram}}" hint-size="100%,100%"></dc-import>
+</div>
+</sc-if>
+<sc-if value="{{hasAddressee}}" hint-placeholder-val="{{ false }}">
+<span style="position: absolute; right: 7%; bottom: 6%; font-family: 'Pinyon Script', cursive; font-size: 6.4cqi; line-height: 1; color: {{ink}}">{{addressee}}</span>
+</sc-if>
+</div>
+</sc-if>
+<sc-if value="{{isOpen}}" hint-placeholder-val="{{ false }}">
+<div style="position: relative; width: 100%; aspect-ratio: 600 / 640">
+<svg viewBox="0 -240 600 640" width="100%" height="100%" role="img" aria-label="{{label}}" style="display: block; overflow: visible">
+<path class="env-flap" d="M0,0 L600,0 L300,-226 Z" fill="{{liner}}" stroke="#292522" stroke-opacity="0.18"></path>
+<rect x="0" y="0" width="600" height="400" fill="{{paper}}"></rect>
+<path d="M0,0 L600,0 L300,206 Z" fill="{{liner}}" fill-opacity="0.92"></path>
+<g class="env-letter">
+<rect x="48" y="-150" width="504" height="440" fill="#FBF8F2" stroke="#292522" stroke-opacity="0.12"></rect>
+<rect x="96" y="-104" width="150" height="10" fill="#292522" fill-opacity="0.55"></rect>
+<rect x="96" y="-72" width="408" height="5" fill="#292522" fill-opacity="0.18"></rect>
+<rect x="96" y="-56" width="380" height="5" fill="#292522" fill-opacity="0.18"></rect>
+<rect x="96" y="-40" width="396" height="5" fill="#292522" fill-opacity="0.18"></rect>
+<rect x="96" y="-24" width="250" height="5" fill="#292522" fill-opacity="0.18"></rect>
+<rect x="96" y="0" width="400" height="5" fill="#292522" fill-opacity="0.18"></rect>
+</g>
+<path d="M0,0 L268,212 Q300,236 332,212 L600,0 L600,400 L0,400 Z" fill="{{paper}}" stroke="#292522" stroke-opacity="0.14"></path>
+<path d="M0,400 L300,196 L600,400" fill="none" stroke="#292522" stroke-opacity="0.1"></path>
+<rect x="0.5" y="0.5" width="599" height="399" fill="none" stroke="#292522" stroke-opacity="0.16"></rect>
+</svg>
+</div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"paper":{"editor":"color","options":["#F1EADF","#E7E0D5","#E8D6D0","#2F2A27"],"default":"#F1EADF"},"liner":{"editor":"color","options":["#642B3B","#B49A70","#292522"],"default":"#642B3B"},"sealColor":{"editor":"color","options":["#642B3B","#B49A70","#292522"],"default":"#642B3B"},"monogram":{"editor":"text","default":"S"},"addressee":{"editor":"text","default":""},"open":{"editor":"boolean","default":false},"showSeal":{"editor":"boolean","default":true},"$preview":{"width":600,"height":400}}'>
+class Component extends DCLogic {
+renderVals() {
+const paper = this.props.paper ?? '#F1EADF';
+const dark = ['#2F2A27', '#292522', '#3A2A2E'].includes(paper);
+const open = this.props.open ?? false;
+const addressee = this.props.addressee ?? '';
+return {
+paper,
+liner: this.props.liner ?? '#642B3B',
+sealColor: this.props.sealColor ?? '#642B3B',
+monogram: this.props.monogram ?? 'S',
+addressee,
+hasAddressee: addressee.length > 0,
+ink: dark ? '#D9C29A' : '#642B3B',
+showSeal: this.props.showSeal ?? true,
+closed: !open,
+isOpen: open,
+label: open ? 'Ichida xat bor ochilgan konvert' : 'Muhrlangan konvert' + (addressee ? ', ' + addressee : '')
+};
+}
+}
+</script>
+</body>
+</html>

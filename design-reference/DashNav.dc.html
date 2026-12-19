@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<title>Kabinet yon paneli</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Pinyon+Script&display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<nav aria-label="Kabinet" style="box-sizing: border-box; width: 100%; height: 100%; min-height: 720px; padding: 28px 18px 22px; background-color: #EFE8DD; border-right: 1px solid rgba(41,37,34,.14); font-family: 'DM Sans', 'Helvetica Neue', Arial, sans-serif; color: #292522; display: flex; flex-direction: column; gap: 26px">
+<a href="Main.dc.html" style="padding: 0 10px; color: #292522; text-decoration: none; font-family: 'Cormorant Garamond', Garamond, serif; font-size: 28px; line-height: 1">Secret<em style="color: #642B3B">Link</em></a>
+<a href="S01-Occasion.dc.html" class="b1" style="display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; background-color: #642B3B; color: #F5F0E7; text-decoration: none; font-size: 14px; font-weight: 500; letter-spacing: .03em; border-radius: 2px"><span aria-hidden="true" style="font-size: 18px; font-weight: 300">+</span>Yangi xat</a>
+<div style="display: flex; flex-direction: column; gap: 2px">
+<span style="padding: 0 10px 8px; font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: #6E5836">Yozishmalar</span>
+<sc-for list="{{main}}" as="l" hint-placeholder-count="6"><a href="{{l.href}}" class="dn" aria-current="{{l.cur}}" style="{{l.style}}"><span style="flex: 1">{{l.label}}</span><span style="font-size: 12px; color: #5E5650">{{l.count}}</span></a></sc-for>
+</div>
+<div style="display: flex; flex-direction: column; gap: 2px">
+<span style="padding: 0 10px 8px; font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: #6E5836">Siz</span>
+<sc-for list="{{you}}" as="l" hint-placeholder-count="2"><a href="{{l.href}}" class="dn" aria-current="{{l.cur}}" style="{{l.style}}"><span style="flex: 1">{{l.label}}</span></a></sc-for>
+</div>
+<div style="margin-top: auto; display: flex; align-items: center; gap: 12px; padding: 14px 10px 0; border-top: 1px solid rgba(41,37,34,.14)">
+<span aria-hidden="true" style="width: 40px; height: 40px; border-radius: 50%; background-color: #642B3B; color: #F5F0E7; display: flex; align-items: center; justify-content: center; font-family: 'Cormorant Garamond', Garamond, serif; font-style: italic; font-size: 19px">A</span>
+<span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 14px; font-weight: 500">Amir Karimov</span><span style="font-size: 12px; color: #5E5650">Maktubdosh</span></span>
+</div>
+</nav>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"active":{"editor":"enum","options":["archive","all","drafts","scheduled","opened","analytics","account","privacy"],"default":"archive"},"$preview":{"width":248,"height":760}}'>
+class Component extends DCLogic {
+renderVals() {
+const a = this.props.active ?? 'archive';
+const st = (on) => 'display:flex;align-items:center;gap:10px;min-height:42px;padding:0 10px;border-radius:2px;text-decoration:none;font-size:14px;' + (on ? 'background-color:#F5F0E7;color:#642B3B;font-weight:500;box-shadow:0 1px 0 rgba(41,37,34,.08)' : 'color:#292522');
+const mk = ([id, label, href, count]) => ({ label, href, count: count || '', cur: id === a ? 'page' : 'false', style: st(id === a) });
+return {
+main: [['archive', 'Arxiv', 'D01-Archive.dc.html'], ['all', 'Barcha xatlar', 'D02-AllLetters.dc.html', '9'], ['drafts', 'Qoralamalar', 'D03-Drafts.dc.html', '2'], ['scheduled', 'Rejalashtirilgan', 'D04-Scheduled.dc.html', '3'], ['ochdi:', 'Ochilgan', 'D05-Opened.dc.html', '3'], ['analytics', 'Statistika', 'D06-Analytics.dc.html']].map(mk),
+you: [['account', 'Hisob', 'D07-Account.dc.html'], ['privacy', 'Maxfiylik', 'D08-Privacy.dc.html']].map(mk)
+};
+}
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<title>Jonli ko‘rinish paneli</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Pinyon+Script&display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<aside aria-label="Jonli ko‘rinish" class="gr" style="box-sizing: border-box; width: 100%; height: 100%; min-height: 640px; padding: 24px 28px 28px; background-color: #E7E0D5; border-left: 1px solid rgba(41,37,34,.14); font-family: 'DM Sans', 'Helvetica Neue', Arial, sans-serif; color: #292522; display: flex; flex-direction: column; gap: 18px">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px">
+<div style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: #6E5836">Jonli ko‘rinish</span><span style="font-size: 14px">Leyla nimani ko‘radi</span></div>
+<div role="group" aria-label="Ko‘rinish qurilmasi" style="display: flex; border: 1px solid rgba(41,37,34,.3); border-radius: 2px">
+<sc-for list="{{devices}}" as="d" hint-placeholder-count="2"><button type="button" aria-pressed="{{d.pressed}}" onClick="{{d.pick}}" style="{{d.style}}">{{d.label}}</button></sc-for>
+</div>
+</div>
+<div style="flex: 1; display: flex; align-items: center; justify-content: center">
+<div style="{{frame}}">
+<sc-if value="{{isArrival}}" hint-placeholder-val="{{ false }}">
+<div class="gr" style="position: absolute; inset: 0; background-color: #292522; color: #F5F0E7; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; text-align: center; padding: 20px">
+<span style="font-size: 9px; letter-spacing: .2em; text-transform: uppercase; color: #D9C29A">Shaxsiy xat:</span>
+<span style="font-family: 'Cormorant Garamond', Garamond, serif; font-style: italic; font-size: 44px; line-height: 1">{{name}}</span>
+<span style="font-size: 11px; color: rgba(245,240,231,.75)">Amirdan · {{occasion}}</span>
+</div>
+</sc-if>
+<sc-if value="{{isEnvelope}}" hint-placeholder-val="{{ true }}">
+<div class="gr" style="position: absolute; inset: 0; background-color: #F5F0E7; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 20px">
+<div style="width: 88%"><dc-import name="Envelope" paper="{{paper}}" liner="{{liner}}" seal-color="{{seal}}" monogram="{{mono}}" addressee="{{addr}}" hint-size="100%,140px"></dc-import></div>
+<span style="font-size: 11px; color: #5E5650">Ochish uchun muhrni bosing</span>
+</div>
+</sc-if>
+<sc-if value="{{isLetter}}" hint-placeholder-val="{{ false }}">
+<div class="gr" style="position: absolute; inset: 0; background-color: #FBF8F2; padding: 26px 22px; display: flex; flex-direction: column; gap: 10px; overflow: hidden">
+<span style="font-family: 'Cormorant Garamond', Garamond, serif; font-style: italic; font-size: 22px">{{name}} —</span>
+<span style="font-family: 'Cormorant Garamond', Garamond, serif; font-size: 15px; line-height: 1.55; white-space: pre-line">{{excerpt}}</span>
+<span style="margin-top: auto; font-family: 'Pinyon Script', cursive; font-size: 28px; color: #642B3B">Doim seniki, Amir</span>
+</div>
+</sc-if>
+<sc-if value="{{isGallery}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; inset: 0; background-color: #292522; display: flex; flex-direction: column; justify-content: center; gap: 12px; padding: 16px">
+<div style="aspect-ratio: 4 / 5; background-color: #4A433E; display: flex; align-items: flex-end; padding: 12px; font-size: 11px; color: rgba(245,240,231,.8)">Suratingiz</div>
+<span style="font-family: 'Pinyon Script', cursive; font-size: 24px; color: #F5F0E7; text-align: center">Samarqand, adashib qolgan tonging</span>
+<span style="font-size: 10px; letter-spacing: .14em; color: rgba(245,240,231,.75); text-align: center">1 / 12</span>
+</div>
+</sc-if>
+<sc-if value="{{isSurprise}}" hint-placeholder-val="{{ false }}">
+<div class="gr" style="position: absolute; inset: 0; background-color: #642B3B; color: #F5F0E7; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; padding: 22px; text-align: center">
+<span style="font-family: 'Cormorant Garamond', Garamond, serif; font-style: italic; font-size: 28px; line-height: 1.15">Yana bir narsa bor.</span>
+<div class="gr" style="width: 80%; aspect-ratio: 3 / 2; background-color: #F1EADF; color: #292522; display: flex; align-items: center; justify-content: center; font-family: 'Cormorant Garamond', Garamond, serif; font-size: 20px; padding: 12px; box-sizing: border-box">{{surprise}}</div>
+</div>
+</sc-if>
+<sc-if value="{{isLocked}}" hint-placeholder-val="{{ false }}">
+<div class="gr" style="position: absolute; inset: 0; background-color: #292522; color: #F5F0E7; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; padding: 22px; text-align: center">
+<div style="width: 54px"><dc-import name="WaxSeal" color="#B49A70" monogram="L" hint-size="54px,54px"></dc-import></div>
+<span style="font-size: 9px; letter-spacing: .2em; text-transform: uppercase; color: #D9C29A">Ochilishiga</span>
+<span style="font-family: 'Cormorant Garamond', Garamond, serif; font-size: 34px; line-height: 1">2 kun · 14 soat</span>
+<span style="font-size: 11px; color: rgba(245,240,231,.75); line-height: 1.5">So‘ng bitta savol:<br><em style="font-family: 'Cormorant Garamond', Garamond, serif; font-size: 16px">Ilk bor qayerda uchrashganmiz?</em></span>
+</div>
+</sc-if>
+</div>
+</div>
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: 13px">
+<span style="color: #4A433E">Ish davomida yangilanadi</span>
+<a href="S08-Preview.dc.html" style="color: #292522; font-weight: 500; min-height: 44px; display: flex; align-items: center">To‘liq ko‘rinishni ochish →</a>
+</div>
+</aside>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"stage":{"editor":"enum","options":["arrival","envelope","letter","gallery","surprise","locked"],"default":"envelope"},"paper":{"editor":"color","options":["#F1EADF","#E7E0D5","#E8D6D0","#2F2A27"],"default":"#F1EADF"},"seal":{"editor":"color","options":["#642B3B","#B49A70","#292522"],"default":"#642B3B"},"$preview":{"width":460,"height":900}}'>
+class Component extends DCLogic {
+renderVals() {
+const stage = this.props.stage ?? 'envelope';
+const device = (this.state && this.state.device) || 'phone';
+const devices = [['phone', 'Telefon'], ['desktop', 'Kompyuter']].map(([id, label]) => ({ label, pressed: String(id === device), pick: () => this.setState({ device: id }), style: 'min-height:36px;padding:0 12px;border:0;font-family:inherit;font-size:12px;cursor:pointer;background-color:' + (id === device ? '#292522' : 'transparent') + ';color:' + (id === device ? '#F5F0E7' : '#292522') }));
+const frame = device === 'phone'
+? 'position:relative;overflow:hidden;width:270px;height:540px;box-sizing:border-box;border:8px solid #292522;border-radius:38px;background-color:#F5F0E7;box-shadow:0 30px 50px -30px rgba(41,37,34,.6)'
+: 'position:relative;overflow:hidden;width:100%;max-width:400px;height:270px;box-sizing:border-box;border:1px solid rgba(41,37,34,.3);border-top:16px solid #292522;border-radius:6px;background-color:#F5F0E7;box-shadow:0 30px 50px -30px rgba(41,37,34,.6)';
+const paper = this.props.paper ?? '#F1EADF';
+return {
+devices, frame, paper, liner: this.props.liner ?? '#642B3B', seal: this.props.seal ?? '#642B3B',
+name: this.props.recipient ?? 'Leyla', mono: this.props.monogram || 'L', addr: (this.props.recipient ?? 'Leyla') + 'ga', occasion: this.props.occasion ?? 'Yubiley',
+excerpt: this.props.excerpt ?? 'O‘n yil oldin metroda xaritani teskari ushlab turganim uchun ustimdan kulgan eding.\n\nO‘shandan beri bizning har bir lahzamizni asrab keldim.',
+surprise: this.props.surprise ?? 'Yostig‘ing ostiga qara.',
+isArrival: stage === 'arrival', isEnvelope: stage === 'envelope', isLetter: stage === 'letter', isGallery: stage === 'gallery', isSurprise: stage === 'surprise', isLocked: stage === 'locked'
+};
+}
+}
+</script>
+</body>
+</html>

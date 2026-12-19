@@ -1,0 +1,557 @@
+@import 'tailwindcss';
+
+/*
+ * ─────────────────────────────────────────────────────────────────────────────
+ * Maktora design tokens
+ * Source of truth: design-reference/Foundations.dc.html (E1),
+ * Components.dc.html (E2), Motion.dc.html (E3), Responsive.dc.html (E5).
+ *
+ * Tailwind's default palette and breakpoints are removed on purpose: only the
+ * values below exist, so generic defaults can't creep into the product.
+ * ─────────────────────────────────────────────────────────────────────────────
+ */
+
+@theme {
+  /* Reset defaults */
+  --color-*: initial;
+  --breakpoint-*: initial;
+  --shadow-*: initial;
+  --radius-*: initial;
+  --font-*: initial;
+  --text-*: initial;
+  --ease-*: initial;
+
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+
+  --color-transparent: transparent;
+  --color-current: currentColor;
+  --color-white: #ffffff;
+
+  /* Brand colours (E1) */
+  --color-ivory: #f5f0e7; /* page background */
+  --color-burgundy: #642b3b; /* primary action, wax, emphasis */
+  --color-burgundy-hover: #4e2130;
+  --color-burgundy-deep: #4a1f2b; /* link hover */
+  --color-ink: #292522; /* text, rules, night backgrounds */
+  --color-gold: #b49a70; /* DECORATION ONLY — 2.3:1 on ivory */
+  --color-rose: #dcc7c1; /* warm backgrounds, picture slots */
+  --color-linen: #e7e0d5; /* secondary background, ribbons */
+
+  /* Working tones (E1) */
+  --color-paper: #fbf8f2; /* letters, fields, raised sheets */
+  --color-gold-ink: #6e5836; /* small gold text — 5.0:1 on ivory */
+  --color-gold-heading: #8e7449; /* gold numerals ≥ 24px — 3.5:1 */
+  --color-gold-soft: #d9c29a; /* gold on dark backgrounds */
+  --color-ink-muted: #5e5650; /* secondary text — 6.3:1 */
+  --color-ink-soft: #4a433e; /* dialog and dense body copy */
+  --color-panel: #efe8dd; /* side panels, quiet blocks */
+  --color-error: #9b2c2c; /* 6.6:1 */
+  --color-error-hover: #7f2222;
+  --color-error-wash: #f7ecea;
+  --color-success: #2f5d46;
+  --color-success-wash: #eef2ec;
+  --color-warning: #8a5513;
+  --color-warning-line: #a86b1f;
+  --color-warning-wash: #f6eedf;
+  --color-garnet: #7a2e40; /* alternative wax */
+  --color-night: #2f2a27; /* Nokturn paper */
+
+  /* Typography (E1) — font variables are injected by next/font */
+  --font-serif: var(--font-cormorant), Garamond, 'Times New Roman', serif;
+  --font-sans: var(--font-dm-sans), 'Helvetica Neue', Arial, sans-serif;
+  --font-script: var(--font-pinyon), cursive;
+  --font-mono: ui-monospace, Menlo, monospace;
+
+  --text-label: 11px;
+  --text-label--letter-spacing: 0.16em;
+  --text-small: 13px;
+  --text-small--line-height: 1.5;
+  --text-ui: 16px;
+  --text-ui--line-height: 1.65;
+  --text-letter: 22px;
+  --text-letter--line-height: 1.55;
+  --text-h2: 44px;
+  --text-h2--line-height: 1.05;
+  --text-h1: 56px;
+  --text-h1--line-height: 1;
+  --text-display: 96px;
+  --text-display--line-height: 0.98;
+
+  --tracking-label: 0.16em;
+  --tracking-label-wide: 0.18em;
+  --tracking-button: 0.04em;
+
+  /* Surface (E1): 2px corners everywhere; circles only for seals/avatars */
+  --radius-xs: 2px;
+  --radius-pill: 22px;
+  --radius-full: 9999px;
+
+  /* The single shadow: "paper lift" — sheets and envelopes only */
+  --shadow-lift: 0 30px 50px -36px rgb(41 37 34 / 0.5), 0 0 0 1px rgb(41 37 34 / 0.08);
+  --shadow-dialog: 0 30px 50px -30px rgb(41 37 34 / 0.5);
+  --shadow-toast: 0 20px 30px -18px rgb(0 0 0 / 0.5);
+
+  /* Motion (E3): four speeds, two curves. Never overshoot, spring or bounce. */
+  --ease-paper: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --ease-fold: cubic-bezier(0.45, 0.05, 0.2, 1);
+  --duration-instant: 150ms;
+  --duration-quick: 250ms;
+  --duration-settle: 450ms;
+  --duration-ceremony: 1400ms;
+
+  /* Breakpoints (E5): phone < 600 · tablet 600–1023 · desktop ≥ 1024 */
+  --breakpoint-tablet: 600px;
+  --breakpoint-studio: 900px; /* studio rail appears */
+  --breakpoint-desktop: 1024px;
+  --breakpoint-wide: 1280px;
+
+  --animate-spin: spin 0.8s linear infinite;
+}
+
+/* ── Base ──────────────────────────────────────────────────────────────────── */
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--color-ivory);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: var(--text-ui);
+    line-height: var(--text-ui--line-height);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  a {
+    color: var(--color-burgundy);
+  }
+  a:hover {
+    color: var(--color-burgundy-deep);
+  }
+
+  /* E3: 2px ring, 3px offset — burgundy on light, soft gold on dark. Never removed. */
+  :focus-visible {
+    outline: 2px solid var(--color-burgundy);
+    outline-offset: 3px;
+  }
+  .on-dark :focus-visible,
+  .on-dark:focus-visible {
+    outline-color: var(--color-gold-soft);
+  }
+
+  ::selection {
+    background-color: rgb(100 43 59 / 0.18);
+  }
+
+  em {
+    font-style: italic;
+  }
+}
+
+/* ── Utilities that encode design rules ───────────────────────────────────── */
+
+/* E1: every background carries the paper grain — "luxury is in the texture".
+   Lossless WebP of the design's PNG (same visible pixels, 39 KB instead of 107). */
+@utility grain {
+  background-image: url('/textures/paper-grain.webp');
+  background-size: 320px;
+}
+
+/* Page gutters: clamp(20, 5vw, 80) — matches the design's clamp(20px, 5cqi, 80px). */
+@utility gutter {
+  padding-inline: clamp(20px, 5vw, 80px);
+}
+
+/* Small uppercase label ("lbl" in the design). */
+@utility eyebrow {
+  font-size: var(--text-label);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--color-gold-ink);
+  font-weight: 500;
+}
+
+/* Hairline rule: 14% ink. */
+@utility hairline {
+  border-color: rgb(41 37 34 / 0.14);
+}
+
+/*
+ * Animated underline for quiet links ("ln" in the design). Links are 44px tall
+ * touch targets (E3), so the line is positioned relative to the text's centre
+ * rather than the box's bottom edge.
+ */
+@utility link-underline {
+  text-decoration: none;
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 0 1px;
+  background-repeat: no-repeat;
+  background-position: 0 calc(50% + 0.8em);
+  transition: background-size 300ms var(--ease-paper);
+  &:hover,
+  &[aria-current='page'] {
+    background-size: 100% 1px;
+  }
+}
+
+/* ── Motion ───────────────────────────────────────────────────────────────── */
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* S10: the sealed envelope settles, then is stamped. */
+@keyframes sent-settle {
+  from {
+    opacity: 0;
+    transform: translateY(-24px) rotate(-4deg);
+  }
+}
+
+@keyframes sent-stamp {
+  from {
+    opacity: 0;
+    transform: scale(1.6);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes rise-tilted {
+  from {
+    opacity: 0;
+    transform: translateY(18px) rotate(-5deg);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) rotate(-5deg);
+  }
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ── Recipient ceremony (C1–C10) ─────────────────────────────────────────────
+   Ported from design-reference/R01–R10: same distances, durations and curves.
+   Components apply them with Tailwind's arbitrary animate-[…] utilities. */
+
+@keyframes c-up {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes c-shake {
+  0%,
+  100% {
+    transform: none;
+  }
+  25% {
+    transform: translateX(-6px);
+  }
+  75% {
+    transform: translateX(6px);
+  }
+}
+
+@keyframes c-envelope-enter {
+  0% {
+    opacity: 0;
+    transform: translateY(-90px) rotate(-14deg);
+  }
+  65% {
+    opacity: 1;
+    transform: translateY(8px) rotate(-2deg);
+  }
+  100% {
+    transform: translateY(0) rotate(-4deg);
+  }
+}
+
+@keyframes c-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+@keyframes c-pulse {
+  0% {
+    opacity: 0.75;
+    transform: translate(-50%, -50%) scale(0.85);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(1.5);
+  }
+}
+
+@keyframes c-crack {
+  from {
+    stroke-dashoffset: 260;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes c-flap {
+  from {
+    transform: scaleY(-0.85);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes c-rise {
+  from {
+    transform: translateY(190px);
+  }
+  to {
+    transform: translateY(-30px);
+  }
+}
+
+@keyframes c-fade-out {
+  0%,
+  60% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes c-unfold-bottom {
+  from {
+    transform: rotateX(178deg);
+  }
+  to {
+    transform: rotateX(0);
+  }
+}
+
+@keyframes c-unfold-top {
+  from {
+    transform: rotateX(-178deg);
+  }
+  to {
+    transform: rotateX(0);
+  }
+}
+
+@keyframes c-unroll {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes c-lift {
+  from {
+    opacity: 0;
+    transform: translateY(40px) scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes c-ink {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+    filter: blur(2px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+
+@keyframes c-grow {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes c-slide {
+  from {
+    opacity: 0;
+    transform: translateX(18px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes c-breathe {
+  0%,
+  100% {
+    transform: scaleY(1);
+  }
+  50% {
+    transform: scaleY(0.55);
+  }
+}
+
+@keyframes c-card {
+  from {
+    opacity: 0;
+    transform: translateY(80px) rotate(4deg);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) rotate(-2deg);
+  }
+}
+
+@keyframes c-sheen {
+  from {
+    transform: translateX(-120%);
+  }
+  to {
+    transform: translateX(220%);
+  }
+}
+
+@keyframes c-sign {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+/* The studio's preview (S08) can show the reduced-motion presentation on
+   demand; it applies the same rule as the system setting below. */
+.reduce-motion *,
+.reduce-motion *::before,
+.reduce-motion *::after {
+  animation-duration: 0.01ms !important;
+  animation-delay: 0s !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+}
+
+/* E3: reduced motion — everything settles in place, nothing animates. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ── Letter page (studio editor, S03) ─────────────────────────────────────── */
+
+.letter-prose {
+  flex: 1;
+  min-height: 15rem;
+  outline: none;
+  color: var(--color-ink);
+  overflow-wrap: anywhere;
+}
+.letter-serif .letter-prose {
+  font-family: var(--font-serif);
+  font-size: 22px;
+  line-height: 1.6;
+}
+.letter-sans .letter-prose {
+  font-family: var(--font-sans);
+  font-size: 17px;
+  line-height: 1.7;
+}
+.letter-prose p {
+  margin: 0 0 0.9em;
+}
+.letter-prose p.is-editor-empty:first-child::before {
+  content: attr(data-placeholder);
+  float: left;
+  height: 0;
+  pointer-events: none;
+  color: var(--color-ink-muted);
+  font-style: italic;
+}
+.letter-prose .letter-pause {
+  border: 0;
+  height: 1.6em;
+  margin: 0.4em 0 1em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.letter-prose .letter-pause::after {
+  content: '·  ·  ·';
+  color: var(--color-gold-ink);
+  letter-spacing: 0.3em;
+}
+.letter-prose .letter-photo {
+  margin: 0.4em 0 1.2em;
+  max-width: 320px;
+  aspect-ratio: 4 / 5;
+  background: var(--color-rose);
+  display: flex;
+  align-items: flex-end;
+  padding: 10px;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  color: var(--color-ink-muted);
+  position: relative;
+  overflow: hidden;
+}
+.letter-prose .letter-photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.letter-prose .ProseMirror-selectednode {
+  outline: 2px solid var(--color-burgundy);
+  outline-offset: 3px;
+}

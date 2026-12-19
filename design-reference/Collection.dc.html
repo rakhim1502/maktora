@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<title>SecretLink — To‘plam</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Pinyon+Script&display=swap">
+<style>
+body{margin:0}
+a{color:#642B3B}a:hover{color:#4A1F2B}
+.gr{background-image:url(/_blob/f4ea41cee98a193cb1ef9827d7cc91b8);background-size:320px}
+.b1{transition:background-color .2s,transform .2s}.b1:hover{background-color:#4E2130!important}.b1:active{transform:translateY(1px)}
+.chip{transition:background-color .2s,color .2s,border-color .2s}.chip:hover{border-color:#292522!important}
+.ln{text-decoration:none;background-image:linear-gradient(currentColor,currentColor);background-size:0 1px;background-repeat:no-repeat;background-position:0 100%;transition:background-size .3s}.ln:hover{background-size:100% 1px}
+.obj{transition:transform .5s cubic-bezier(.2,.7,.2,1)}.obj:hover{transform:translateY(-6px)}
+:focus-visible{outline:2px solid #642B3B;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+<div class="gr" style="container-type: inline-size; background-color: #F5F0E7; color: #292522; font-family: 'DM Sans', 'Helvetica Neue', Arial, sans-serif; overflow: hidden">
+<dc-import name="SiteNav" active="collection" hint-size="100%,88px"></dc-import>
+
+<header style="max-width: 1280px; margin: 0 auto; padding: 88px clamp(20px, 5cqi, 80px) 56px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 32px">
+<div style="display: flex; flex-direction: column; gap: 20px">
+<span style="font-size: 12px; letter-spacing: .18em; text-transform: uppercase; color: #6E5836">To‘plam · Qish</span>
+<h1 style="margin: 0; font-family: 'Cormorant Garamond', Garamond, 'Times New Roman', serif; font-weight: 400; font-size: clamp(52px, 6.4cqi, 96px); line-height: .95; letter-spacing: -.01em">Qog‘oz, mum<br><em style="color: #642B3B">va munosabatlar.</em></h1>
+</div>
+<p style="margin: 0; max-width: 400px; font-size: 16px; line-height: 1.7; color: #5E5650">Har bir shablon to‘liq to‘plam: konvert, ichki qoplama, mum, xat qog‘ozi va ochilish usuli. Boshlaganingizdan so‘ng hammasini o‘zgartirish mumkin.</p>
+</header>
+
+<section style="max-width: 1280px; margin: 0 auto; padding: 0 clamp(20px, 5cqi, 80px)">
+<div class="gr" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(440px, 100%), 1fr)); background-color: #642B3B; color: #F5F0E7">
+<div data-picture-slot style="min-height: 420px; background-color: #4E2130; display: flex; align-items: flex-end; padding: 20px; box-sizing: border-box; font-size: 12px; color: rgba(245,240,231,.8)">Surat — zig‘ir mato ustidagi lentali «Oq ahd» konverti</div>
+<div style="padding: clamp(32px, 4cqi, 64px); display: flex; flex-direction: column; justify-content: center; gap: 22px">
+<span style="font-size: 12px; letter-spacing: .18em; text-transform: uppercase; color: #D9C29A">Atelye tanlovi</span>
+<h2 style="margin: 0; font-family: 'Cormorant Garamond', Garamond, serif; font-weight: 400; font-size: 56px; line-height: 1">Oq ahd</h2>
+<p style="margin: 0; max-width: 420px; font-family: 'Cormorant Garamond', Garamond, serif; font-style: italic; font-size: 22px; line-height: 1.45; color: rgba(245,240,231,.9)">Paxtadek oq qog‘oz, bordo ichki qoplama va bosh harfingiz bosilgan muhr. Yangilangan ahdlar, yubileylar va munosib so‘ralishi kerak bo‘lgan savollar uchun.</p>
+<a href="TemplateDetail.dc.html" class="ln" style="align-self: flex-start; color: #F5F0E7; font-size: 15px; font-weight: 500; padding: 6px 0">«Oq ahd»ni ko‘rish&nbsp;&nbsp;→</a>
+</div>
+</div>
+</section>
+
+<section style="max-width: 1280px; margin: 0 auto; padding: 72px clamp(20px, 5cqi, 80px) 120px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 20px; padding-bottom: 24px; border-bottom: 1px solid rgba(41,37,34,.16); margin-bottom: 56px">
+<div role="group" aria-label="Munosabat bo‘yicha saralash" style="display: flex; flex-wrap: wrap; gap: 10px">
+<sc-for list="{{chips}}" as="c" hint-placeholder-count="7">
+<button type="button" class="chip" aria-pressed="{{c.pressed}}" onClick="{{c.pick}}" style="{{c.style}}">{{c.label}}</button>
+</sc-for>
+</div>
+<div style="display: flex; align-items: center; gap: 12px; font-size: 14px; color: #5E5650">
+<label for="sort">Saralash</label>
+<select id="sort" style="min-height: 44px; padding: 0 36px 0 14px; border: 1px solid rgba(41,37,34,.3); border-radius: 2px; background-color: #FBF8F2; font-family: inherit; font-size: 14px; color: #292522"><option>Avval yangilari</option><option>Ko‘p ochilganlar</option><option>A–Z</option></select>
+</div>
+</div>
+
+<sc-if value="{{hasItems}}" hint-placeholder-val="{{ true }}">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr)); gap: 64px 40px; align-items: start">
+<sc-for list="{{items}}" as="t" hint-placeholder-count="8">
+<a href="TemplateDetail.dc.html" class="obj" style="{{t.wrap}}">
+<dc-import name="Envelope" paper="{{t.paper}}" liner="{{t.liner}}" seal-color="{{t.seal}}" monogram="{{t.mono}}" hint-size="100%,180px"></dc-import>
+<div style="display: flex; justify-content: space-between; gap: 12px; font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: #6E5836"><span>{{t.tags}}</span><span>{{t.tier}}</span></div>
+<span style="font-family: 'Cormorant Garamond', Garamond, serif; font-size: 30px; line-height: 1; margin-top: -6px">{{t.name}}</span>
+<span style="font-size: 14px; line-height: 1.55; color: #5E5650">{{t.note}}</span>
+</a>
+</sc-for>
+</div>
+</sc-if>
+<sc-if value="{{isEmpty}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 20px; padding: 72px 20px; text-align: center; border: 1px dashed rgba(41,37,34,.3)">
+<div style="width: 64px"><dc-import name="WaxSeal" color="#B49A70" monogram="?" hint-size="64px,64px"></dc-import></div>
+<h2 style="margin: 0; font-family: 'Cormorant Garamond', Garamond, serif; font-weight: 400; font-size: 36px">Sovchilik uchun hali hech narsa yo‘q.</h2>
+<p style="margin: 0; max-width: 420px; font-size: 15px; line-height: 1.7; color: #5E5650">Sovchilik o‘z qog‘oziga loyiq; bizniki bahorda keladi. Ungacha «Oq ahd» aynan shu uchun yaratilgan.</p>
+<button type="button" onClick="{{showAll}}" class="b1" style="min-height: 48px; padding: 0 26px; border: 0; background-color: #642B3B; color: #F5F0E7; font-family: inherit; font-size: 14px; font-weight: 500; letter-spacing: .04em; border-radius: 2px; cursor: pointer">Barcha shablonlarni ko‘rsatish</button>
+</div>
+</sc-if>
+</section>
+<dc-import name="SiteFooter" hint-size="100%,360px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2380}}'>
+class Component extends DCLogic {
+renderVals() {
+const f = (this.state && this.state.f) || 'all';
+const all = [
+{ name: 'Oq ahd', tags: 'Yubiley', k: ['anniversary'], tier: 'Atelye', paper: '#F1EADF', liner: '#642B3B', seal: '#642B3B', mono: 'V', note: 'Paxtadek oq, bordo qoplama, sekin ikki buklamli ochilish.' },
+{ name: 'Nokturn', tags: 'Uzoq masofa', k: ['distance'], tier: 'Kiritilgan', paper: '#2F2A27', liner: '#B49A70', seal: '#B49A70', mono: 'N', note: 'Siyoh rang qog‘oz, oltin mum. Qorong‘ida ochish yoqimli.' },
+{ name: 'Atirgul albomi', tags: 'Tug‘ilgan kun', k: ['birthday'], tier: 'Kiritilgan', paper: '#E8D6D0', liner: '#642B3B', seal: '#7A2E40', mono: 'R', note: 'Xat ortiga tikilgan suratlar albomi.' },
+{ name: 'Zig‘ir maktub', tags: 'Rahmat · Kechirim', k: ['thanks', 'apology'], tier: 'Kiritilgan', paper: '#E7E0D5', liner: '#292522', seal: '#292522', mono: 'T', note: 'Sodda va iliq. Minnatdorlik va yarashish uchun.' },
+{ name: 'Tun ahdi', tags: 'Yubiley', k: ['anniversary'], tier: 'Atelye', paper: '#3A2A2E', liner: '#D9C29A', seal: '#B49A70', mono: 'M', note: 'Qirmizi-qora konvert, yashirin so‘nggi sahifa.' },
+{ name: 'Ilk qor', tags: 'Shunchaki', k: ['just'], tier: 'Kiritilgan', paper: '#F7F4EE', liner: '#B49A70', seal: '#B49A70', mono: 'F', note: 'Deyarli oq, deyarli jimjit. Chiroyli asralgan qisqa maktub.' },
+{ name: 'Kichkintoy', tags: 'Chaqaloq', k: ['arrival'], tier: 'Atelye', paper: '#EFE3DC', liner: '#B49A70', seal: '#B49A70', mono: 'A', note: 'Kimdir yillar o‘tib o‘qiydigan birinchi xat uchun.' },
+{ name: 'Katta dasturxon', tags: 'Rahmat', k: ['thanks'], tier: 'Kiritilgan', paper: '#DCC7C1', liner: '#292522', seal: '#642B3B', mono: 'L', note: 'Dasturxon atrofidagi hamma imzolagan bitta xat.' }
+];
+const offs = [0, 48, 16, 64];
+const list = f === 'all' ? all : all.filter((t) => t.k.includes(f));
+const items = list.map((t, i) => ({ ...t, wrap: 'display:flex;flex-direction:column;gap:16px;color:inherit;text-decoration:none;margin-top:' + offs[i % 4] + 'px' }));
+const defs = [['all', 'Hammasi'], ['anniversary', 'Yubiley'], ['birthday', 'Tug‘ilgan kun'], ['distance', 'Uzoq masofa'], ['thanks', 'Rahmat'], ['arrival', 'Chaqaloq'], ['proposal', 'Sovchilik']];
+const chips = defs.map(([id, label]) => {
+const on = id === f;
+return { label, pressed: on ? 'true' : 'false', pick: () => this.setState({ f: id }), style: 'min-height:44px;padding:0 18px;border-radius:2px;font-family:inherit;font-size:14px;cursor:pointer;border:1px solid ' + (on ? '#292522' : 'rgba(41,37,34,.25)') + ';background-color:' + (on ? '#292522' : 'transparent') + ';color:' + (on ? '#F5F0E7' : '#292522') };
+});
+return { chips, items, hasItems: items.length > 0, isEmpty: items.length === 0, showAll: () => this.setState({ f: 'all' }) };
+}
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,4 @@
+# Supabase CLI project file. Maktora uses Supabase CLOUD only (no Docker, no
+# local stack): the CLI is used to `link` this folder to a cloud project and to
+# `db push` the migrations in ./migrations. See README → "Supabase Cloud setup".
+project_id = "maktora"

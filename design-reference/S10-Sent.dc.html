@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<title>Studiya — Muhrlandi va ulashildi</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Pinyon+Script&display=swap">
+<style>
+body{margin:0}
+a{color:#642B3B}a:hover{color:#4A1F2B}
+.gr{background-image:url(/_blob/f4ea41cee98a193cb1ef9827d7cc91b8);background-size:320px}
+.b1{transition:background-color .2s,transform .2s}.b1:hover{background-color:#4E2130!important}.b1:active{transform:translateY(1px)}
+.b2{transition:background-color .2s}.b2:hover{background-color:rgba(41,37,34,.05)!important}
+.ln{text-decoration:none;background-image:linear-gradient(currentColor,currentColor);background-size:0 1px;background-repeat:no-repeat;background-position:0 100%;transition:background-size .3s}.ln:hover{background-size:100% 1px}
+:focus-visible{outline:2px solid #642B3B;outline-offset:3px}
+@keyframes settle{0%{opacity:0;transform:translateY(-30px) rotate(-9deg)}70%{opacity:1;transform:translateY(4px) rotate(-3deg)}100%{transform:translateY(0) rotate(-4deg)}}
+@keyframes stamp{0%{opacity:0;transform:scale(1.6)}60%{opacity:1;transform:scale(.94)}100%{transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+<div class="gr" style="container-type: inline-size; min-height: 100vh; display: flex; flex-direction: column; background-color: #F5F0E7; color: #292522; font-family: 'DM Sans', 'Helvetica Neue', Arial, sans-serif">
+<header style="min-height: 64px; padding: 0 28px; display: flex; align-items: center; justify-content: space-between; gap: 24px; border-bottom: 1px solid rgba(41,37,34,.14)">
+<a href="Main.dc.html" style="color: #292522; text-decoration: none; font-family: 'Cormorant Garamond', Garamond, serif; font-size: 26px">Secret<em style="color: #642B3B">Link</em></a>
+<a href="D01-Archive.dc.html" style="font-size: 14px; color: #292522; min-height: 44px; display: flex; align-items: center">Arxivingiz</a>
+</header>
+<main style="flex: 1; max-width: 1200px; width: 100%; margin: 0 auto; box-sizing: border-box; padding: 48px clamp(24px, 4cqi, 64px); display: grid; grid-template-columns: repeat(auto-fit, minmax(min(460px, 100%), 1fr)); gap: 56px; align-items: center">
+<div style="display: flex; flex-direction: column; gap: 22px">
+<div style="position: relative; width: 300px; animation: settle 1.2s cubic-bezier(.2,.7,.2,1) both; filter: drop-shadow(0 20px 24px rgba(41,37,34,.2))">
+<dc-import name="Envelope" paper="#F1EADF" liner="#642B3B" seal-color="#642B3B" monogram="L" addressee="Leylaga" hint-size="300px,200px"></dc-import>
+<span aria-hidden="true" style="position: absolute; right: -18px; top: -18px; width: 56px; height: 56px; border-radius: 50%; background-color: #2F5D46; display: flex; align-items: center; justify-content: center; animation: stamp .6s .9s cubic-bezier(.2,.7,.2,1) both"><svg width="22" height="22" viewBox="0 0 14 14"><path d="M2 7.5 L5.5 11 L12 3.5" fill="none" stroke="#F5F0E7" stroke-width="1.6"></path></svg></span>
+</div>
+<h1 style="margin: 0; font-family: 'Cormorant Garamond', Garamond, 'Times New Roman', serif; font-weight: 400; font-size: 60px; line-height: 1">Muhrlandi.<br><em style="color: #642B3B">Xat Leylaga yo‘lda.</em></h1>
+<p style="margin: 0; max-width: 480px; font-size: 16px; line-height: 1.65; color: #5E5650">U 18-dekabr, payshanba kuni uning vaqti bilan soat 08:00 da ochiladi. Ungacha u konvert va sokin teskari sanoqni ko‘radi. Aynan o‘sha lahzada unga havolani SMS qilamiz.</p>
+<div style="display: flex; flex-direction: column; gap: 8px; max-width: 520px">
+<label for="link" style="font-size: 13px; font-weight: 500">Maxfiy havolangiz</label>
+<div style="display: flex; gap: 8px">
+<input id="link" type="text" readonly value="secretlink.app/l/7Hq2-mV9x" style="flex: 1; min-width: 0; min-height: 52px; padding: 0 16px; border: 1px solid rgba(41,37,34,.35); border-radius: 2px; background-color: #FBF8F2; font-family: inherit; font-size: 16px; color: #292522">
+<button type="button" onClick="{{copy}}" class="{{copyClass}}" style="{{copyStyle}}">{{copyLabel}}</button>
+</div>
+<span role="status" aria-live="polite" style="font-size: 13px; min-height: 18px; color: #2F5D46">{{copyMsg}}</span>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px">
+<span style="font-size: 13px; color: #5E5650; margin-right: 4px">Yoki shu orqali yuboring</span>
+<button type="button" class="b2" style="min-height: 44px; padding: 0 16px; border: 1px solid rgba(41,37,34,.3); border-radius: 2px; background: transparent; font-family: inherit; font-size: 14px; cursor: pointer">WhatsApp</button>
+<button type="button" class="b2" style="min-height: 44px; padding: 0 16px; border: 1px solid rgba(41,37,34,.3); border-radius: 2px; background: transparent; font-family: inherit; font-size: 14px; cursor: pointer">Telegram</button>
+<button type="button" class="b2" style="min-height: 44px; padding: 0 16px; border: 1px solid rgba(41,37,34,.3); border-radius: 2px; background: transparent; font-family: inherit; font-size: 14px; cursor: pointer">Email</button>
+<button type="button" class="b2" style="min-height: 44px; padding: 0 16px; border: 1px solid rgba(41,37,34,.3); border-radius: 2px; background: transparent; font-family: inherit; font-size: 14px; cursor: pointer">Xabarlar</button>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 18px">
+<div class="gr" style="width: 340px; max-width: 100%; box-sizing: border-box; background-color: #FBF8F2; border: 1px solid rgba(41,37,34,.16); box-shadow: 0 30px 50px -34px rgba(41,37,34,.5); padding: 32px; display: flex; flex-direction: column; align-items: center; gap: 18px; transform: rotate(1.5deg)">
+<span style="font-size: 10px; letter-spacing: .2em; text-transform: uppercase; color: #6E5836">Shaxsiy xat:</span>
+<span style="font-family: 'Cormorant Garamond', Garamond, serif; font-style: italic; font-size: 38px; line-height: 1">Leyla</span>
+<svg viewBox="-2 -2 33 33" width="200" height="200" role="img" aria-label="secretlink.app/l/7Hq2-mV9x uchun QR kod" shape-rendering="crispEdges"><rect x="-2" y="-2" width="33" height="33" fill="#FBF8F2"></rect><path d="M0 0h1v1h-1zM1 0h1v1h-1zM2 0h1v1h-1zM3 0h1v1h-1zM4 0h1v1h-1zM5 0h1v1h-1zM6 0h1v1h-1zM12 0h1v1h-1zM13 0h1v1h-1zM16 0h1v1h-1zM17 0h1v1h-1zM18 0h1v1h-1zM19 0h1v1h-1zM20 0h1v1h-1zM22 0h1v1h-1zM23 0h1v1h-1zM24 0h1v1h-1zM25 0h1v1h-1zM26 0h1v1h-1zM27 0h1v1h-1zM28 0h1v1h-1zM0 1h1v1h-1zM6 1h1v1h-1zM8 1h1v1h-1zM9 1h1v1h-1zM10 1h1v1h-1zM14 1h1v1h-1zM15 1h1v1h-1zM16 1h1v1h-1zM18 1h1v1h-1zM19 1h1v1h-1zM22 1h1v1h-1zM28 1h1v1h-1zM0 2h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM6 2h1v1h-1zM9 2h1v1h-1zM11 2h1v1h-1zM13 2h1v1h-1zM14 2h1v1h-1zM16 2h1v1h-1zM20 2h1v1h-1zM22 2h1v1h-1zM24 2h1v1h-1zM25 2h1v1h-1zM26 2h1v1h-1zM28 2h1v1h-1zM0 3h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM6 3h1v1h-1zM10 3h1v1h-1zM13 3h1v1h-1zM14 3h1v1h-1zM15 3h1v1h-1zM18 3h1v1h-1zM19 3h1v1h-1zM20 3h1v1h-1zM22 3h1v1h-1zM24 3h1v1h-1zM25 3h1v1h-1zM26 3h1v1h-1zM28 3h1v1h-1zM0 4h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM6 4h1v1h-1zM8 4h1v1h-1zM14 4h1v1h-1zM17 4h1v1h-1zM18 4h1v1h-1zM19 4h1v1h-1zM22 4h1v1h-1zM24 4h1v1h-1zM25 4h1v1h-1zM26 4h1v1h-1zM28 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM10 5h1v1h-1zM11 5h1v1h-1zM12 5h1v1h-1zM13 5h1v1h-1zM17 5h1v1h-1zM18 5h1v1h-1zM19 5h1v1h-1zM22 5h1v1h-1zM28 5h1v1h-1zM0 6h1v1h-1zM1 6h1v1h-1zM2 6h1v1h-1zM3 6h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h1v1h-1zM23 6h1v1h-1zM24 6h1v1h-1zM25 6h1v1h-1zM26 6h1v1h-1zM27 6h1v1h-1zM28 6h1v1h-1zM9 7h1v1h-1zM10 7h1v1h-1zM12 7h1v1h-1zM13 7h1v1h-1zM14 7h1v1h-1zM16 7h1v1h-1zM17 7h1v1h-1zM19 7h1v1h-1zM0 8h1v1h-1zM2 8h1v1h-1zM4 8h1v1h-1zM6 8h1v1h-1zM11 8h1v1h-1zM12 8h1v1h-1zM14 8h1v1h-1zM15 8h1v1h-1zM16 8h1v1h-1zM17 8h1v1h-1zM18 8h1v1h-1zM24 8h1v1h-1zM27 8h1v1h-1zM0 9h1v1h-1zM3 9h1v1h-1zM5 9h1v1h-1zM7 9h1v1h-1zM12 9h1v1h-1zM14 9h1v1h-1zM15 9h1v1h-1zM20 9h1v1h-1zM21 9h1v1h-1zM22 9h1v1h-1zM25 9h1v1h-1zM28 9h1v1h-1zM4 10h1v1h-1zM5 10h1v1h-1zM6 10h1v1h-1zM8 10h1v1h-1zM9 10h1v1h-1zM11 10h1v1h-1zM12 10h1v1h-1zM13 10h1v1h-1zM16 10h1v1h-1zM17 10h1v1h-1zM21 10h1v1h-1zM22 10h1v1h-1zM26 10h1v1h-1zM27 10h1v1h-1zM28 10h1v1h-1zM2 11h1v1h-1zM3 11h1v1h-1zM10 11h1v1h-1zM11 11h1v1h-1zM12 11h1v1h-1zM15 11h1v1h-1zM17 11h1v1h-1zM18 11h1v1h-1zM19 11h1v1h-1zM23 11h1v1h-1zM27 11h1v1h-1zM0 12h1v1h-1zM2 12h1v1h-1zM5 12h1v1h-1zM6 12h1v1h-1zM7 12h1v1h-1zM8 12h1v1h-1zM9 12h1v1h-1zM10 12h1v1h-1zM11 12h1v1h-1zM12 12h1v1h-1zM15 12h1v1h-1zM17 12h1v1h-1zM18 12h1v1h-1zM20 12h1v1h-1zM21 12h1v1h-1zM22 12h1v1h-1zM23 12h1v1h-1zM25 12h1v1h-1zM27 12h1v1h-1zM28 12h1v1h-1zM0 13h1v1h-1zM1 13h1v1h-1zM2 13h1v1h-1zM3 13h1v1h-1zM4 13h1v1h-1zM7 13h1v1h-1zM12 13h1v1h-1zM13 13h1v1h-1zM16 13h1v1h-1zM17 13h1v1h-1zM18 13h1v1h-1zM20 13h1v1h-1zM22 13h1v1h-1zM25 13h1v1h-1zM28 13h1v1h-1zM1 14h1v1h-1zM2 14h1v1h-1zM6 14h1v1h-1zM7 14h1v1h-1zM10 14h1v1h-1zM12 14h1v1h-1zM14 14h1v1h-1zM17 14h1v1h-1zM20 14h1v1h-1zM21 14h1v1h-1zM22 14h1v1h-1zM23 14h1v1h-1zM25 14h1v1h-1zM27 14h1v1h-1zM28 14h1v1h-1zM2 15h1v1h-1zM4 15h1v1h-1zM9 15h1v1h-1zM10 15h1v1h-1zM11 15h1v1h-1zM13 15h1v1h-1zM14 15h1v1h-1zM15 15h1v1h-1zM17 15h1v1h-1zM18 15h1v1h-1zM20 15h1v1h-1zM21 15h1v1h-1zM23 15h1v1h-1zM25 15h1v1h-1zM27 15h1v1h-1zM0 16h1v1h-1zM1 16h1v1h-1zM4 16h1v1h-1zM5 16h1v1h-1zM6 16h1v1h-1zM7 16h1v1h-1zM8 16h1v1h-1zM12 16h1v1h-1zM14 16h1v1h-1zM15 16h1v1h-1zM19 16h1v1h-1zM20 16h1v1h-1zM21 16h1v1h-1zM22 16h1v1h-1zM25 16h1v1h-1zM27 16h1v1h-1zM28 16h1v1h-1zM2 17h1v1h-1zM3 17h1v1h-1zM4 17h1v1h-1zM5 17h1v1h-1zM7 17h1v1h-1zM9 17h1v1h-1zM12 17h1v1h-1zM14 17h1v1h-1zM21 17h1v1h-1zM22 17h1v1h-1zM25 17h1v1h-1zM26 17h1v1h-1zM28 17h1v1h-1zM0 18h1v1h-1zM3 18h1v1h-1zM4 18h1v1h-1zM5 18h1v1h-1zM6 18h1v1h-1zM10 18h1v1h-1zM12 18h1v1h-1zM13 18h1v1h-1zM16 18h1v1h-1zM18 18h1v1h-1zM21 18h1v1h-1zM23 18h1v1h-1zM24 18h1v1h-1zM27 18h1v1h-1zM28 18h1v1h-1zM1 19h1v1h-1zM3 19h1v1h-1zM5 19h1v1h-1zM9 19h1v1h-1zM10 19h1v1h-1zM11 19h1v1h-1zM12 19h1v1h-1zM16 19h1v1h-1zM17 19h1v1h-1zM21 19h1v1h-1zM25 19h1v1h-1zM27 19h1v1h-1zM0 20h1v1h-1zM2 20h1v1h-1zM6 20h1v1h-1zM7 20h1v1h-1zM8 20h1v1h-1zM9 20h1v1h-1zM11 20h1v1h-1zM12 20h1v1h-1zM17 20h1v1h-1zM19 20h1v1h-1zM20 20h1v1h-1zM21 20h1v1h-1zM22 20h1v1h-1zM23 20h1v1h-1zM24 20h1v1h-1zM8 21h1v1h-1zM13 21h1v1h-1zM15 21h1v1h-1zM16 21h1v1h-1zM17 21h1v1h-1zM18 21h1v1h-1zM19 21h1v1h-1zM20 21h1v1h-1zM24 21h1v1h-1zM26 21h1v1h-1zM27 21h1v1h-1zM28 21h1v1h-1zM0 22h1v1h-1zM1 22h1v1h-1zM2 22h1v1h-1zM3 22h1v1h-1zM4 22h1v1h-1zM5 22h1v1h-1zM6 22h1v1h-1zM11 22h1v1h-1zM12 22h1v1h-1zM14 22h1v1h-1zM18 22h1v1h-1zM19 22h1v1h-1zM20 22h1v1h-1zM22 22h1v1h-1zM24 22h1v1h-1zM25 22h1v1h-1zM27 22h1v1h-1zM28 22h1v1h-1zM0 23h1v1h-1zM6 23h1v1h-1zM9 23h1v1h-1zM10 23h1v1h-1zM11 23h1v1h-1zM13 23h1v1h-1zM14 23h1v1h-1zM15 23h1v1h-1zM16 23h1v1h-1zM17 23h1v1h-1zM18 23h1v1h-1zM20 23h1v1h-1zM24 23h1v1h-1zM25 23h1v1h-1zM27 23h1v1h-1zM28 23h1v1h-1zM0 24h1v1h-1zM2 24h1v1h-1zM3 24h1v1h-1zM4 24h1v1h-1zM6 24h1v1h-1zM8 24h1v1h-1zM9 24h1v1h-1zM11 24h1v1h-1zM14 24h1v1h-1zM15 24h1v1h-1zM16 24h1v1h-1zM17 24h1v1h-1zM18 24h1v1h-1zM20 24h1v1h-1zM21 24h1v1h-1zM22 24h1v1h-1zM23 24h1v1h-1zM24 24h1v1h-1zM28 24h1v1h-1zM0 25h1v1h-1zM2 25h1v1h-1zM3 25h1v1h-1zM4 25h1v1h-1zM6 25h1v1h-1zM9 25h1v1h-1zM10 25h1v1h-1zM11 25h1v1h-1zM14 25h1v1h-1zM16 25h1v1h-1zM17 25h1v1h-1zM18 25h1v1h-1zM19 25h1v1h-1zM20 25h1v1h-1zM23 25h1v1h-1zM24 25h1v1h-1zM26 25h1v1h-1zM27 25h1v1h-1zM28 25h1v1h-1zM0 26h1v1h-1zM2 26h1v1h-1zM3 26h1v1h-1zM4 26h1v1h-1zM6 26h1v1h-1zM8 26h1v1h-1zM10 26h1v1h-1zM11 26h1v1h-1zM12 26h1v1h-1zM14 26h1v1h-1zM17 26h1v1h-1zM18 26h1v1h-1zM19 26h1v1h-1zM23 26h1v1h-1zM24 26h1v1h-1zM25 26h1v1h-1zM28 26h1v1h-1zM0 27h1v1h-1zM6 27h1v1h-1zM11 27h1v1h-1zM14 27h1v1h-1zM15 27h1v1h-1zM16 27h1v1h-1zM17 27h1v1h-1zM19 27h1v1h-1zM20 27h1v1h-1zM21 27h1v1h-1zM22 27h1v1h-1zM24 27h1v1h-1zM27 27h1v1h-1zM0 28h1v1h-1zM1 28h1v1h-1zM2 28h1v1h-1zM3 28h1v1h-1zM4 28h1v1h-1zM5 28h1v1h-1zM6 28h1v1h-1zM8 28h1v1h-1zM13 28h1v1h-1zM15 28h1v1h-1zM16 28h1v1h-1zM17 28h1v1h-1zM18 28h1v1h-1zM19 28h1v1h-1zM20 28h1v1h-1zM21 28h1v1h-1zM22 28h1v1h-1zM24 28h1v1h-1zM25 28h1v1h-1zM27 28h1v1h-1zM28 28h1v1h-1z" fill="#292522"></path></svg>
+<span style="font-size: 12px; color: #5E5650; text-align: center; line-height: 1.5">Telefon kamerasi bilan skanerlang.<br>18-dekabr, 08:00 da ochiladi</span>
+</div>
+<div style="display: flex; gap: 10px">
+<button type="button" class="b2" style="min-height: 44px; padding: 0 16px; border: 1px solid rgba(41,37,34,.3); border-radius: 2px; background: transparent; font-family: inherit; font-size: 14px; cursor: pointer">Kartochkani yuklab olish</button>
+<button type="button" class="b2" style="min-height: 44px; padding: 0 16px; border: 1px solid rgba(41,37,34,.3); border-radius: 2px; background: transparent; font-family: inherit; font-size: 14px; cursor: pointer">Chop etish</button>
+</div>
+<span style="font-size: 13px; color: #5E5650; max-width: 300px; text-align: center">Chop etilgan kartochkani gullar, kitob yoki palto cho‘ntagiga soling.</span>
+</div>
+</main>
+<footer style="padding: 18px 28px; border-top: 1px solid rgba(41,37,34,.14); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; font-size: 14px">
+<a href="D04-Scheduled.dc.html" class="ln" style="color: #292522">Rejalashtirilgan xatlarda ko‘rish</a>
+<a href="S01-Occasion.dc.html" class="ln" style="color: #642B3B; font-weight: 500">Yana bir xat yozish →</a>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+renderVals() {
+const c = !!(this.state && this.state.copied);
+return {
+copy: () => { this.setState({ copied: true }); try { navigator.clipboard && navigator.clipboard.writeText('https://secretlink.app/l/7Hq2-mV9x'); } catch (e) {} setTimeout(() => this.setState({ copied: false }), 2400); },
+copyLabel: c ? 'Nusxalandi' : 'Havolani nusxalash', copyMsg: c ? 'Nusxalandi. Leyla ko‘radigan joyga joylashtiring.' : '', copyClass: c ? '' : 'b1',
+copyStyle: 'min-height:52px;padding:0 22px;border:0;border-radius:2px;font-family:inherit;font-size:15px;font-weight:500;cursor:pointer;color:#F5F0E7;background-color:' + (c ? '#2F5D46' : '#642B3B')
+};
+}
+}
+</script>
+</body>
+</html>

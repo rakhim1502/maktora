@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<title>Xat — Ochilish</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Pinyon+Script&display=swap">
+<style>
+body{margin:0}
+.gr{background-image:url(/_blob/f4ea41cee98a193cb1ef9827d7cc91b8);background-size:320px}
+:focus-visible{outline:2px solid #642B3B;outline-offset:4px}
+@keyframes flap{0%{transform:scaleY(-.85)}100%{transform:scaleY(1)}}
+@keyframes rise{0%{transform:translateY(190px)}100%{transform:translateY(-30px)}}
+@keyframes up{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes fadeOut{0%,60%{opacity:1}100%{opacity:0}}
+.op .env-flap{transform-box:fill-box;transform-origin:50% 100%;animation:flap .9s .2s cubic-bezier(.3,.7,.2,1) both}
+.op .env-letter{animation:rise 1.5s 1s cubic-bezier(.2,.7,.2,1) both}
+.cap1{animation:fadeOut 2.4s both}
+.u{animation:up .8s 2.4s cubic-bezier(.2,.7,.2,1) both}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.op .env-letter{transform:translateY(-30px)}}
+</style>
+</helmet>
+<div class="gr" style="width: 390px; height: 844px; box-sizing: border-box; overflow: hidden; background-color: #DCC7C1; color: #292522; font-family: 'DM Sans', 'Helvetica Neue', Arial, sans-serif; padding: 56px 24px 32px; display: flex; flex-direction: column; align-items: center; justify-content: space-between">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; min-height: 64px">
+<span class="cap1" role="status" style="font-size: 11px; letter-spacing: .22em; text-transform: uppercase; color: #4A433E">Ochilish</span>
+<span class="u" style="font-family: 'Cormorant Garamond', Garamond, serif; font-style: italic; font-size: 28px">Ikki buklangan xat.</span>
+</div>
+<sc-if value="{{even}}" hint-placeholder-val="{{ true }}">
+<div class="op" style="width: 330px; filter: drop-shadow(0 30px 26px rgba(41,37,34,.25))"><dc-import name="Envelope" paper="#F1EADF" liner="#642B3B" open="{{ true }}" hint-size="330px,352px"></dc-import></div>
+</sc-if>
+<sc-if value="{{odd}}" hint-placeholder-val="{{ false }}">
+<div class="op" style="width: 330px; filter: drop-shadow(0 30px 26px rgba(41,37,34,.25))"><dc-import name="Envelope" paper="#F1EADF" liner="#642B3B" open="{{ true }}" hint-size="330px,352px"></dc-import></div>
+</sc-if>
+<div class="u" style="display: flex; flex-direction: column; align-items: center; gap: 12px">
+<a href="R05-Unfold.dc.html" style="min-height: 52px; padding: 0 30px; display: flex; align-items: center; background-color: #642B3B; color: #F5F0E7; text-decoration: none; font-size: 15px; font-weight: 500; letter-spacing: .03em; border-radius: 2px">Xatni chiqarish</a>
+<button type="button" onClick="{{replay}}" style="min-height: 44px; padding: 0 14px; border: 0; background: transparent; font-family: inherit; font-size: 13px; color: #292522; text-decoration: underline; cursor: pointer">Yana bir bor ko‘rish</button>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() {
+const n = (this.state && this.state.n) || 0;
+return { even: n % 2 === 0, odd: n % 2 === 1, replay: () => this.setState({ n: n + 1 }) };
+}
+}
+</script>
+</body>
+</html>

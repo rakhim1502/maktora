@@ -1,0 +1,2132 @@
+{
+  "meta": {
+    "title": "Maktora — muhrlangan shaxsiy xatlar",
+    "titleTemplate": "%s · Maktora",
+    "description": "Maktora ko‘nglingizdagini muhrlangan xatga aylantiradi — o‘z so‘zlaringiz bilan yozilgan, siz tanlagan lahzada faqat bir kishi ochadigan xatga."
+  },
+  "brand": {
+    "name": "Maktora",
+    "homeLabel": "Maktora bosh sahifasi",
+    "tagline": "Ba’zi narsalar shunchalik qadrliki, oddiy xabarga sig‘maydi."
+  },
+  "a11y": {
+    "skipToContent": "Asosiy qismga o‘tish"
+  },
+  "nav": {
+    "label": "Asosiy",
+    "collection": "To‘plam",
+    "howItWorks": "Qanday ishlaydi",
+    "pricing": "Narxlar",
+    "faq": "Savollar",
+    "signIn": "Kirish",
+    "write": "Xat yozish"
+  },
+  "language": {
+    "label": "Til",
+    "switcherLabel": "Tilni tanlash",
+    "uz": "O‘zbekcha",
+    "en": "English"
+  },
+  "footer": {
+    "atelier": "Atelye",
+    "collection": "To‘plam",
+    "howItWorks": "Qanday ishlaydi",
+    "pricing": "Narxlar",
+    "help": "Yordam",
+    "faq": "Savollar",
+    "privacy": "Maxfiylik",
+    "contact": "Atelye bilan bog‘lanish",
+    "account": "Hisob",
+    "signIn": "Kirish",
+    "archive": "Arxivingiz",
+    "write": "Xat yozish",
+    "copyright": "© Maktora. Qog‘oz, mum va sabr bilan yaratilgan.",
+    "promise": "Odatiy holda maxfiy · Reklamasiz · Xatlaringiz hech qachon sotilmaydi"
+  },
+  "common": {
+    "loading": "Yuklanmoqda…",
+    "saving": "Saqlanmoqda…",
+    "saved": "Saqlandi",
+    "savedJustNow": "Saqlandi · hozirgina",
+    "close": "Yopish",
+    "back": "Orqaga",
+    "undo": "Qaytarish",
+    "optional": "ixtiyoriy",
+    "notifications": "Bildirishnomalar",
+    "cancel": "Bekor qilish"
+  },
+  "stationery": {
+    "envelopeSealed": "Muhrlangan konvert",
+    "envelopeSealedFor": "Muhrlangan konvert, {name}",
+    "envelopeOpen": "Ichida xat bor ochilgan konvert"
+  },
+  "status": {
+    "scheduled": "{date} ochiladi",
+    "opened": "Ochilgan · {when}",
+    "delivered": "Yetkazilgan · ochilmagan",
+    "draft": "Qoralama · {step}-qadam"
+  },
+  "notFound": {
+    "title": "Bu sahifa topilmadi.",
+    "body": "Havola eskirgan yoki manzilda xato bo‘lishi mumkin. Sizga xat yuborilgan bo‘lsa, havolani to‘liq nusxalaganingizni tekshiring.",
+    "home": "Bosh sahifaga qaytish"
+  },
+  "home": {
+    "volume": "I jild — Qishki maktublar",
+    "contents": "Xatlar · Esdaliklar · Syurprizlar",
+    "heroTitle": "Ba’zi narsalar shunchalik qadrliki, <em>oddiy xabarga sig‘maydi.</em>",
+    "heroBody": "Maktora ko‘nglingizdagini muhrlangan xatga aylantiradi — o‘z so‘zlaringiz bilan yozilgan, qog‘oz va mumga o‘ralgan, siz tanlagan lahzada faqat bir kishi ochadigan xatga.",
+    "ctaWrite": "Xat yozish",
+    "ctaSeeOpening": "Xat qanday ochilishini ko‘ring",
+    "sampleAddressee": "Leylaga",
+    "sampleOpensLabel": "Ochiladi",
+    "sampleOpensAt": "18-dekabr, 08:00",
+    "heroIllustration": "Leylaga atalgan muhrlangan konvert, 18-dekabr kuni soat 08:00 da ochiladi",
+    "ribbonLabel": "Maktora xatlari yoziladigan munosabatlar",
+    "ribbon": {
+      "anniversaries": "Yubileylar",
+      "birthdays": "Tug‘ilgan kunlar",
+      "proposals": "Sovchilik",
+      "distance": "Uzoq masofa",
+      "apologies": "Kechirim",
+      "babies": "Chaqaloqlar",
+      "justBecause": "Shunchaki"
+    },
+    "ritualTitle": "Marosim,<br></br><em>uch pardada.</em>",
+    "ritualIntro": "Har bir xat bir xil sokin marosimdan o‘tadi. Siz yozasiz; biz muhrlab saqlaymiz; vaqti kelganda u ochadi.",
+    "acts": {
+      "write": {
+        "title": "Yozing",
+        "body": "Qog‘ozdek sahifada yozing. Suratlar, ovozli xabar, muhim satrdan oldin to‘xtam qo‘shing."
+      },
+      "seal": {
+        "title": "Muhrlang",
+        "body": "Qog‘oz, mum va monogrammani tanlang. Faqat u javob bera oladigan savol bilan qulflang va ochilish daqiqasini belgilang."
+      },
+      "open": {
+        "title": "Oching",
+        "body": "Muhr sinadi, konvert ochiladi, xat o‘qish sur’atida yoyiladi — oxirgi sahifada esa siz yashirgan narsa kutib turadi."
+      }
+    },
+    "sampleEyebrow": "Namuna xat",
+    "samplePlace": "Toshkent, 18-dekabr",
+    "sampleGreeting": "Leyla —",
+    "sampleP1": "O‘n yil oldin metroda xaritani teskari ushlab turganim uchun ustimdan kulgan eding. O‘shandan beri bizning har bir lahzamizni asrab keldim: kichkina xonadon, uzun qish, «ha» degan yozimiz.",
+    "sampleP2": "Bu tabriknoma emas. Bu ko‘pdan beri yozmoqchi bo‘lgan xatim. Tayyor bo‘lganingda sahifani varaqla.",
+    "sampleSignature": "Doim seniki, Amir",
+    "recipientEyebrow": "Qabul qiluvchi uchun",
+    "recipientTitle": "Bu — xat,<br></br><em>havola emas.</em>",
+    "recipientBody": "Yetib boradigan narsa — qog‘ozdek tutadigan shaxsiy sahifa. U ochilguncha muhrlangan holda kutadi, o‘qish sur’atida yoyiladi va so‘zlaringizni siz qanday yozgan bo‘lsangiz, shundayligicha saqlaydi.",
+    "recipientFeatures": {
+      "lock": "Parol yoki faqat u javob bera oladigan savol",
+      "time": "Uning vaqt mintaqasida daqiqasigacha belgilangan ochilish",
+      "media": "Suratlar, ovozli xabar va yashirin so‘nggi sahifa"
+    },
+    "openSample": "Namuna xatni ochish",
+    "collectionEyebrow": "To‘plamdan",
+    "collectionTitle": "Har bir tuyg‘u<br></br><em>uchun o‘z qog‘ozi.</em>",
+    "allTemplates": "Barcha shablonlar",
+    "phoneEyebrow": "Uning qo‘lidagi telefon uchun",
+    "phoneTitle": "Xabarlar kelgan<br></br><em>joyda ochiladi.</em>",
+    "phoneBody": "Ko‘pchilik xatlar WhatsApp, Telegram yoki iMessage orqali ochiladi. Shuning uchun har bir xat avvalo telefon uchun yaratilgan: bir qo‘l bilan, ovoz ixtiyoriy, hech narsa o‘rnatish shart emas.",
+    "phoneMockLabel": "Telefonda ochilishini kutayotgan, Leyla uchun muhrlangan xat",
+    "phoneMockFor": "Shaxsiy xat:",
+    "phoneMockName": "Leyla",
+    "phoneMockHint": "Tayyor bo‘lganingizda muhrga teging",
+    "phoneFeatures": {
+      "noAccount": {
+        "title": "Ilova ham, hisob ham kerak emas",
+        "body": "Qabul qiluvchiga faqat havola kerak."
+      },
+      "preview": {
+        "title": "Sirni ochmaydigan havola ko‘rinishi",
+        "body": "Chatda ism ham, sir ham ko‘rinmaydi."
+      },
+      "calm": {
+        "title": "Tabiatan sokin",
+        "body": "Kam harakat va ekran o‘quvchiga tayyor."
+      },
+      "opened": {
+        "title": "Ochilganini bilasiz",
+        "body": "Muhr singanda sizga xabar beramiz."
+      }
+    },
+    "closingTitle": "Ko‘pdan beri yozmoqchi <em>bo‘lgan xatingizni yozing.</em>",
+    "closingCta": "Xatni boshlash",
+    "closingNote": "Birinchi xatingiz bizdan sovg‘a. Yozishni boshlash uchun karta kerak emas."
+  },
+  "occasions": {
+    "anniversary": "Yubiley",
+    "birthday": "Tug‘ilgan kun",
+    "distance": "Uzoq masofa",
+    "thanks": "Rahmat",
+    "apology": "Kechirim",
+    "just": "Shunchaki",
+    "arrival": "Chaqaloq",
+    "proposal": "Sovchilik"
+  },
+  "howItWorks": {
+    "metaTitle": "Qanday ishlaydi",
+    "metaDescription": "Birinchi satrdan to muhr sindirilgan lahzagacha: Maktora’da xat qanday yoziladi, muhrlanadi va ochiladi.",
+    "eyebrow": "Qanday ishlaydi",
+    "title": "Birinchi satrdan to <em>muhr sindirilgan lahzagacha.</em>",
+    "intro": "Shoshilmasdan, besh bobda. Ko‘pchilik xatlar yigirma daqiqada tayyor bo‘ladi; istalgan paytda saqlab, keyin qaytishingiz mumkin.",
+    "chaptersLabel": "Boblar",
+    "chapters": {
+      "write": {
+        "nav": "Xatni yozing",
+        "title": "Qog‘ozdek tuyuladigan<br></br>sahifada yozing.",
+        "body": "Munosabat va kim uchunligini tanlang, so‘ng yozing. Muharrir xalaqit bermaydi: sahifa, qalam va bir nechta yumshoq vosita — keyingi satrni ushlab turuvchi to‘xtam, imzo uchun joy, birinchi gap kelmasa yordamchi iboralar."
+      },
+      "wrap": {
+        "nav": "Qog‘oz va mumga o‘rang",
+        "title": "Uni qog‘oz,<br></br>mum va suratlarga o‘rang.",
+        "body": "Konvert, ichki qoplama, mum rangi va unga bosiladigan harfni tanlang. {photos} tagacha surat, ovozli xabar yoki qisqa film qo‘shing. Har bir tanlov yoningizdagi jonli ko‘rinishda darhol aks etadi."
+      },
+      "seal": {
+        "nav": "Muhrlang, qulflang, vaqtini belgilang",
+        "title": "Muhrlang, qulflang,<br></br>daqiqasini tanlang.",
+        "body": "Faqat u javob bera oladigan savol bering yoki parol qo‘ying. Ochilishni uning vaqt mintaqasida belgilang — shu paytgacha havolada muhrlangan konvert va sokin teskari sanoq ko‘rinadi."
+      },
+      "send": {
+        "nav": "Bitta maxfiy havola yuboring",
+        "title": "Bitta maxfiy havola.<br></br><em>Hech narsa sirni oshkor qilmaydi.</em>",
+        "body": "Havolani nusxalang, QR kodni bosma kartochkaga chiqaring yoki biz uni email orqali yetkazamiz. Chatda faqat xat kutayotgani ko‘rinadi — so‘zlaringiz, ismlar yoki suratlar hech qachon ko‘rinmaydi."
+      },
+      "open": {
+        "nav": "U ochadi",
+        "title": "U xatni ochadi —<br></br><em>shoshilmay, ataylab.</em>",
+        "body": "Muhrni bosadi, qopqoq ko‘tariladi, xat yoyiladi. So‘ng suratlar va ovozingiz, eng oxirida esa siz yashirgan narsa. Tugatgach, sizga munosabat bildirishi yoki javob yozishi mumkin."
+      }
+    },
+    "editorMock": {
+      "label": "Xat muharriri namunasi",
+      "bold": "Qalin",
+      "italic": "Qiya",
+      "pause": "To‘xtam",
+      "signature": "Imzo",
+      "words": "214 so‘z",
+      "line1": "Leyla — o‘n yil oldin metroda xaritani teskari ushlab turganim uchun ustimdan kulgan eding.",
+      "pauseMark": "to‘xtam · 2 soniya",
+      "line2": "O‘shandan beri bizning har bir lahzamizni asrab keldim."
+    },
+    "papers": {
+      "porcelain": "Chinni · bordo mum",
+      "night": "Siyoh tun · oltin mum",
+      "rose": "Xira atirgul · siyoh mum",
+      "ivory": "Fil suyagi · qirmizi mum"
+    },
+    "lockCard": {
+      "questionLabel": "Uning savoli",
+      "question": "Ilk bor qayerda uchrashganmiz?",
+      "answers": "Qabul qilinadigan javoblar: «metro», «metroda», «Chilonzor yo‘li» — katta harf va bo‘shliqlar hisobga olinmaydi",
+      "opensLabel": "Ochiladi",
+      "opensValue": "18-dek, 08:00",
+      "timeLabel": "Uning vaqti",
+      "timeValue": "Toshkent",
+      "expiryLabel": "Havola muddati",
+      "expiryValue": "Hech qachon"
+    },
+    "chatMock": {
+      "label": "Chatdagi havola ko‘rinishi namunasi",
+      "message": "Payshanba ertalabgacha ochma.",
+      "previewTitle": "Sizni shaxsiy xat kutmoqda",
+      "previewMeta": "maktora · muhrlangan"
+    },
+    "stages": {
+      "seal": "Muhr",
+      "opening": "Ochilish",
+      "letter": "Xat",
+      "surprise": "Syurpriz",
+      "letterGreeting": "Leyla —",
+      "letterLine": "O‘n yil oldin metroda ustimdan kulgan eding…",
+      "letterSignature": "Amir",
+      "surpriseLine": "Yana bir narsa bor."
+    },
+    "closingTitle": "Hozir yigirma daqiqa.<br></br><em>Yillar davomida saqlanadi.</em>",
+    "closingCta": "Xatni boshlash",
+    "closingFaq": "Savollarni o‘qish"
+  },
+  "templates": {
+    "metaTitle": "To‘plam",
+    "metaDescription": "Maktora shablonlari: har biri konvert, ichki qoplama, mum, xat qog‘ozi va ochilish usulidan iborat to‘liq to‘plam.",
+    "eyebrow": "To‘plam · Qish",
+    "title": "Qog‘oz, mum<br></br><em>va munosabatlar.</em>",
+    "intro": "Har bir shablon to‘liq to‘plam: konvert, ichki qoplama, mum, xat qog‘ozi va ochilish usuli. Boshlaganingizdan so‘ng hammasini o‘zgartirish mumkin.",
+    "featuredEyebrow": "Atelye tanlovi",
+    "featuredView": "«{name}»ni ko‘rish",
+    "filterLabel": "Munosabat bo‘yicha saralash",
+    "filterAll": "Hammasi",
+    "sortLabel": "Saralash",
+    "sortNewest": "Avval yangilari",
+    "sortAlpha": "A–Z",
+    "resultCount": "{count} ta shablon",
+    "tier": {
+      "included": "Kiritilgan",
+      "atelier": "Atelye"
+    },
+    "empty": {
+      "proposalTitle": "Sovchilik uchun hali hech narsa yo‘q.",
+      "proposalBody": "Sovchilik o‘z qog‘oziga loyiq; bizniki bahorda keladi. Ungacha «Oq ahd» aynan shu uchun yaratilgan.",
+      "title": "Bu munosabat uchun hali shablon yo‘q.",
+      "body": "Ungacha butun to‘plamni ko‘rib chiqing.",
+      "showAll": "Barcha shablonlarni ko‘rsatish"
+    },
+    "detail": {
+      "breadcrumb": "Navigatsiya yo‘li",
+      "stageLabel": "Ko‘rinish bosqichi",
+      "stages": {
+        "sealed": "Muhrlangan",
+        "open": "Ochilgan",
+        "letter": "Xat"
+      },
+      "deviceLabel": "Qurilma",
+      "devices": {
+        "phone": "Telefon",
+        "desktop": "Kompyuter"
+      },
+      "previewLabel": "«{name}» shablonining jonli ko‘rinishi",
+      "previewFor": "Shaxsiy xat:",
+      "previewName": "Leyla",
+      "tapSeal": "Ochish uchun muhrni bosing",
+      "openSeal": "Muhrni bosib, konvertni ochish",
+      "readLetter": "Xatni o‘qish",
+      "sampleGreeting": "Leyla —",
+      "sampleBody": "O‘n yil oldin metroda xaritani teskari ushlab turganim uchun ustimdan kulgan eding. O‘shandan beri bizning har bir lahzamizni asrab keldim.",
+      "sampleSignature": "Doim seniki, Amir",
+      "sampleNote": "Namuna matn — uning o‘rnini o‘z so‘zlaringiz egallaydi.",
+      "waxLabel": "Mum",
+      "waxLegend": "Mum rangi",
+      "wax": {
+        "burgundy": "Bordo",
+        "garnet": "Qirmizi",
+        "gold": "Antik oltin",
+        "ink": "Iliq siyoh"
+      },
+      "waxNote": "{wax} mum, bosh harfingiz bilan bosilgan",
+      "specs": {
+        "envelope": "Konvert",
+        "paper": "Xat qog‘ozi",
+        "opening": "Ochilish",
+        "holds": "Sig‘adi"
+      },
+      "openingStyles": {
+        "twoFolds": "Muhr, qopqoq, ikki buklam · taxminan 4 soniya",
+        "oneFold": "Muhr, qopqoq, bitta buklam · taxminan 3 soniya",
+        "ribbon": "Yechilgan lenta, o‘ram · taxminan 4 soniya"
+      },
+      "holds": "{photos} ta surat, ovozli xabar, film, yashirin sahifa",
+      "start": "«{name}» bilan boshlash",
+      "save": "Sevimlilarga saqlash",
+      "saved": "Sevimlilarga saqlandi",
+      "saveFailed": "Bu qurilmada saqlab bo‘lmadi — brauzer xotirasi yopiq bo‘lishi mumkin.",
+      "tierIncluded": "Barcha tariflarga kiritilgan",
+      "tierAtelier": "Maktubdosh obunasiga kiritilgan · yoki bitta xat sifatida {price}",
+      "tierAtelierNoPrice": "Maktubdosh obunasiga kiritilgan · bitta xat sifatida ham olish mumkin",
+      "related": "Bunga mos keladi",
+      "wholeCollection": "Butun to‘plam"
+    },
+    "items": {
+      "oq-ahd": {
+        "name": "Oq ahd",
+        "tags": "Yubiley · To‘y",
+        "note": "Paxtadek oq, bordo qoplama, sekin ikki buklamli ochilish.",
+        "feature": "Paxtadek oq qog‘oz, bordo ichki qoplama va bosh harfingiz bosilgan muhr. Yangilangan ahdlar, yubileylar va munosib so‘ralishi kerak bo‘lgan savollar uchun.",
+        "description": "Paxtadek oq qog‘oz va bordo ichki qoplama, bosh harfingiz bilan muhrlangan. Tortmada saqlangan xat kabi ikki sekin buklamda ochiladi.",
+        "envelope": "Paxtadek oq, bordo qoplama",
+        "paper": "Chiziqli fil suyagi rang, Cormorant shrifti"
+      },
+      "nokturn": {
+        "name": "Nokturn",
+        "tags": "Uzoq masofa · Tun",
+        "note": "Siyoh rang qog‘oz, oltin mum. Qorong‘ida ochish yoqimli.",
+        "feature": "Siyoh rang qog‘oz va oltin mum — uzoqdagi odamga, kech tunda o‘qish uchun.",
+        "description": "Siyoh rang qog‘oz va oltin mum — uzoqdagi odamga, kech tunda o‘qish uchun. Bitta sokin buklamda ochiladi.",
+        "envelope": "Siyoh tun, oltin qoplama",
+        "paper": "Fil suyagi rang, Cormorant shrifti"
+      },
+      "atirgul-albomi": {
+        "name": "Atirgul albomi",
+        "tags": "Tug‘ilgan kun · Bayram",
+        "note": "Xat ortiga tikilgan suratlar albomi.",
+        "feature": "Xira atirgul qog‘oz va qirmizi mum, xat ortida suratlar albomi bilan.",
+        "description": "Xira atirgul qog‘oz va qirmizi mum. Xatdan keyin suratlar albom kabi birma-bir varaqlanadi.",
+        "envelope": "Xira atirgul, bordo qoplama",
+        "paper": "Fil suyagi rang, suratlar uchun hoshiyali"
+      },
+      "zigir-maktub": {
+        "name": "Zig‘ir maktub",
+        "tags": "Rahmat · Kechirim",
+        "note": "Sodda va iliq. Minnatdorlik va yarashish uchun.",
+        "feature": "Zig‘ir rang qog‘oz va siyoh mum — minnatdorlik va yarashish uchun.",
+        "description": "Zig‘ir rang qog‘oz va siyoh mum, ortiqcha bezaksiz. Minnatdorlik yoki kechirim so‘zlari o‘z-o‘zidan yetarli bo‘lganda.",
+        "envelope": "Zig‘ir, siyoh qoplama",
+        "paper": "Fil suyagi rang, DM Sans shrifti"
+      },
+      "tun-ahdi": {
+        "name": "Tun ahdi",
+        "tags": "Yubiley · Tun",
+        "note": "Qirmizi-qora konvert, yashirin so‘nggi sahifa.",
+        "feature": "Qirmizi-qora konvert va oltin mum, oxirida yashirin sahifa bilan.",
+        "description": "Qirmizi-qora konvert, oltin rang qoplama va oltin mum. Eng oxirida yashirin sahifa kutadi.",
+        "envelope": "Qirmizi-qora, oltin qoplama",
+        "paper": "Fil suyagi rang, Cormorant shrifti"
+      },
+      "ilk-qor": {
+        "name": "Ilk qor",
+        "tags": "Shunchaki",
+        "note": "Deyarli oq, deyarli jimjit. Chiroyli asralgan qisqa maktub.",
+        "feature": "Qordek oq qog‘oz va oltin mum — hech qanday sababsiz yoziladigan qisqa xatlar uchun.",
+        "description": "Qordek oq qog‘oz va oltin mum. Hech qanday sababsiz yoziladigan qisqa xatlar uchun.",
+        "envelope": "Qordek oq, oltin qoplama",
+        "paper": "Fil suyagi rang, Cormorant shrifti"
+      },
+      "kichkintoy": {
+        "name": "Kichkintoy",
+        "tags": "Chaqaloq",
+        "note": "Kimdir yillar o‘tib o‘qiydigan birinchi xat uchun.",
+        "feature": "Iliq pushti qog‘oz va oltin mum, lenta bilan bog‘langan.",
+        "description": "Iliq pushti qog‘oz va oltin mum, lenta bilan bog‘langan. Yillar o‘tib o‘qiladigan birinchi xat uchun.",
+        "envelope": "Iliq pushti, oltin qoplama",
+        "paper": "Fil suyagi rang, Cormorant shrifti"
+      },
+      "katta-dasturxon": {
+        "name": "Katta dasturxon",
+        "tags": "Rahmat · Oila",
+        "note": "Butun oila nomidan yozilgan bitta xat.",
+        "feature": "Tuproq-atirgul qog‘oz va bordo mum — butun oila nomidan minnatdorlik uchun.",
+        "description": "Tuproq-atirgul rang qog‘oz va bordo mum. Butun oila nomidan yoziladigan minnatdorlik xati uchun.",
+        "envelope": "Tuproq-atirgul, siyoh qoplama",
+        "paper": "Fil suyagi rang, Cormorant shrifti"
+      }
+    }
+  },
+  "pricing": {
+    "metaTitle": "Narxlar",
+    "metaDescription": "Xat uchun to‘laysiz, o‘qish uchun — hech qachon. Birinchi xatingiz bepul.",
+    "eyebrow": "Narxlar",
+    "title": "Xat uchun to‘laysiz,<br></br><em>o‘qish uchun — hech qachon.</em>",
+    "intro": "Qabul qiluvchilar hech qachon to‘lamaydi, ro‘yxatdan o‘tmaydi va reklama ko‘rmaydi. Birinchi xatingiz bepul.",
+    "periodLabel": "To‘lov davri",
+    "periods": {
+      "month": "Oylik",
+      "year": "Yillik"
+    },
+    "per": {
+      "month": "oyiga",
+      "year": "yiliga",
+      "letter": "bir xat uchun"
+    },
+    "from": "boshlab",
+    "priceSoon": "Tez orada",
+    "priceSoonLabel": "Narx tez orada e’lon qilinadi",
+    "plans": {
+      "single": {
+        "name": "Bitta xat",
+        "tagline": "Muhim bir lahza uchun.",
+        "cta": "Bitta xat yozish",
+        "features": {
+          "core": "Asosiy to‘plam",
+          "media": "{photos} tagacha surat va {minutes} daqiqalik ovozli xabar",
+          "locks": "Parol, maxfiy savol va belgilangan ochilish vaqti",
+          "lifetime": "Havola bir yil ochiq turadi"
+        }
+      },
+      "maktubdosh": {
+        "name": "Maktubdosh",
+        "badge": "Tavsiya etamiz",
+        "tagline": "Tez-tez yozadiganlar uchun.",
+        "cta": "Maktubdosh bo‘lish",
+        "features": {
+          "unlimited": "Cheksiz xatlar",
+          "collection": "To‘liq to‘plam, Atelye qog‘ozlari bilan",
+          "media": "Har bir xatga {photos} ta surat, film va yashirin sahifa",
+          "analytics": "Munosabatlar, javoblar va xat statistikasi",
+          "archive": "Biz bilan ekansiz, arxivingiz saqlanadi"
+        }
+      },
+      "atelier": {
+        "name": "Atelye buyurtmasi",
+        "tagline": "To‘ylar, sovchilik va studiyalar uchun.",
+        "cta": "Atelye bilan gaplashish",
+        "ctaSoon": "Buyurtmalar tez orada qabul qilinadi",
+        "features": {
+          "paper": "Studiyamiz bilan yaratilgan qog‘oz va mum",
+          "monogram": "Muhr uchun chizilgan shaxsiy monogramma",
+          "signed": "Ko‘pchilik imzolagan xatlar",
+          "qr": "Taklifnomalar uchun QR kartochkalar"
+        }
+      }
+    },
+    "faqTitle": "Tanlashdan<br></br><em>oldin.</em>",
+    "faq": {
+      "stopPaying": {
+        "q": "To‘lovni to‘xtatsam, xatlarimga nima bo‘ladi?",
+        "a": "Yuborgan har bir xatingiz egasi uchun ochiq qoladi. Arxivingizni o‘qish imkoniyati saqlanadi va uni istalgan paytda yuklab olishingiz mumkin."
+      },
+      "upgrade": {
+        "q": "Bitta xatni keyinroq kengaytirsa bo‘ladimi?",
+        "a": "Ha — xat ochilmasidan oldin suratlar, film yoki yashirin sahifa qo‘shishingiz mumkin, faqat farqini to‘laysiz."
+      },
+      "recipientsPay": {
+        "q": "Qabul qiluvchilar to‘laydimi?",
+        "a": "Hech qachon. Xatni ochish va unga javob berish doim bepul."
+      }
+    },
+    "allQuestions": "Barcha savollar"
+  },
+  "faq": {
+    "metaTitle": "Savollar",
+    "metaDescription": "Maktora haqida savollar va javoblar: xat yozish, maxfiylik, qabul qiluvchilar va to‘lov.",
+    "eyebrow": "Savollar",
+    "title": "Savollar<br></br><em>va javoblar.</em>",
+    "searchLabel": "Savollardan qidirish",
+    "searchPlaceholder": "masalan: Agar u javobni unutsa-chi?",
+    "topicsLabel": "Mavzular",
+    "results": "{count} ta savol topildi",
+    "noResultsTitle": "Bunday savol hali yo‘q.",
+    "noResultsBody": "Boshqa so‘z bilan qidirib ko‘ring yoki atelyega yozing.",
+    "noResultsBodyNoContact": "Boshqa so‘z bilan qidirib ko‘ring.",
+    "clearSearch": "Qidiruvni tozalash",
+    "topics": {
+      "writing": "Xat yozish",
+      "privacy": "Maxfiylik va xavfsizlik",
+      "recipients": "Qabul qiluvchilar uchun",
+      "billing": "To‘lov"
+    },
+    "items": {
+      "saveDraft": {
+        "q": "Xatni saqlab, keyin tugatsam bo‘ladimi?",
+        "a": "Har bir o‘zgarish yozayotganingizda saqlanadi. Qoralamalar to‘xtagan bosqichingiz bilan arxivingizda kutadi va «Muhrlash va yuborish»ni bosmaguningizcha hech narsa yuborilmaydi."
+      },
+      "editSent": {
+        "q": "Yuborilgan xatni o‘zgartirsa bo‘ladimi?",
+        "a": "Ochilmaguncha — ha, havola o‘zgarmaydi. Muhr sindirilgach, xat qog‘ozdagidek o‘zgarmas bo‘lib qoladi."
+      },
+      "whatToAdd": {
+        "q": "So‘zlardan tashqari nima qo‘shish mumkin?",
+        "a": "Tarifingizga qarab suratlar, ovozli xabar, qisqa film va bitta yashirin syurpriz."
+      },
+      "whoCanRead": {
+        "q": "Xatimni yana kim o‘qiy oladi?",
+        "a": "Havolasi bor har kim — shuning uchun parol yoki savol qo‘yish mumkin. Havolalar uzun va topib bo‘lmaydigan, qidiruv tizimlari ularni hech qachon indekslamaydi."
+      },
+      "forgotAnswer": {
+        "q": "Agar u javobni unutib qo‘ysa-chi?",
+        "a": "Uch urinishdan so‘ng sizning ishorangiz ko‘rinadi. Shuningdek, kabinetingizdan bir martalik kalit yuborishingiz mumkin."
+      },
+      "needAccount": {
+        "q": "Xatni ochish uchun hisob kerakmi?",
+        "a": "Yo‘q. Faqat havola kifoya."
+      },
+      "motion": {
+        "q": "Animatsiyalarni o‘chirsa bo‘ladimi?",
+        "a": "Qurilmangizda kam harakat rejimi yoqilgan bo‘lsa, konvert shunchaki silliq almashadi. Har bir xatda «Marosimsiz o‘qish» havolasi ham bor."
+      },
+      "cancel": {
+        "q": "Istalgan paytda bekor qilsa bo‘ladimi?",
+        "a": "Ha, Hisob sozlamalaridan, ikki qadamda. Yuborilgan xatlar egalari uchun ochiq qoladi."
+      }
+    },
+    "contactTitle": "Hali ham savolingiz bormi?",
+    "contactBody": "Atelyeda har bir xabarni odam o‘qiydi, odatda bir kun ichida.",
+    "contactCta": "Atelyega yozish"
+  },
+  "legal": {
+    "eyebrow": "Huquqiy ma’lumot",
+    "privacy": {
+      "metaTitle": "Maxfiylik",
+      "title": "Maxfiylik",
+      "lead": "Xatlaringiz sizniki. Ularga qanday munosabatda bo‘lishimiz shu yerda.",
+      "commitmentsTitle": "Va’dalarimiz",
+      "commitments": {
+        "private": "Odatiy holda maxfiy. Xatni faqat havolasi bor kishi ochadi; havolalarni topib bo‘lmaydi va ular qidiruv tizimlarida ko‘rinmaydi.",
+        "neverRead": "Biz xatlaringizni o‘qimaymiz va sotmaymiz. Reklama yo‘q.",
+        "recipients": "Qabul qiluvchidan hisob ham, shaxsiy ma’lumot ham so‘ralmaydi.",
+        "noTracking": "Qabul qiluvchining joylashuvi va qurilmasi hech qachon yozib olinmaydi. Siz faqat xat ochilgan-ochilmaganini va qachon ochilganini ko‘rasiz.",
+        "control": "Xatni istalgan paytda yopishingiz yoki o‘chirishingiz mumkin; yopilgan yoki o‘chirilgan xat boshqa ochilmaydi."
+      },
+      "pendingTitle": "To‘liq maxfiylik siyosati",
+      "pendingBody": "Ma’lumotlarni qayta ishlash bo‘yicha to‘liq huquqiy matn xizmat ishga tushishidan oldin shu yerda e’lon qilinadi."
+    },
+    "terms": {
+      "metaTitle": "Foydalanish shartlari",
+      "title": "Foydalanish shartlari",
+      "lead": "Maktora’dan foydalanish shartlari xizmat ishga tushishidan oldin shu yerda e’lon qilinadi.",
+      "privacyLink": "Maxfiylik va’dalarimizni o‘qish"
+    }
+  },
+  "auth": {
+    "footnote": "Xatlaringiz odatiy holda maxfiy. Biz ularni hech qachon o‘qimaymiz va sotmaymiz.",
+    "tabsLabel": "Hisob",
+    "signInTab": "Kirish",
+    "registerTab": "Hisob ochish",
+    "signInTitle": "Xush kelibsiz.",
+    "registerTitle": "Arxivingizni boshlang.",
+    "signInMetaTitle": "Kirish",
+    "registerMetaTitle": "Hisob ochish",
+    "nameLabel": "Ismingiz",
+    "nameHint": "— xatlar shu nom bilan imzolanadi",
+    "namePlaceholder": "Amir Karimov",
+    "emailLabel": "Email",
+    "emailPlaceholder": "siz@example.com",
+    "passwordLabel": "Parol",
+    "passwordPlaceholder": "Kamida {min} ta belgi",
+    "forgot": "Unutdingizmi?",
+    "showPassword": "Ko‘rsatish",
+    "hidePassword": "Yashirish",
+    "showPasswordLabel": "Parolni ko‘rsatish",
+    "hidePasswordLabel": "Parolni yashirish",
+    "signInHint": "Parolsiz kirmoqchimisiz? Uni bo‘sh qoldiring — emailingizga kirish havolasini yuboramiz.",
+    "submitSignIn": "Kirish",
+    "submittingSignIn": "Kirilmoqda…",
+    "submitRegister": "Hisob ochish",
+    "submittingRegister": "Hisob ochilmoqda…",
+    "or": "yoki",
+    "continueWithGoogle": "Google orqali davom etish",
+    "continueWithApple": "Apple orqali davom etish",
+    "legal": "Davom etib, <terms>shartlarimiz</terms> va <privacy>maxfiylik siyosatiga</privacy> rozilik bildirasiz. Xatni ochish uchun hech qachon hisob talab qilinmaydi.",
+    "unavailable": "Hisoblar hozircha ishlamayapti. Hech narsa yuborilmadi va saqlanmadi — birozdan so‘ng qayta urinib ko‘ring.",
+    "forgotMetaTitle": "Parolni tiklash",
+    "forgotTitle": "Parolni tiklash.",
+    "forgotBody": "Emailingizni kiriting — parolni yangilash havolasini yuboramiz.",
+    "forgotSubmit": "Havolani yuborish",
+    "forgotSubmitting": "Yuborilmoqda…",
+    "backToSignIn": "Kirishga qaytish",
+    "sentTitle": "Pochtangizni tekshiring.",
+    "sent": {
+      "magicLink": "Agar {email} bilan hisob bo‘lsa, unga kirish havolasini yubordik. Havola bir marta ishlaydi.",
+      "verify": "Agar {email} bilan hisob hali ochilmagan bo‘lsa, unga tasdiqlash havolasini yubordik — uni bosing va arxivingiz ochiladi. Hisobingiz avvaldan bo‘lsa, shunchaki kiring.",
+      "reset": "Agar {email} bilan hisob bo‘lsa, unga parolni yangilash havolasini yubordik."
+    },
+    "errors": {
+      "invalidCredentials": "Email yoki parol noto‘g‘ri.",
+      "emailNotConfirmed": "Emailingiz hali tasdiqlanmagan. Pochtangizdagi havolani bosing yoki parolni bo‘sh qoldirib, kirish havolasini so‘rang.",
+      "accountExists": "Bu email bilan hisob allaqachon bor. Kiring yoki parolni tiklang.",
+      "rateLimited": "Urinishlar juda ko‘p. Bir necha daqiqadan so‘ng qayta urinib ko‘ring.",
+      "sessionExpired": "Havolaning muddati tugagan. Parolni tiklash uchun yangi havola so‘rang.",
+      "emailUnavailable": "Hozir email yubora olmadik, hech narsa yuborilmadi. Birozdan so‘ng qayta urinib ko‘ring.",
+      "generic": "Nimadir xato ketdi. Qayta urinib ko‘ring.",
+      "link": "Bu havola eskirgan, allaqachon ishlatilgan yoki boshqa qurilmada ochilgan. Emailingizni tasdiqlagan bo‘lsangiz, shunchaki kiring.",
+      "oauth": "Kirish yakunlanmadi. Qayta urinib ko‘ring yoki email orqali kiring."
+    },
+    "resetMetaTitle": "Yangi parol",
+    "resetTitle": "Yangi parol.",
+    "resetBody": "Hisobingiz uchun yangi parol tanlang.",
+    "newPasswordLabel": "Yangi parol",
+    "resetSubmit": "Parolni saqlash",
+    "resetSubmitting": "Saqlanmoqda…",
+    "resetExpiredTitle": "Havolaning muddati tugagan.",
+    "resetExpiredBody": "Parolni tiklash havolasi bir marta va qisqa vaqt ishlaydi. Yangisini so‘rang.",
+    "resetExpiredCta": "Yangi havola so‘rash"
+  },
+  "validation": {
+    "emailRequired": "Xat yozadigan emailingizni kiriting.",
+    "emailInvalid": "Manzilda nimadir yetishmayapti — @ belgisidan keyingi qismni tekshiring.",
+    "passwordRequired": "Parolni kiriting.",
+    "passwordTooShort": "Parol kamida {min} ta belgidan iborat bo‘lsin.",
+    "passwordTooLong": "Parol {max} ta belgidan oshmasin.",
+    "nameRequired": "Ismingizni kiriting — xatlar shu nom bilan imzolanadi.",
+    "nameTooLong": "Ism {max} ta belgidan oshmasin.",
+    "passwordWeak": "Bu parol juda oddiy yoki oshkor bo‘lgan ro‘yxatlarda uchraydi. Boshqasini tanlang.",
+    "passwordSame": "Yangi parol avvalgisidan farq qilsin."
+  },
+  "emails": {
+    "greeting": "Assalomu alaykum.",
+    "greetingNamed": "Assalomu alaykum, {name}.",
+    "linkFallback": "Tugma ishlamasa, bu havolani brauzeringizga nusxalang:",
+    "footer": "Bu xat Maktoradagi hisobingiz bo‘yicha so‘rov sababli yuborildi. Buni siz so‘ramagan bo‘lsangiz, e’tibor bermang — hech narsa o‘zgarmaydi.",
+    "tagline": "Ba’zi narsalar shunchalik qadrliki, oddiy xabarga sig‘maydi.",
+    "signup": {
+      "subject": "Emailingizni tasdiqlang · Maktora",
+      "preheader": "Bir bosish — va arxivingiz ochiladi.",
+      "heading": "Emailingizni tasdiqlang.",
+      "body": "Maktorada hisob ochish uchun bu manzil sizniki ekanini tasdiqlang. Havola qisqa vaqt amal qiladi.",
+      "cta": "Emailni tasdiqlash"
+    },
+    "magiclink": {
+      "subject": "Kirish havolasi · Maktora",
+      "preheader": "Parolsiz kirish uchun bir bosish kifoya.",
+      "heading": "Kirish havolasi.",
+      "body": "Maktoraga kirish uchun quyidagi tugmani bosing. Havola bir marta ishlaydi va tez eskiradi.",
+      "cta": "Maktoraga kirish"
+    },
+    "recovery": {
+      "subject": "Parolni yangilash · Maktora",
+      "preheader": "Yangi parol tanlash uchun havola.",
+      "heading": "Parolni yangilash.",
+      "body": "Parolingizni yangilash so‘rovini oldik. Yangi parol tanlash uchun tugmani bosing. Havola bir marta ishlaydi.",
+      "cta": "Yangi parol tanlash"
+    },
+    "emailChange": {
+      "subject": "Email almashtirishni tasdiqlang · Maktora",
+      "preheader": "Hisobingiz emaili o‘zgarmoqda.",
+      "heading": "Yangi manzilni tasdiqlang.",
+      "body": "Hisobingiz emaili {email} manziliga almashtirilmoqda. Tasdiqlash uchun tugmani bosing.",
+      "cta": "Almashtirishni tasdiqlash"
+    },
+    "reauthentication": {
+      "subject": "Tasdiqlash kodi · Maktora",
+      "preheader": "Amalni tasdiqlash uchun kod.",
+      "heading": "Tasdiqlash kodi.",
+      "body": "Amalni tasdiqlash uchun quyidagi kodni kiriting. Uni hech kimga bermang."
+    },
+    "letters": {
+      "sealed": {
+        "subject": "{name} uchun xat muhrlandi · Maktora",
+        "preheader": "{name} uchun xatingiz tayyor.",
+        "heading": "Muhrlandi.",
+        "bodyNow": "{name} uchun xatingiz muhrlandi va hozirdan ochiq.",
+        "bodyScheduled": "{name} uchun xatingiz muhrlandi. U {when} da ochiladi.",
+        "delivery": {
+          "link": "Havolani o‘zingiz ulashasiz: uni Maktoradagi xat sahifasidan olasiz.",
+          "emailNow": "Havolani uning emailiga yubordik.",
+          "emailLater": "Ochilish vaqti kelganda havolani uning emailiga yuboramiz.",
+          "emailFailed": "Uning emailiga havolani yubora olmadik. Havolani xat sahifasidan olib, o‘zingiz yuboring."
+        },
+        "cta": "Xat sahifasini ochish"
+      },
+      "forYou": {
+        "subject": "{sender} sizga xat yubordi · Maktora",
+        "preheader": "Muhrlangan konvert sizni kutmoqda.",
+        "heading": "Sizga xat bor.",
+        "body": "{sender} siz uchun Maktorada shaxsiy xat qoldirdi. Uni tinch joyda, shoshilmay oching.",
+        "locked": "Xat qulflangan: uni ochish uchun {sender} aytadigan parol yoki savolga javob kerak bo‘ladi.",
+        "cta": "Xatni ochish",
+        "someone": "Kimdir",
+        "footer": "Bu xatni {sender} Maktora orqali yubordi. Uni kutmagan bo‘lsangiz, bu emailni e’tiborsiz qoldiring."
+      },
+      "reminder": {
+        "subject": "Ertaga {name} uchun xat ochiladi · Maktora",
+        "preheader": "{name} uchun xatingiz ertaga ochiladi.",
+        "heading": "Ertaga ochiladi.",
+        "body": "{name} uchun xatingiz {when} da ochiladi.",
+        "edit": "Biror so‘zni o‘zgartirmoqchi bo‘lsangiz, hali vaqt bor: xat ochilguncha uni tahrirlash mumkin.",
+        "cta": "Xatni ko‘rib chiqish",
+        "footer": "Bu eslatmani so‘ragansiz. Uni sozlamalarda o‘chirib qo‘yishingiz mumkin."
+      },
+      "revealed": {
+        "subject": "{name} uchun xat endi ochiq · Maktora",
+        "preheader": "Belgilangan vaqt keldi.",
+        "heading": "Vaqt keldi.",
+        "body": "{name} uchun xatingiz endi ochiq. U ochilganini arxivingizda ko‘rasiz.",
+        "cta": "Arxivni ochish"
+      },
+      "opened": {
+        "subject": "{name} xatingizni ochdi · Maktora",
+        "preheader": "Muhr sindirildi.",
+        "heading": "{name} xatingizni ochdi.",
+        "body": "{name} hozirgina xatingizning muhrini sindirdi. Qachon va qanday o‘qilganini arxivingizda ko‘rasiz.",
+        "cta": "Arxivni ochish"
+      },
+      "reaction": {
+        "subject": "{name} javob yubordi · Maktora",
+        "preheader": "Xatingizga javob keldi.",
+        "heading": "{name} javob yubordi.",
+        "body": "{name} xatingizga javob berdi: «{reaction}».",
+        "wrote": "U bir necha so‘z ham yozib qoldirdi. Ularni arxivingizda o‘qiysiz.",
+        "cta": "Javobni o‘qish"
+      }
+    }
+  },
+  "dashboard": {
+    "metaTitle": "Arxiv",
+    "navLabel": "Kabinet",
+    "newLetter": "Yangi xat",
+    "menu": "Menyu",
+    "closeMenu": "Menyuni yopish",
+    "signOut": "Chiqish",
+    "sections": {
+      "letters": "Yozishmalar",
+      "you": "Siz"
+    },
+    "items": {
+      "archive": "Arxiv",
+      "all": "Barcha xatlar",
+      "drafts": "Qoralamalar",
+      "scheduled": "Rejalashtirilgan",
+      "opened": "Ochilgan",
+      "analytics": "Statistika",
+      "account": "Hisob",
+      "privacy": "Maxfiylik"
+    },
+    "plan": {
+      "free": "Birinchi xat bepul",
+      "single": "Bitta xat",
+      "maktubdosh": "Maktubdosh",
+      "atelier": "Atelye"
+    },
+    "greeting": "{part, select, morning {Xayrli tong} day {Xayrli kun} evening {Xayrli kech} other {Xayrli tun}}, <em>{name}.</em>",
+    "greetingAnonymous": "{part, select, morning {Xayrli tong} day {Xayrli kun} evening {Xayrli kech} other {Xayrli tun}}.",
+    "empty": {
+      "title": "Arxivingiz hali bo‘sh.",
+      "body": "Birinchi xatingiz shu yerda turadi — muhrlangan, yetkazilgan va ochilgan kunini eslab.",
+      "cta": "Birinchi xatni yozish",
+      "note": "Birinchi xat bepul."
+    },
+    "eyebrow": {
+      "letters": "Yozishmalar",
+      "you": "Siz",
+      "detail": "Xat tafsilotlari"
+    },
+    "tabsLabel": "Xatlarni saralash",
+    "tabs": {
+      "all": "Hammasi",
+      "drafts": "Qoralamalar",
+      "scheduled": "Rejalashtirilgan",
+      "sealed": "Muhrlangan",
+      "opened": "Ochilgan",
+      "archived": "Olib qo‘yilgan"
+    },
+    "titles": {
+      "all": "Barcha xatlar",
+      "drafts": "Qoralamalar",
+      "scheduled": "Rejalashtirilgan",
+      "sealed": "Muhrlangan xatlar",
+      "opened": "Ochilgan",
+      "archived": "Olib qo‘yilgan xatlar",
+      "analytics": "Statistika"
+    },
+    "tableLabels": {
+      "all": "Barcha xatlar",
+      "drafts": "Qoralamalar",
+      "scheduled": "Rejalashtirilgan xatlar",
+      "sealed": "Muhrlangan xatlar",
+      "opened": "Ochilgan xatlar",
+      "archived": "Olib qo‘yilgan xatlar"
+    },
+    "search": {
+      "label": "Qidiruv",
+      "placeholder": "Ism yoki so‘z",
+      "submit": "Qidirish",
+      "clear": "Qidiruvni tozalash",
+      "summary": "«{q}» bo‘yicha topildi: {count}",
+      "none": "«{q}» bo‘yicha hech narsa topilmadi.",
+      "archiveLabel": "Xatlaringizdan qidirish",
+      "archivePlaceholder": "Ism, so‘z yoki munosabat"
+    },
+    "columns": {
+      "letter": "Xat",
+      "occasion": "Munosabat",
+      "status": "Holat",
+      "date": "Sana",
+      "actions": "Amallar",
+      "where": "Qayerda to‘xtagansiz",
+      "edited": "Tahrirlangan",
+      "opens": "Ochiladi",
+      "lock": "Qulf",
+      "delivery": "Yetkazish",
+      "opened": "Ochilgan",
+      "reading": "O‘qish",
+      "reaction": "Munosabat"
+    },
+    "status": {
+      "scheduled": "{date} da ochiladi",
+      "scheduledShort": "{date} ochiladi",
+      "opened": "Ochilgan · {ago}",
+      "openedShort": "Ochilgan",
+      "openedReplied": "Ochilgan · javob berilgan",
+      "delivered": "Yetkazilgan · ochilmagan",
+      "deliveredShort": "Yetkazilgan",
+      "draft": "Qoralama · {step}/9-qadam",
+      "revoked": "Havola bekor qilingan",
+      "expired": "Havola muddati tugagan"
+    },
+    "dates": {
+      "sealed": "{date} muhrlangan",
+      "edited": "{date} tahrirlangan"
+    },
+    "ago": {
+      "now": "hozirgina",
+      "minutes": "{n} daqiqa oldin",
+      "hours": "{n} soat oldin",
+      "yesterday": "kecha",
+      "days": "{n} kun oldin"
+    },
+    "until": {
+      "soon": "bir necha daqiqadan so‘ng",
+      "minutes": "{n} daqiqadan so‘ng",
+      "hours": "{h} soatdan so‘ng",
+      "daysHours": "{d} kun {h} soatdan so‘ng",
+      "days": "{d} kundan so‘ng",
+      "years": "{y} yildan so‘ng"
+    },
+    "to": {
+      "named": "{name}",
+      "none": "Qabul qiluvchi hali yo‘q"
+    },
+    "untitled": "Nomsiz xat",
+    "occasionCustom": "{text}",
+    "lock": {
+      "none": "Yo‘q",
+      "password": "Parol",
+      "question": "Savol"
+    },
+    "delivery": {
+      "link": "Havola",
+      "email": "Email",
+      "emailSent": "Email · yuborilgan"
+    },
+    "reading": {
+      "toEnd": "Oxirigacha",
+      "toEndTime": "Oxirigacha · {min} daq",
+      "partTime": "Oxirigacha yetmagan · {min} daq",
+      "unknown": "—"
+    },
+    "reactionNone": "—",
+    "repliedWrote": "Javob yozdi",
+    "footer": {
+      "all": "Ro‘yxatdan olib qo‘ysangiz ham, xat qabul qiluvchi uchun ochiq qoladi.",
+      "drafts": "Qoralamalar oxirgi tahrirdan keyin bir yil saqlanadi. «Muhrlash va yuborish»ni bosmaguningizcha hech narsa yuborilmaydi.",
+      "scheduled": "Xat ochilguncha qabul qiluvchi faqat muhrlangan konvert va teskari sanoqni ko‘radi. Hali istalgan narsani tahrirlashingiz mumkin.",
+      "archived": "Olib qo‘yilgan xatlar faqat bu ro‘yxatdan yashiriladi — havolalari avvalgidek ishlaydi."
+    },
+    "row": {
+      "continue": "Davom etish",
+      "delete": "O‘chirish",
+      "reschedule": "Vaqtni o‘zgartirish",
+      "details": "Batafsil →",
+      "progress": "9 tadan {step}-qadam"
+    },
+    "actions": {
+      "menu": "«{title}» uchun amallar",
+      "preview": "Xatni ko‘rish",
+      "continue": "Yozishni davom ettirish",
+      "edit": "Tahrirlash",
+      "details": "Tafsilotlar",
+      "copyLink": "Havolani nusxalash",
+      "copied": "Havola nusxalandi.",
+      "qr": "QR kod",
+      "duplicate": "Nusxa olish",
+      "duplicated": "Nusxa qoralamalarga qo‘shildi.",
+      "revoke": "Havolani bekor qilish",
+      "revoked": "Havola bekor qilindi. Endi u ochilmaydi.",
+      "regenerate": "Yangi havola yaratish",
+      "regenerated": "Yangi havola nusxalandi. Eskisi endi ochilmaydi.",
+      "regeneratedNoCopy": "Yangi havola tayyor. Eskisi endi ochilmaydi.",
+      "archive": "Ro‘yxatdan olib qo‘yish",
+      "archived": "Xat ro‘yxatdan olib qo‘yildi.",
+      "unarchive": "Ro‘yxatga qaytarish",
+      "unarchived": "Xat ro‘yxatga qaytdi.",
+      "delete": "O‘chirish",
+      "deleted": "Xat o‘chirildi.",
+      "draftDeleted": "Qoralama o‘chirildi.",
+      "working": "Bajarilmoqda…"
+    },
+    "dialogs": {
+      "deleteDraft": {
+        "eyebrow": "Qoralamani o‘chirish",
+        "title": "«{title}» o‘chirilsinmi?",
+        "body": "Uning matni, suratlari va ovozli xabari o‘chiriladi. Buni qaytarib bo‘lmaydi.",
+        "cancel": "Qoralamani qoldirish",
+        "confirm": "Qoralamani o‘chirish",
+        "busy": "O‘chirilmoqda…"
+      },
+      "deleteLetter": {
+        "eyebrow": "Xatni o‘chirish",
+        "title": "«{title}» butunlay o‘chirilsinmi?",
+        "body": "Xat, suratlar, javoblar va statistika o‘chiriladi. Havola yopiladi — uni ochgan kishi xat endi mavjud emasligini ko‘radi. Buni qaytarib bo‘lmaydi.",
+        "cancel": "Xatni qoldirish",
+        "confirm": "Butunlay o‘chirish",
+        "busy": "O‘chirilmoqda…"
+      },
+      "revoke": {
+        "eyebrow": "Havolani bekor qilish",
+        "title": "«{title}» havolasi bekor qilinsinmi?",
+        "body": "Havola darhol ishlamay qoladi: uni ochgan kishi xat yopilganini ko‘radi. Xat arxivingizda qoladi va keyin unga yangi havola yaratishingiz mumkin.",
+        "cancel": "Havolani qoldirish",
+        "confirm": "Havolani bekor qilish",
+        "busy": "Bekor qilinmoqda…"
+      },
+      "regenerate": {
+        "eyebrow": "Yangi havola",
+        "title": "«{title}» uchun yangi havola yaratilsinmi?",
+        "body": "Eski havola darhol ishlamay qoladi. Yangisini qabul qiluvchiga o‘zingiz yuborasiz.",
+        "cancel": "Eskisini qoldirish",
+        "confirm": "Yangi havola yaratish",
+        "busy": "Yaratilmoqda…"
+      },
+      "qr": {
+        "eyebrow": "QR kod",
+        "title": "«{title}» havolasi",
+        "body": "Telefon kamerasi bilan skanerlang yoki kartochkaga chop eting. Kodni ko‘rgan har kim xatni ocha oladi.",
+        "imageLabel": "Xat havolasining QR kodi",
+        "download": "PNG yuklab olish",
+        "close": "Yopish",
+        "fileName": "maktora-qr",
+        "loading": "Havola tayyorlanmoqda…"
+      }
+    },
+    "errors": {
+      "sessionExpired": "Sessiya tugagan. Qayta kiring.",
+      "notFound": "Bu xat topilmadi — ehtimol, u allaqachon o‘chirilgan.",
+      "invalid": "Bu xat bilan buni qilib bo‘lmaydi.",
+      "rateLimited": "Urinishlar juda ko‘p. Birozdan so‘ng qayta urinib ko‘ring.",
+      "unavailable": "Bu amal hozir mavjud emas. Keyinroq qayta urinib ko‘ring.",
+      "generic": "Nimadir xato ketdi. Qayta urinib ko‘ring.",
+      "copyFailed": "Nusxalab bo‘lmadi. Havola: {url}"
+    },
+    "pagination": {
+      "label": "Sahifalar",
+      "previous": "Oldingi",
+      "next": "Keyingi",
+      "page": "{page}/{count}-sahifa"
+    },
+    "emptyTabs": {
+      "all": {
+        "title": "Bu yerda hali xat yo‘q.",
+        "body": "Yangi xat yozing — muhrlangach, u shu ro‘yxatda turadi."
+      },
+      "drafts": {
+        "title": "Qoralamalar yo‘q. Har bir xat yo muhrlangan, yo hali boshlanmagan.",
+        "body": "Xatni boshlab, chetga chiqsangiz, u aynan qoldirgan joyingizda shu yerda kutadi."
+      },
+      "scheduled": {
+        "title": "Rejalashtirilgan xatlar yo‘q.",
+        "body": "Xat ma’lum kunda ochilishini istasangiz, muhrlashdan oldin «Qulf va vaqt» qadamida vaqtni tanlang."
+      },
+      "sealed": {
+        "title": "Muhrlangan xatlar yo‘q.",
+        "body": "Xatni muhrlaganingizdan so‘ng u shu yerda turadi."
+      },
+      "opened": {
+        "title": "Hali hech bir xat ochilmagan.",
+        "body": "Qabul qiluvchi muhrni sindirgach, xat shu yerda paydo bo‘ladi."
+      },
+      "archived": {
+        "title": "Olib qo‘yilgan xatlar yo‘q.",
+        "body": "Ro‘yxatdan olib qo‘yilgan xatlar shu yerda saqlanadi va ochiq qoladi."
+      },
+      "cta": "Xatni boshlash"
+    },
+    "archive": {
+      "next": {
+        "label": "Navbatdagi ochilish",
+        "in": "{when}",
+        "to": "«{title}» — {name}",
+        "toNoName": "«{title}»",
+        "when": "{date} · {place}",
+        "preview": "Ko‘rinish",
+        "edit": "Ochilishidan oldin tahrirlash"
+      },
+      "recent": {
+        "title": "So‘nggi voqealar",
+        "empty": "Hozircha voqealar yo‘q. Xatlaringiz ochilganda yoki javob kelganda shu yerda ko‘rasiz.",
+        "opened": "<b>{name}</b> ochdi:",
+        "openedReaction": "munosabat: «{reaction}»",
+        "replied": "<b>{name}</b> javob yozdi:",
+        "delivered": "«{title}» yetkazildi: <b>{name}</b>",
+        "notOpened": "hali ochilmagan",
+        "someone": "Qabul qiluvchi"
+      },
+      "draft": {
+        "waiting": "Qoralama kutmoqda — <em>«{title}»</em>. {step} bosqichida to‘xtagansiz.",
+        "waitingUntitled": "Qoralama kutmoqda. {step} bosqichida to‘xtagansiz.",
+        "continue": "Yozishni davom ettirish"
+      },
+      "shelf": {
+        "title": "Javonda",
+        "all": "Barcha xatlar →"
+      }
+    },
+    "detail": {
+      "back": "← Ochilgan xatlar",
+      "backAll": "← Barcha xatlar",
+      "meta": "{to} · {date} da yuborilgan",
+      "metaDraft": "{to} · qoralama",
+      "badgeToEnd": "Ochilgan · oxirigacha o‘qilgan",
+      "statsLabel": "Xat statistikasi",
+      "opens": "marta ochilgan",
+      "time": "xat bilan o‘tkazilgan vaqt",
+      "photos": "ko‘rilgan suratlar",
+      "photosValue": "{total} dan {seen}",
+      "voice": "ovozli xabar tinglandi",
+      "film": "film ko‘rildi",
+      "timesValue": "{n}×",
+      "none": "—",
+      "evening": "Xat ochilgan oqshom",
+      "timeline": {
+        "opened": "Havolani ochdi",
+        "sealBroken": "Muhrni sindirdi",
+        "readToEnd": "Imzogacha o‘qidi",
+        "photosAll": "Barcha suratlarni ko‘rdi",
+        "photosSome": "{total} ta suratdan {seen} tasini ko‘rdi",
+        "audio": "Ovozli xabaringizni tingladi",
+        "audioTimes": "Ovozli xabaringizni tingladi <muted>— {n} marta</muted>",
+        "video": "Filmingizni ko‘rdi",
+        "surprise": "Syurprizni ochdi",
+        "reaction": "Munosabat qoldirdi <muted>— «{reaction}»</muted>",
+        "reopened": "Qayta ochdi <muted>— {date}</muted>"
+      },
+      "lingered": "Qayerda ko‘proq to‘xtadi",
+      "lingeredLabel": "Sarflangan vaqt: {list}",
+      "stages": {
+        "message": "Xat",
+        "gallery": "Suratlar",
+        "voice": "Ovozli xabar",
+        "surprise": "Syurpriz",
+        "signature": "Imzo va javob"
+      },
+      "noActivity": "Hali hech narsa yo‘q. Xat ochilgach, bu yerda o‘sha lahzalar paydo bo‘ladi.",
+      "notOpened": "Xat hali ochilmagan.",
+      "basicOnly": "Siz faqat ochilish vaqtini ko‘rasiz: ichidagi lahzalar maxfiylik sozlamalarida o‘chirilgan.",
+      "off": "Statistika maxfiylik sozlamalarida o‘chirilgan — ochilishlar yozib olinmaydi.",
+      "privacy": "Biz hech qachon joylashuv, kontaktlar yoki yuborilmagan matnni yozib olmaymiz. Har bir xat oxirida qabul qiluvchiga siz bu lahzalarni ko‘rishingiz aytiladi.",
+      "privacyLink": "Maxfiylik sozlamalari",
+      "replies": "Javoblar",
+      "linkSection": "Havola",
+      "linkExpires": "Havola {date} gacha amal qiladi.",
+      "linkRevoked": "Havola {date} da bekor qilingan.",
+      "linkExpired": "Havola muddati {date} da tugagan."
+    },
+    "analyticsEmpty": {
+      "title": "Statistika hali yo‘q.",
+      "body": "Birinchi xatingiz ochilgach, bu yerda o‘sha oqshom qanday o‘tganini ko‘rasiz."
+    },
+    "replyCard": {
+      "label": "Javob",
+      "wrote": "{name} javob yozdi · {date}",
+      "answer": "Xat bilan javob berish"
+    },
+    "soon": {
+      "title": "Yaqinda ochiladi",
+      "note": "Barcha vaqtlar har bir qabul qiluvchining o‘z mintaqasida"
+    }
+  },
+  "devGallery": {
+    "title": "Komponentlar <em>va holatlar</em>",
+    "eyebrow": "Maktora · Dizayn tizimi · Ishlab chiqish ko‘rinishi",
+    "intro": "Faqat ishlab chiqish uchun. Bu sahifa namunaviy ma’lumotlar bilan haqiqiy komponentlarni ko‘rsatadi va ishlab chiqarishda o‘chirilgan.",
+    "states": {
+      "default": "Oddiy",
+      "loading": "Yuklanish",
+      "disabled": "O‘chirilgan",
+      "error": "Xato",
+      "success": "Muvaffaqiyat",
+      "filled": "To‘ldirilgan"
+    },
+    "buttons": {
+      "heading": "Tugmalar",
+      "title": "To‘g‘ri burchakli, har ekranda bitta asosiy",
+      "primary": "Muhrlash va yuborish",
+      "primaryLoading": "Muhrlanmoqda…",
+      "secondary": "Qoralamani saqlash",
+      "secondaryLoading": "Saqlanmoqda…",
+      "danger": "O‘chirish",
+      "dangerLoading": "O‘chirilmoqda…",
+      "quiet": "Hammasi"
+    },
+    "fields": {
+      "heading": "Maydonlar",
+      "title": "Yorliqlar doim ko‘rinadi, yordam ostida, xatolar tushuntiradi",
+      "nameLabel": "Uning ismi",
+      "namePlaceholder": "masalan: Leyla",
+      "nameHelp": "Qanday yozilishi kerak bo‘lsa",
+      "phoneLabel": "Uning telefon raqami",
+      "phoneError": "Raqamda bitta raqam yetishmayapti.",
+      "lockedLabel": "Imzo",
+      "lockedValue": "Ochilgandan so‘ng qulflangan",
+      "messageLabel": "Javob yozish",
+      "messageHelp": "{count} ta belgi qoldi"
+    },
+    "selection": {
+      "heading": "Tanlash elementlari",
+      "title": "Tabiiy elementlar, sokin bezakda",
+      "occasionLegend": "Munosabat",
+      "anniversary": "Yubiley",
+      "birthday": "Tug‘ilgan kun",
+      "notifyOnOpen": "Ochilganda xabar bering",
+      "deviceLegend": "Qurilma",
+      "phone": "Telefon",
+      "tablet": "Planshet",
+      "desktop": "Kompyuter",
+      "reactionLegend": "Munosabat bildirish",
+      "reactionCried": "Biroz yig‘ladim",
+      "reactionCall": "Qo‘ng‘iroq qil",
+      "waxLegend": "Mum rangi",
+      "waxBurgundy": "To‘q bordo",
+      "waxGarnet": "Anor",
+      "waxGold": "Antik oltin",
+      "waxInk": "Iliq siyoh",
+      "swatchNote": "Tanlangan halqa siyoh rangda — faqat rang bilan emas."
+    },
+    "feedback": {
+      "heading": "Javob signallari",
+      "title": "Sokin, aniq, tuzatsa bo‘ladigan",
+      "warning": "Bitta surat yuklanmadi va xatga kirmaydi.",
+      "error": "Juda katta — 48 MB. Chegara 25 MB.",
+      "success": "Yuborildi. Amir qaragan zahoti ko‘radi.",
+      "toastButton": "Bildirishnomani ko‘rsatish",
+      "toastMessage": "Havola nusxalandi",
+      "toastUndone": "Bekor qilindi",
+      "dialogButton": "O‘chirish oynasini ochish",
+      "dialogEyebrow": "Qoralamani o‘chirish",
+      "dialogTitle": "«{title}» o‘chirilsinmi?",
+      "dialogSampleTitle": "Shanba uchun uzr",
+      "dialogBody": "Uning matni, suratlari va ovozli xabari o‘chiriladi. Buni qaytarib bo‘lmaydi.",
+      "dialogKeep": "Qoralamani qoldirish",
+      "dialogConfirm": "O‘chirish",
+      "dialogResultKept": "Qoralama qoldirildi.",
+      "dialogResultDeleted": "Namuna: o‘chirish tasdiqlandi (hech narsa o‘chirilmadi)."
+    },
+    "status": {
+      "heading": "Holat va bo‘sh ekran",
+      "scheduledDate": "18-dek",
+      "openedWhen": "2 soat oldin",
+      "emptyTitle": "Qoralamalar yo‘q.",
+      "emptyBody": "Xatni boshlab, chetga chiqsangiz, u aynan qoldirgan joyingizda shu yerda kutadi.",
+      "emptyAction": "Xatni boshlash"
+    },
+    "stationery": {
+      "heading": "Kanselyariya buyumlari",
+      "title": "Chuqurligi bor yagona narsalar",
+      "sealedAddressed": "Muhrlangan · manzilli",
+      "open": "Ochilgan · xat ko‘tarilmoqda",
+      "night": "Siyoh tun · oltin",
+      "seals": "Mum muhrlar",
+      "addressee": "Leylaga"
+    }
+  },
+  "studio": {
+    "metaTitle": "Yangi xat",
+    "headerLabel": "Studiya",
+    "stepOf": "9 tadan {n}-qadam · {label}",
+    "progressLabel": "Xat tayyorligi",
+    "exit": "Chiqish",
+    "steps": {
+      "occasion": "Munosabat",
+      "recipient": "Qabul qiluvchi",
+      "letter": "Xat",
+      "media": "Suratlar va media",
+      "theme": "Qog‘oz va mum",
+      "surprise": "Syurpriz",
+      "privacy": "Qulf va vaqt",
+      "preview": "Ko‘rinish",
+      "review": "Tekshirish va yuborish"
+    },
+    "rail": {
+      "label": "Xat bosqichlari",
+      "draft": "Qoralama",
+      "sealed": "Muhrlangan",
+      "done": "bajarildi",
+      "saveAndExit": "Saqlash va chiqish"
+    },
+    "titleNew": "Yangi xat",
+    "titleFor": "{to} xat",
+    "addressee": "{to}",
+    "save": {
+      "notYet": "Hali saqlanmagan",
+      "saving": "Saqlanmoqda…",
+      "saved": "Saqlandi · hozirgina",
+      "retrying": "Saqlanmadi — qayta urinilmoqda",
+      "failed": "Saqlab bo‘lmadi. O‘zgarishlaringiz shu qurilmada turibdi.",
+      "retry": "Qayta urinish",
+      "conflict": "Bu xat boshqa oynada o‘zgartirildi. Ustiga yozib yubormaslik uchun saqlash to‘xtatildi.",
+      "reload": "So‘nggi holatini yuklash",
+      "frozen": "Bu xat ochilgan yoki bekor qilingan — endi uni o‘zgartirib bo‘lmaydi.",
+      "session": "Seans tugadi. O‘zgarishlaringiz shu qurilmada saqlandi — davom etish uchun qayta kiring.",
+      "signIn": "Kirish",
+      "restored": "Saqlanmay qolgan o‘zgarishlaringiz tiklandi.",
+      "leaveWarning": "Ba’zi o‘zgarishlar hali saqlanmadi."
+    },
+    "nav": {
+      "back": "Orqaga",
+      "next": {
+        "occasion": "Qabul qiluvchiga o‘tish",
+        "recipient": "Xatga o‘tish",
+        "letter": "Suratlar qo‘shish",
+        "media": "Qog‘oz va mumni tanlash",
+        "theme": "Syurpriz qo‘shish",
+        "surprise": "Qulf va vaqt",
+        "privacy": "{name} ko‘zi bilan ko‘rish",
+        "privacyNoName": "Uning ko‘zi bilan ko‘rish",
+        "preview": "Hammasi joyida — tekshirish"
+      }
+    },
+    "occasion": {
+      "title": "Munosabat nima?",
+      "intro": "Bunga qarab qog‘oz va birinchi satr kelmasa yordamchi iboralarni taklif qilamiz. Keyinroq o‘zgartirishingiz mumkin.",
+      "legend": "Munosabat",
+      "hints": {
+        "anniversary": "Birga o‘tgan yillar, munosib sanalgan",
+        "birthday": "Yana bir yili",
+        "distance": "Oradagi chaqirimlar uchun",
+        "proposal": "Savol — yozma ravishda",
+        "thanks": "Kengroq joy talab qiladigan minnatdorlik",
+        "apology": "Shoshilmay uzr so‘rash",
+        "arrival": "Yillar o‘tib o‘qiladigan xat",
+        "just": "Sabab shart emas"
+      },
+      "customLabel": "Boshqa narsami? Tasvirlab bering",
+      "customPlaceholder": "masalan: Yangi ishdagi birinchi kun",
+      "starting": "Qoralama ochilmoqda…"
+    },
+    "recipient": {
+      "title": "Kim uchun?",
+      "intro": "Uning ismi konvertda ko‘rinadi. Aloqa ma’lumotlari faqat yetkazishni so‘rasangiz ishlatiladi.",
+      "nameLabel": "Uning ismi",
+      "nameHint": "Qanday yozilishi kerak bo‘lsa — «Leyla», «Oyijon», «Dr. Yusupova»",
+      "senderLabel": "Imzo",
+      "senderHint": "Xat kimdan ekani shu nom bilan ko‘rinadi",
+      "wayLegend": "Unga qanday yetib boradi?",
+      "ways": {
+        "link": {
+          "label": "Havolani o‘zim ulashaman",
+          "hint": "Nusxalang yoki QR kodni chop eting"
+        },
+        "email": {
+          "label": "Email orqali yuboring",
+          "hint": "Ochilish vaqtida yuboriladi"
+        }
+      },
+      "emailLabel": "Uning emaili",
+      "emailPlaceholder": "leyla@example.com",
+      "emailInvalid": "Bu email manziliga o‘xshamaydi. Masalan: leyla@example.com"
+    },
+    "letter": {
+      "title": "{to} yozing",
+      "titleNoName": "Xatingizni yozing",
+      "stats": "{words} so‘z · o‘qishga taxminan {minutes} daqiqa",
+      "toolbar": "Formatlash",
+      "bold": "Qalin",
+      "italic": "Kursiv",
+      "pause": "+ To‘xtam",
+      "pauseLabel": "To‘xtam",
+      "signature": "Imzo",
+      "photoHere": "Shu yerga surat",
+      "fontLabel": "Shrift",
+      "fonts": {
+        "serif": "Cormorant · klassik",
+        "sans": "DM Sans · zamonaviy"
+      },
+      "sheetLabel": "Xatingiz",
+      "placeDate": "{place}, {date}",
+      "page": "{n}-sahifa",
+      "pagesLabel": "Sahifalar",
+      "pageTab": "{n}-sahifa",
+      "addPage": "+ Sahifa",
+      "removePage": "Bu sahifani olib tashlash",
+      "removePageTitle": "{n}-sahifa olib tashlansinmi?",
+      "removePageBody": "Undagi matn ham o‘chadi.",
+      "removePageConfirm": "Olib tashlash",
+      "pagesFull": "Bir xatda {max} tagacha sahifa.",
+      "promptsLabel": "Qiynalyapsizmi? Shunday boshlang",
+      "signoffLabel": "Xat oxiridagi imzo",
+      "signoffDefault": "Doim seniki, {name}",
+      "signoffPlaceholder": "Doim seniki",
+      "tooLong": "Bu sahifa juda uzun — {max} ta belgigacha. Davomini yangi sahifaga yozing.",
+      "photoPicker": "Qaysi surat?",
+      "photoPickerEmpty": "Avval «Suratlar va media» bosqichida surat yuklang.",
+      "photoInText": "Matndagi surat",
+      "photoMissing": "Bu surat olib tashlangan",
+      "editorLoading": "Qog‘oz tayyorlanmoqda…",
+      "prompts": {
+        "anniversary": {
+          "1": "Seni ilk bor ko‘rganimda…",
+          "2": "Hech qachon baland ovozda aytmaganim…",
+          "3": "O‘n yildan keyin…"
+        },
+        "birthday": {
+          "1": "Bugun sen tug‘ilgan kun…",
+          "2": "Shu yil senda eng yoqqani…",
+          "3": "Senga tilaganim…"
+        },
+        "distance": {
+          "1": "Oramizdagi masofa…",
+          "2": "Sen bu yerda bo‘lganingda…",
+          "3": "Keyingi uchrashuvimizda…"
+        },
+        "proposal": {
+          "1": "Senga bir narsani so‘ramoqchiman…",
+          "2": "O‘sha kuni tushundimki…",
+          "3": "Birga qarishni…"
+        },
+        "thanks": {
+          "1": "Senga hech qachon aytmaganim rahmat…",
+          "2": "O‘sha kuni sen…",
+          "3": "Sen tufayli…"
+        },
+        "apology": {
+          "1": "Ko‘pdan beri aytmoqchi edim…",
+          "2": "O‘shanda men…",
+          "3": "Endi bilamanki…"
+        },
+        "arrival": {
+          "1": "Sen tug‘ilgan kuni…",
+          "2": "Katta bo‘lganingda bilib qo‘y…",
+          "3": "Sening birinchi kuning…"
+        },
+        "just": {
+          "1": "Shunchaki aytgim keldi…",
+          "2": "Bugun seni esladim, chunki…",
+          "3": "Senda yoqadigan bir narsa…"
+        },
+        "custom": {
+          "1": "Senga yozishimga sabab…",
+          "2": "Ko‘pdan beri aytmoqchi edim…",
+          "3": "Bilib qo‘yishingni istayman…"
+        }
+      }
+    },
+    "media": {
+      "title": "Suratlar va ovoz",
+      "photoCount": "{max} tadan {count} ta surat",
+      "drop": "Suratlarni shu yerga tashlang yoki fayl tanlang",
+      "dropHint": "JPG, PNG yoki HEIC · har biri {max} MB gacha · tartibini sudrab o‘zgartiring",
+      "dropActive": "Qo‘yib yuboring — suratlar qo‘shiladi",
+      "photosLabel": "Suratlar",
+      "photoN": "{n}-surat",
+      "addCaption": "Izoh qo‘shing",
+      "captionLabel": "{n}-surat izohi",
+      "uploading": "Yuklanmoqda… {percent}%",
+      "uploadingLabel": "{name} yuklanmoqda, {percent} foiz",
+      "preparing": "Tayyorlanmoqda…",
+      "remove": "Olib tashlash",
+      "removeLabel": "{n}-suratni olib tashlash",
+      "moveEarlier": "{n}-suratni oldinga surish",
+      "moveLater": "{n}-suratni orqaga surish",
+      "moved": "{n}-surat endi {position}-o‘rinda",
+      "retry": "Qayta urinish",
+      "compressRetry": "Siqib, qayta urinish",
+      "dismiss": "Yopish",
+      "errors": {
+        "tooBig": "Juda katta — {size} MB. Chegara {max} MB.",
+        "type": "Bu fayl turi qabul qilinmaydi.",
+        "heic": "Brauzeringiz bu HEIC suratni ocha olmadi. Uni JPG sifatida saqlab, qayta urining.",
+        "unreadable": "Bu faylni ochib bo‘lmadi.",
+        "failed": "Yuklanmadi. Internetni tekshirib, qayta urining.",
+        "rejected": "Fayl tekshiruvdan o‘tmadi va saqlanmadi.",
+        "limit": "Bu xatga {max} tagacha surat qo‘shish mumkin.",
+        "tooLong": "Juda uzun — {length}. Chegara {max}.",
+        "notIncluded": "Rejangizda mavjud emas."
+      },
+      "voice": {
+        "title": "Ovozli xabar",
+        "length": "{max} dan {length}",
+        "none": "Hali yozilmagan · {max} gacha",
+        "record": "Yozib olish",
+        "stop": "To‘xtatish",
+        "recording": "Yozilmoqda… {length}",
+        "play": "Ovozli xabarni ijro etish",
+        "pause": "Ovozli xabarni to‘xtatish",
+        "rerecord": "Qayta yozish",
+        "addTranscript": "Matnini qo‘shish",
+        "editTranscript": "Matnini tahrirlash",
+        "transcriptLabel": "Ovozli xabar matni",
+        "transcriptHint": "Eshita olmaydiganlar va shovqinli joylar uchun",
+        "upload": "Audio fayl tanlash",
+        "micDenied": "Mikrofonga ruxsat berilmadi. Brauzer sozlamalarida ruxsat bering yoki audio fayl tanlang.",
+        "unsupported": "Bu brauzer ovoz yozib ololmaydi. Audio fayl tanlang."
+      },
+      "film": {
+        "title": "Qisqa film",
+        "hint": "60 soniyagacha. Suratlardan keyin ijro etiladi, teginmaguncha ovozsiz.",
+        "choose": "Video tanlash",
+        "replace": "Boshqa video tanlash",
+        "notIncluded": "Qisqa film Maktubdosh obunasida mavjud."
+      }
+    },
+    "theme": {
+      "title": "Qog‘oz, qoplama va mum",
+      "base": "Asos: <strong>{name}</strong>. Istalgan narsani o‘zgartiring — ko‘rinish ham yangilanadi.",
+      "changeBase": "Asosni almashtirish",
+      "baseLegend": "Asos shablon",
+      "baseApplied": "«{name}» qog‘ozi, qoplamasi va mumi qo‘llandi",
+      "atelier": "Atelye",
+      "paper": "Konvert qog‘ozi",
+      "papers": {
+        "ivory": "Chinni",
+        "linen": "Zig‘ir",
+        "rose": "Xira atirgul",
+        "night": "Siyoh tun"
+      },
+      "liner": "Ichki qoplama",
+      "liners": {
+        "burgundy": "Bordo",
+        "gold": "Antik oltin",
+        "ink": "Iliq siyoh"
+      },
+      "wax": "Mum",
+      "waxLegend": "Mum rangi",
+      "monogram": "Muhrga bosiladigan harf",
+      "monogramHint": "Bir yoki ikki harf",
+      "opening": "Qanday ochiladi",
+      "openings": {
+        "twoFolds": "Muhr, qopqoq, ikki buklam",
+        "oneFold": "Muhr, qopqoq, bitta buklam",
+        "ribbon": "Yechilgan lenta, o‘ram"
+      }
+    },
+    "surprise": {
+      "title": "Oxiriga nimadir yashiring",
+      "intro": "Ixtiyoriy. Siz tanlagan lahzagacha ko‘rinmay turadi.",
+      "legend": "Syurpriz turi",
+      "kinds": {
+        "none": {
+          "label": "Syurprizsiz",
+          "hint": "Xatning o‘zi sovg‘a."
+        },
+        "inner_envelope": {
+          "label": "Kichik ichki konvert",
+          "hint": "«Oxirida och» deb yozilgan, xat ortiga qistirilgan."
+        },
+        "hidden_page": {
+          "label": "Yashirin so‘nggi sahifa",
+          "hint": "Faqat imzoga yetganda paydo bo‘ladi."
+        },
+        "scratch": {
+          "label": "Qirib ochiladigan",
+          "hint": "Barmoq bilan qirib olinadigan oltin qatlam."
+        },
+        "gift_code": {
+          "label": "Sovg‘a yoki vaucher kodi",
+          "hint": "Bir marta ko‘rsatiladi, so‘ng nusxalash mumkin."
+        },
+        "countdown": {
+          "label": "Teskari sanoq",
+          "hint": "Birga rejalashtirgan sanangizgacha."
+        }
+      },
+      "contentLabel": "Ichida nima bor",
+      "codeLabel": "Kod va uning nima ekani",
+      "countdownNoteLabel": "Nimagacha sanaymiz",
+      "left": "{count} ta belgi qoldi",
+      "whenLabel": "Qachon ochilsin",
+      "whens": {
+        "after_letter": "Xatni o‘qib bo‘lgach",
+        "after_photos": "Suratlardan keyin",
+        "at_time": "Belgilangan vaqtda"
+      },
+      "revealDate": "Sana",
+      "revealTime": "Vaqt",
+      "countdownLabel": "Qaysi sanagacha",
+      "confirm": "Ochishdan oldin «Tayyormisan?» deb so‘rash",
+      "notIncluded": "Yashirin sahifa Maktubdosh obunasida mavjud."
+    },
+    "privacy": {
+      "title": "Kim va qachon ocha oladi",
+      "lock": "Qulf",
+      "lockType": "Qulf turi",
+      "locks": {
+        "none": "Qulfsiz",
+        "password": "Parol",
+        "question": "Savol"
+      },
+      "question": "Faqat {name} javob bera oladigan savol",
+      "questionNoName": "Faqat u javob bera oladigan savol",
+      "answers": "Qabul qilinadigan javoblar",
+      "answersHint": "Har birini yozib, Enter bosing. Katta-kichik harf va tutuq belgisi farq qilmaydi.",
+      "addAnswer": "Yana qo‘shish…",
+      "removeAnswer": "«{answer}»ni olib tashlash",
+      "answersSaved": "{count} ta javob saqlangan. Xavfsizlik uchun ular ko‘rsatilmaydi.",
+      "replaceAnswers": "Javoblarni almashtirish",
+      "hint": "Uch urinishdan keyingi ishora",
+      "optional": "(ixtiyoriy)",
+      "password": "Parol",
+      "passwordHint": "Buni unga alohida aytishingiz kerak bo‘ladi.",
+      "passwordSaved": "Parol o‘rnatilgan. Xavfsizlik uchun u ko‘rsatilmaydi.",
+      "changePassword": "Parolni almashtirish",
+      "saveLock": "Qulfni saqlash",
+      "lockSaved": "Qulf saqlandi",
+      "lockUnsaved": "Qulf hali saqlanmadi",
+      "openNote": "Havolasi bor har kim ocha oladi. Ko‘p xatlar uchun bu yetarli — havola uzun va maxfiy.",
+      "opening": "Ochilish",
+      "date": "Sana",
+      "time": "Vaqt",
+      "whose": "Kimning vaqti bo‘yicha",
+      "zoneRecipient": "{name} · {city}",
+      "zoneRecipientNoName": "Qabul qiluvchi · {city}",
+      "zoneMe": "Men · {city}",
+      "zoneOther": "Boshqa shahar",
+      "zoneLabel": "Shahar",
+      "expiry": "Havola muddati",
+      "expiries": {
+        "never": "Hech qachon",
+        "after_first_open": "Birinchi ochilgandan so‘ng",
+        "after_30_days": "30 kundan so‘ng"
+      },
+      "expiryNotes": {
+        "never": "Havola siz bekor qilmaguningizcha ishlaydi.",
+        "after_first_open": "Birinchi ochilganidan 24 soat o‘tib havola yopiladi.",
+        "after_30_days": "Xat ochiq bo‘lganidan 30 kun o‘tib havola yopiladi."
+      },
+      "clearSchedule": "Darhol ochilsin",
+      "scheduledNote": "{when} gacha {name} muhrlangan konvert va teskari sanoqni ko‘radi — xatdan bir so‘z ham emas.",
+      "scheduledNoteNoName": "{when} gacha u muhrlangan konvert va teskari sanoqni ko‘radi — xatdan bir so‘z ham emas.",
+      "immediateNote": "Sana tanlanmasa, xat muhrlangan zahoti ochiladi.",
+      "pastNote": "Bu vaqt o‘tib ketgan. Kelajakdagi vaqtni tanlang.",
+      "notIncluded": "Qulf va belgilangan vaqt rejangizda mavjud emas.",
+      "passwordTooShort": "Parol kamida {min} ta belgidan iborat bo‘lsin."
+    },
+    "livePreview": {
+      "label": "Jonli ko‘rinish",
+      "sees": "{name} nimani ko‘radi",
+      "seesNoName": "U nimani ko‘radi",
+      "device": "Ko‘rinish qurilmasi",
+      "devices": {
+        "phone": "Telefon",
+        "desktop": "Kompyuter"
+      },
+      "updates": "Ish davomida yangilanadi",
+      "openFull": "To‘liq ko‘rinishni ochish →",
+      "personal": "Shaxsiy xat:",
+      "from": "{sender}dan · {occasion}",
+      "fromNoOccasion": "{sender}dan",
+      "tapSeal": "Ochish uchun muhrni bosing",
+      "yourPhoto": "Suratingiz",
+      "noPhotos": "Suratlar shu yerda ko‘rinadi",
+      "oneMore": "Yana bir narsa bor.",
+      "opensIn": "Ochilishiga",
+      "countdown": "{days} kun · {hours} soat",
+      "thenQuestion": "So‘ng bitta savol:",
+      "thenPassword": "So‘ng parol so‘raladi.",
+      "recipientFallback": "Siz",
+      "count": "{n} / {total}",
+      "placeholderText": "Xatingiz shu yerda paydo bo‘ladi."
+    },
+    "preview": {
+      "eyebrow": "{name} ko‘zi bilan",
+      "eyebrowNoName": "Uning ko‘zi bilan",
+      "title": "Aynan u ko‘radigan narsa",
+      "device": "Qurilma",
+      "devices": {
+        "phone": "Telefon",
+        "tablet": "Planshet",
+        "desktop": "Kompyuter"
+      },
+      "reducedMotion": "Kam harakat: {state}",
+      "momentsLabel": "Lahzalar",
+      "moments": {
+        "arrival": "Kelish",
+        "envelope": "Muhrlangan konvert",
+        "seal": "Mum muhr",
+        "opening": "Ochilish",
+        "unfold": "Yoyilish",
+        "letter": "Xat",
+        "photos": "Suratlar",
+        "voice": "Ovoz va film",
+        "surprise": "Syurpriz",
+        "signature": "Imzo"
+      },
+      "prev": "Oldingi lahza",
+      "next": "Keyingi lahza",
+      "position": "{n} / {total}",
+      "frameLabel": "{device} ekranidagi ko‘rinish: {moment}",
+      "noVoice": "Ovozli xabar yoki film qo‘shilmagan",
+      "noSurprise": "Syurpriz qo‘shilmagan",
+      "breakSeal": "Muhrni sindiring",
+      "playVoice": "Ovozli xabar",
+      "film": "Qisqa film",
+      "motionOn": "yoniq",
+      "motionOff": "o‘chiq",
+      "noPhotos": "Suratlar qo‘shilmagan",
+      "note": "Bu lahza faqat ko‘rinish: javob yuborilmaydi, hech narsa qayd etilmaydi."
+    },
+    "review": {
+      "title": "So‘nggi nazar",
+      "intro": "{name} muhrni sindirguncha hammasini o‘zgartirishingiz mumkin.",
+      "introNoName": "U muhrni sindirguncha hammasini o‘zgartirishingiz mumkin.",
+      "rows": {
+        "to": "Kimga",
+        "letter": "Xat",
+        "media": "Ilova",
+        "design": "Bezagi",
+        "surprise": "Eng oxirida",
+        "opens": "Ochiladi"
+      },
+      "edit": "Tahrirlash",
+      "editRow": "«{row}»ni tahrirlash",
+      "fix": "Tuzatish",
+      "values": {
+        "toLink": "{name} · havolani o‘zingiz ulashasiz",
+        "toEmail": "{name} · email: {email}",
+        "noName": "Ismi yozilmagan",
+        "letter": "{occasion} · {words} so‘z · imzo: «{signature}»",
+        "letterNoSignature": "{occasion} · {words} so‘z",
+        "noOccasion": "Munosabat tanlanmagan",
+        "photos": "{count} ta surat",
+        "voice": "ovozli xabar, {length}",
+        "film": "qisqa film",
+        "noMedia": "Ilovasiz",
+        "design": "{paper} qog‘oz, {liner} qoplama, {wax} mum, «{monogram}» harfi bilan",
+        "noSurprise": "Syurprizsiz",
+        "surprise": "{kind}: «{content}»",
+        "countdown": "{kind}: {date} gacha",
+        "opensNow": "Muhrlangan zahoti",
+        "opensAt": "{when} · {city} vaqti",
+        "afterQuestion": "«{question}» savolidan so‘ng",
+        "afterPassword": "paroldan so‘ng"
+      },
+      "notify": "{name} xatni ochganda menga xabar bering.",
+      "notifyNoName": "Xat ochilganda menga xabar bering.",
+      "seal": "Muhrlash va yuborish",
+      "sealing": "Muhr bosilmoqda…",
+      "sealed": "Muhrlandi — havolani ko‘ring",
+      "alreadySealed": "Bu xat allaqachon muhrlangan. O‘zgarishlar darhol saqlanadi — u ochguncha.",
+      "openSealed": "Havolani ko‘rish",
+      "issuesTitle": "Muhrlashdan oldin",
+      "issues": {
+        "recipientMissing": "Qabul qiluvchining ismi yozilmagan.",
+        "recipientEmailInvalid": "Qabul qiluvchining emaili to‘g‘ri emas.",
+        "letterEmpty": "Xatning birinchi sahifasi hali bo‘sh.",
+        "mediaUploading": "{count, plural, one {Bitta fayl} other {# ta fayl}} hali yuklanmoqda.",
+        "mediaFailed": "{count, plural, one {Bitta fayl yuklanmadi va xatga kirmaydi} other {# ta fayl yuklanmadi va xatga kirmaydi}}.",
+        "photosOverLimit": "Suratlar soni chegaradan oshdi: {count} tagacha.",
+        "filmNotIncluded": "Qisqa film rejangizda mavjud emas.",
+        "voiceTooLong": "Ovozli xabar juda uzun.",
+        "surpriseEmpty": "Syurprizning ichi bo‘sh.",
+        "surpriseTimeMissing": "Syurpriz qachon ochilishi tanlanmagan.",
+        "countdownDateMissing": "Teskari sanoq uchun sana tanlanmagan.",
+        "hiddenPageNotIncluded": "Yashirin sahifa rejangizda mavjud emas.",
+        "passwordMissing": "Parol tanlangan, lekin hali o‘rnatilmagan.",
+        "answersMissing": "Savolga hech bo‘lmasa bitta javob qo‘shing.",
+        "locksNotIncluded": "Qulf va belgilangan vaqt rejangizda mavjud emas.",
+        "scheduleInPast": "Ochilish vaqti o‘tib ketgan.",
+        "templateNotIncluded": "Bu Atelye qog‘ozi rejangizga kirmaydi.",
+        "noLetterLeft": "Bepul xatingiz ishlatilgan. Yangi xat uchun reja kerak."
+      }
+    },
+    "sent": {
+      "metaTitle": "Muhrlandi",
+      "archive": "Arxivingiz",
+      "title": "Muhrlandi.<br></br><em>Xat {to} yo‘lda.</em>",
+      "bodyScheduled": "U {when} da, uning vaqti bilan ochiladi. Ungacha u konvert va sokin teskari sanoqni ko‘radi.",
+      "bodyNow": "Xat hozirdan ochiq — havolani unga o‘zingizga qulay yo‘l bilan yuboring.",
+      "delivery": {
+        "emailNow": "Havolani uning emailiga yubordik.",
+        "emailLater": "Aynan o‘sha lahzada havolani uning emailiga yuboramiz.",
+        "emailFailed": "Uning emailiga havolani yubora olmadik — quyidagi havolani o‘zingiz ulashing."
+      },
+      "linkLabel": "Maxfiy havolangiz",
+      "linkUnavailable": "Havolani hozir ko‘rsatib bo‘lmaydi: server sozlamasi yetishmayapti. Xat muhrlangan va havola ishlaydi.",
+      "copy": "Havolani nusxalash",
+      "copied": "Nusxalandi",
+      "copiedMsg": "Nusxalandi. Endi uni {name} ko‘radigan joyga joylashtiring.",
+      "copyFailed": "Nusxalab bo‘lmadi — havolani belgilab, o‘zingiz nusxalang.",
+      "shareVia": "Yoki shu orqali yuboring",
+      "share": {
+        "whatsapp": "WhatsApp",
+        "telegram": "Telegram",
+        "email": "Email",
+        "messages": "Xabarlar"
+      },
+      "shareMessage": "Senga xat bor. Uni tinch joyda och.",
+      "shareSubject": "Sizga xat bor",
+      "card": {
+        "personal": "Shaxsiy xat:",
+        "scan": "Telefon kamerasi bilan skanerlang.",
+        "opensAt": "{when} da ochiladi",
+        "qrLabel": "Xat havolasi uchun QR kod",
+        "download": "Kartochkani yuklab olish",
+        "print": "Chop etish",
+        "tip": "Chop etilgan kartochkani gullar, kitob yoki palto cho‘ntagiga soling.",
+        "fileName": "maktora-xat"
+      },
+      "seeScheduled": "Rejalashtirilgan xatlarda ko‘rish",
+      "seeArchive": "Arxivingizda ko‘rish",
+      "writeAnother": "Yana bir xat yozish →",
+      "notSealed": "Bu xat hali muhrlanmagan.",
+      "backToReview": "Tekshirishga qaytish"
+    },
+    "errors": {
+      "generic": "Nimadir xato ketdi. Qayta urinib ko‘ring.",
+      "rateLimited": "Juda ko‘p urinish. Birozdan so‘ng qayta urinib ko‘ring.",
+      "unavailable": "Bu amal hozircha ishlamayapti: server to‘liq sozlanmagan.",
+      "limit": "Rejangiz chegarasiga yetdingiz.",
+      "notFound": "Bu xat topilmadi yoki u sizniki emas.",
+      "invalid": "Ba’zi qiymatlar to‘g‘ri emas. Tekshirib, qayta urining.",
+      "frozen": "Bu xat ochilgan yoki bekor qilingan — endi uni o‘zgartirib bo‘lmaydi.",
+      "sessionExpired": "Seans tugadi. Qayta kiring.",
+      "conflict": "Bu xat boshqa joyda o‘zgartirildi. Sahifani yangilang.",
+      "notReady": "Muhrlashdan oldin bir necha narsani tuzatish kerak.",
+      "uploadRejected": "Fayl tekshiruvdan o‘tmadi va saqlanmadi."
+    },
+    "notFound": {
+      "title": "Bu xat topilmadi.",
+      "body": "U o‘chirilgan yoki boshqa hisobga tegishli bo‘lishi mumkin.",
+      "back": "Arxivga qaytish"
+    },
+    "cities": {
+      "tashkent": "Toshkent",
+      "samarkand": "Samarqand",
+      "almaty": "Olmaota",
+      "bishkek": "Bishkek",
+      "dushanbe": "Dushanbe",
+      "baku": "Boku",
+      "dubai": "Dubay",
+      "istanbul": "Istanbul",
+      "moscow": "Moskva",
+      "kyiv": "Kiyev",
+      "warsaw": "Varshava",
+      "berlin": "Berlin",
+      "paris": "Parij",
+      "london": "London",
+      "newYork": "Nyu-York",
+      "chicago": "Chikago",
+      "losAngeles": "Los-Anjeles",
+      "toronto": "Toronto",
+      "delhi": "Dehli",
+      "beijing": "Pekin",
+      "seoul": "Seul",
+      "tokyo": "Tokio",
+      "sydney": "Sidney"
+    }
+  },
+  "recipient": {
+    "meta": {
+      "title": "Shaxsiy xat · Maktora",
+      "description": "Sizni shaxsiy xat kutmoqda."
+    },
+    "common": {
+      "readWithoutCeremony": "Marosimsiz o‘qish",
+      "from": "{sender}dan",
+      "line": "{to}, {sender}dan",
+      "continue": "Davom etish",
+      "loading": "Yuklanmoqda…",
+      "mediaFailed": "Faylni yuklab bo‘lmadi.",
+      "retry": "Qayta urinish",
+      "ownerNote": "Bu sizning xatingiz. Siz ochganingiz qayd etilmaydi.",
+      "skipAnimation": "Animatsiyani o‘tkazib yuborish"
+    },
+    "arrival": {
+      "eyebrow": "Shaxsiy xat:",
+      "hush": "Sokin bir lahzani toping. Ovoz yoqimli, lekin shart emas.",
+      "begin": "Xatingizni oling"
+    },
+    "lock": {
+      "askedQuestion": "{sender} avval bitta savol berdi",
+      "askedQuestionNoSender": "Avval bitta savol bor",
+      "askedPassword": "{sender} xatni parol bilan qulfladi",
+      "askedPasswordNoSender": "Xat parol bilan qulflangan",
+      "passwordLabel": "Parol",
+      "answerPlaceholder": "Javobingiz",
+      "submit": "Ochish",
+      "checking": "Tekshirilmoqda…",
+      "idleQuestion": "Katta harf va bo‘shliqlar ahamiyatsiz.",
+      "idlePassword": "Parolni xat egasi sizga aytgan bo‘lishi kerak.",
+      "wrongLeft": "Unday emas. Ishoragacha yana {count} ta urinish qoldi.",
+      "wrong": "Unday emas. Yana urinib ko‘ring.",
+      "wrongPassword": "Parol mos kelmadi. Yana urinib ko‘ring.",
+      "hint": "{sender}dan ishora: {hint}",
+      "hintNoSender": "Ishora: {hint}",
+      "ok": "To‘g‘ri. Konvert sizniki.",
+      "required": "Javobni yozing.",
+      "rateLimited": "Urinishlar ko‘payib ketdi. Biroz kutib, keyinroq qayta urinib ko‘ring.",
+      "error": "Hozir tekshira olmadik. Birozdan so‘ng qayta urinib ko‘ring."
+    },
+    "envelope": {
+      "openLabel": "Konvertni ochish",
+      "prompt": "Tayyor bo‘lganingizda muhrga teging.",
+      "soundOn": "Ovoz yoniq",
+      "soundOff": "Ovoz o‘chiq"
+    },
+    "seal": {
+      "eyebrow": "{sender} bosgan muhr",
+      "eyebrowNoSender": "Muhr",
+      "title": "Muhrni sindiring",
+      "brokenEyebrow": "Muhr sindi",
+      "brokenTitle": "Mana. Ochildi.",
+      "holdHelp": "Mumni bosib turing. Bir lahza vaqt oladi — xuddi haqiqiysidek.",
+      "tapHelp": "Muhrga bir marta teging.",
+      "withoutHolding": "Bosib turmasdan ochish",
+      "holdLabel": "Muhrni sindirish uchun bosib turing",
+      "tapLabel": "Muhrni sindirish",
+      "brokenLabel": "Muhr sindirildi",
+      "lift": "Qopqoqni ko‘tarish"
+    },
+    "opening": {
+      "eyebrow": "Ochilish",
+      "styles": {
+        "twoFolds": "Ikki buklangan xat.",
+        "oneFold": "Bir buklangan xat.",
+        "ribbon": "Lenta bilan bog‘langan o‘ram."
+      },
+      "takeOut": "Xatni chiqarish",
+      "replay": "Yana bir bor ko‘rish"
+    },
+    "unfold": {
+      "eyebrow": "Yoyilish",
+      "read": "O‘qish",
+      "meta": "Taxminan {minutes} daqiqa · {words} so‘z"
+    },
+    "message": {
+      "pageOf": "{sender}dan · {total} dan {n}",
+      "pageOfNoSender": "{total} dan {n}",
+      "largerText": "Kattaroq matn",
+      "articleLabel": "{sender}dan xat",
+      "articleLabelNoSender": "Xat",
+      "back": "Orqaga",
+      "nextPage": "Sahifani varaqlash",
+      "photo": "Xatdagi surat"
+    },
+    "gallery": {
+      "eyebrow": "Suratlar",
+      "position": "{n} / {total}",
+      "label": "{sender}dan suratlar",
+      "labelNoSender": "Suratlar",
+      "prev": "Oldingi surat",
+      "next": "Keyingi surat",
+      "dot": "Surat {n} / {total}",
+      "photo": "Surat {n}",
+      "onward": "{sender} yana nimadir qoldirgan",
+      "onwardNoSender": "Yana nimadir bor"
+    },
+    "voice": {
+      "eyebrow": "O‘z ovozi bilan",
+      "title": "{sender}dan ovozli xabar",
+      "titleNoSender": "Ovozli xabar",
+      "filmEyebrow": "Qisqa film",
+      "filmTitle": "{sender}dan qisqa film",
+      "filmTitleNoSender": "Qisqa film",
+      "play": "Ovozli xabarni ijro etish",
+      "pause": "Ovozli xabarni to‘xtatish",
+      "readAlong": "Birga o‘qish",
+      "film": "Qisqa film · ovozsiz",
+      "watchFilm": "Filmni ko‘rish",
+      "filmLabel": "Qisqa film"
+    },
+    "surprise": {
+      "eyebrow": "Oxirida och",
+      "title": "Yana bitta narsa bor.",
+      "open": {
+        "inner_envelope": "Kichik konvertni ochish",
+        "hidden_page": "Yashirin sahifani ochish",
+        "scratch": "Oltin qatlamni qirish",
+        "gift_code": "Sovg‘ani ochish",
+        "countdown": "Sanoqni ko‘rish"
+      },
+      "envelopeAddressee": "oxirida och",
+      "ask": "Tayyormisan? {sender} shuni so‘radi.",
+      "askNoSender": "Tayyormisan?",
+      "notYet": "Hali emas",
+      "ready": "Tayyorman",
+      "finish": "Xatni yakunlash",
+      "laterTitle": "Hali biroz bor.",
+      "later": "Bu qism {when} da ochiladi.",
+      "scratchHelp": "Barmoq yoki sichqoncha bilan qiring.",
+      "scratchReveal": "Qirmasdan ko‘rsatish",
+      "scratchLabel": "Qirib ochiladigan oltin qatlam",
+      "copyCode": "Nusxalash",
+      "copied": "Nusxalandi.",
+      "countdownDays": "{days} kun qoldi",
+      "countdownToday": "Bugun!",
+      "countdownPast": "O‘sha kun keldi.",
+      "countdownUntil": "{when}gacha",
+      "hiddenPage": "Yashirin sahifa"
+    },
+    "signature": {
+      "sealedOpened": "Muhrlangan: {sealed} · ochilgan: {opened}",
+      "legend": "{to} javob yuboring",
+      "legendNoSender": "Javob yuboring",
+      "reactions": {
+        "smiling": "Jilmayib turibman",
+        "tearful": "Biroz yig‘ladim",
+        "callMe": "Qo‘ng‘iroq qil",
+        "keepForever": "Buni abadiy saqlayman"
+      },
+      "replyLabel": "Javob yozish",
+      "optional": "(ixtiyoriy)",
+      "replyPlaceholder": "U buni arxivida ko‘radi.",
+      "send": "{to} yuborish",
+      "sendNoSender": "Yuborish",
+      "sending": "Yuborilmoqda…",
+      "sentTitle": "Yuborildi.",
+      "sentBody": "«{reaction}» yo‘lda. {sender} qaragan zahoti ko‘radi.",
+      "sentBodyNoSender": "«{reaction}» yo‘lda.",
+      "pick": "Munosabatni tanlang.",
+      "error": "Javobni yuborib bo‘lmadi. Birozdan so‘ng qayta urinib ko‘ring.",
+      "rateLimited": "Javoblar ko‘payib ketdi. Keyinroq qayta urinib ko‘ring.",
+      "ownerNote": "Bu sizning xatingiz: javobni faqat qabul qiluvchi yubora oladi.",
+      "previewNote": "Ko‘rinish: javob yuborilmaydi.",
+      "reopen": "Muhrdan boshlab qayta ochish",
+      "messageLeft": "{count} ta belgi qoldi",
+      "sees": {
+        "full": "{sender} xat qachon ochilganini va ichidagi lahzalarni ko‘radi: qancha vaqt o‘qilgani, qaysi suratlar ko‘rilgani. Joylashuv yoki qurilma hech qachon yozib olinmaydi.",
+        "basic": "{sender} faqat xat qachon ochilganini ko‘radi. Ichidagi lahzalar, joylashuv yoki qurilma yozib olinmaydi.",
+        "off": "{sender} faqat xat ochilganini biladi — qachon ochilganini ham, ichidagi lahzalarni ham emas."
+      },
+      "someone": "Yuboruvchi"
+    },
+    "notYet": {
+      "eyebrow": "Hali emas",
+      "opensOn": "{when} da ochiladi",
+      "countdownLabel": "Ochilishgacha",
+      "countdown": "{days} kun · {hours} soat · {minutes} daqiqa",
+      "note": "Xat shu yerda, muhrlangan holda kutib turibdi. Vaqti kelganda shu havolani qayta oching.",
+      "check": "Qayta tekshirish"
+    },
+    "gone": {
+      "eyebrow": "Shaxsiy xat",
+      "notFound": {
+        "title": "Bu xatni topa olmadik.",
+        "body": "Havola to‘liq nusxalanganini tekshiring yoki uni yuborgan odamdan qayta so‘rang."
+      },
+      "revoked": {
+        "title": "Bu xat endi mavjud emas.",
+        "body": "Yuboruvchi bu havolani yopgan."
+      },
+      "expired": {
+        "title": "Bu havolaning muddati tugagan.",
+        "body": "Xat ma’lum muddatgagina ochiq edi. Uni o‘qimoqchi bo‘lsangiz, yuboruvchidan yangi havola so‘rang."
+      },
+      "unavailable": {
+        "title": "Xatni hozir ochib bo‘lmayapti.",
+        "body": "Bu bizning tomonimizdagi muammo. Birozdan so‘ng sahifani yangilang."
+      },
+      "about": "Maktora haqida",
+      "reload": "Sahifani yangilash"
+    },
+    "sample": {
+      "title": "Namuna xat · Maktora",
+      "description": "Maktora xati qanday ochilishini ko‘ring.",
+      "recipient": "Leyla",
+      "sender": "Amir",
+      "signature": "Doim seniki, Amir",
+      "surprise": "Yostig‘ing ostiga qara.",
+      "note": "Bu namuna xat: javob yuborilmaydi.",
+      "paragraphs": {
+        "p1": "O‘n yil oldin metroda xaritani teskari ushlab turganim uchun ustimdan kulgan eding. Indamay uni to‘g‘rilab qo‘ygansan va o‘z bekating o‘rniga men bilan birga tushgansan.",
+        "p2": "O‘shandan beri bizning har bir lahzamizni asrab keldim: qo‘shiq aytadigan radiatorli kichkina xonadon, uzun qish, «ha» degan yozimiz.",
+        "p3": "Bu tabriknoma emas. Bu ko‘pdan beri yozmoqchi bo‘lib yozolmagan xatim — chunki sen doim yonimdasan.",
+        "p4": "Eng oxirida yana nimadir bor. Uni oxirida och."
+      }
+    }
+  },
+  "settings": {
+    "account": {
+      "metaTitle": "Hisob",
+      "title": "Hisob",
+      "profile": {
+        "title": "Profil",
+        "intro": "Konvert va imzolarda qanday ko‘rinishingiz.",
+        "name": "Ism",
+        "saved": "Saqlandi",
+        "saving": "Saqlanmoqda…",
+        "nameError": "Ism 1 dan 80 belgigacha bo‘lsin.",
+        "email": "Email",
+        "emailNote": "Almashtirish uchun yangi manzilni pochtangizdan tasdiqlang. Ungacha eski manzilga yozamiz.",
+        "emailChange": "Emailni almashtirish",
+        "emailSent": "{email} manziliga tasdiqlash havolasi yuborildi. Havolani bosmaguningizcha eski manzil amal qiladi.",
+        "emailTaken": "Bu email bilan boshqa hisob bor.",
+        "signature": "Imzo uslubi",
+        "signatureScript": "Qo‘lyozma",
+        "signatureSerif": "Bosma",
+        "signatureSample": "{name}"
+      },
+      "notifications": {
+        "title": "Bildirishnomalar",
+        "intro": "Faqat bilishni istaganingiz.",
+        "opened": "Xat ochilganda",
+        "openedHint": "Sokin email, kechasi hech qachon push emas",
+        "reaction": "Munosabat bildirganda yoki javob yozganda",
+        "reactionHint": "Iliqligida javob bera olishingiz uchun",
+        "reminder": "Rejalashtirilgan xat ochilishidan oldin eslatma",
+        "reminderHint": "Bir kun oldin kechqurun, biror narsani o‘zgartirmoqchi bo‘lsangiz"
+      },
+      "plan": {
+        "title": "Tarif",
+        "intro": "Nimani tanlasangiz ham, yuborilgan xatlar ochiq qoladi.",
+        "free": "Birinchi xat bepul",
+        "single": "Bitta xat",
+        "maktubdosh": "Maktubdosh",
+        "atelier": "Atelye",
+        "none": "Tarif tanlanmagan",
+        "early": "Ishga tushirishgacha barcha imkoniyatlar ochiq.",
+        "renews": "{date} da yangilanadi",
+        "credits": "Ishlatilmagan xatlar: {count}",
+        "change": "Tarifni o‘zgartirish"
+      }
+    },
+    "privacy": {
+      "metaTitle": "Maxfiylik",
+      "title": "Maxfiylik",
+      "recipients": {
+        "title": "Qabul qiluvchilar nimani ko‘radi",
+        "intro": "Xatlaringiz faqat siz qo‘ygan narsani ko‘rsatadi.",
+        "hideNames": "Havola ko‘rinishida ismlarni yashirish",
+        "hideNamesHint": "Chatlarda «Sizni shaxsiy xat kutmoqda» ko‘rinadi — kimdan yoki kimga ekani hech qachon emas",
+        "hideNamesAlways": "Maktora’da bu doim yoqiq.",
+        "disclosure": "Har bir xat oxirida bir satrda o‘quvchiga siz qaysi lahzalarni ko‘rishingiz aytiladi. Buni o‘chirib bo‘lmaydi."
+      },
+      "you": {
+        "title": "Siz nimani ko‘rasiz",
+        "intro": "O‘chirilsa, shunchaki bilmaysiz — xat o‘zgarmaydi.",
+        "opening": "Xat ochilganda xabar bering",
+        "openingHint": "Faqat sana va vaqt",
+        "moments": "Ichkaridagi lahzalarni ko‘rsating",
+        "momentsHint": "Sarflangan vaqt, ko‘rilgan suratlar, qayta ko‘rishlar — joylashuv yoki qurilma hech qachon"
+      },
+      "retention": {
+        "title": "Xatlarni saqlash",
+        "intro": "Ochilgan xatlarni qancha saqlaymiz.",
+        "label": "Ochilgan xatlarni serverlarimizdan o‘chirish",
+        "never": "Hech qachon — ikkimiz uchun ham saqlansin",
+        "one_year": "Ochilgandan bir yil o‘tib",
+        "after_open_30d": "Ochilgandan 30 kun o‘tib",
+        "note": "O‘chirilgach, havola ham yopiladi: qabul qiluvchi xatni qayta ocholmaydi."
+      },
+      "security": {
+        "title": "Xavfsizlik va ma’lumotlaringiz",
+        "twoStep": "Ikki bosqichli kirish",
+        "twoStepOff": "O‘chiq — suratli xatlar uchun tavsiya etiladi",
+        "twoStepOn": "Yoqiq — kirishda autentifikator ilovasidagi kod so‘raladi",
+        "setUp": "Sozlash",
+        "turnOff": "O‘chirish",
+        "export": "Hammasini yuklab olish",
+        "exportHint": "Xatlar, javoblar va statistika bitta faylda. Suratlar, ovozli xabarlar va filmlar 24 soat ishlaydigan havolalar sifatida keladi.",
+        "exportButton": "Yuklab olish",
+        "exporting": "Tayyorlanmoqda…",
+        "exportFailed": "Faylni tayyorlab bo‘lmadi. Birozdan so‘ng qayta urinib ko‘ring.",
+        "exportRateLimited": "Bugun yetarlicha yuklab oldingiz. Bir soatdan so‘ng qayta urinib ko‘ring."
+      },
+      "leave": {
+        "title": "Ketish",
+        "delete": "Hisobingizni o‘chirish",
+        "deleteHint": "Qoralamalar va arxiv darhol o‘chiriladi. Yuborilgan xatlar yopiladi — qabul qiluvchilar xat endi mavjud emasligini ko‘radi. Buni qaytarib bo‘lmaydi.",
+        "confirmLabel": "Tasdiqlash uchun «<strong>{phrase}</strong>» deb yozing",
+        "button": "Hisobni o‘chirish",
+        "deleting": "O‘chirilmoqda…"
+      }
+    },
+    "twoStep": {
+      "setupTitle": "Ikki bosqichli kirishni yoqish",
+      "setupStep1": "Autentifikator ilovasini oching (Google Authenticator, 1Password, Authy va boshqalar) va QR kodni skanerlang.",
+      "setupManual": "Skanerlay olmasangiz, bu kalitni qo‘lda kiriting:",
+      "qrLabel": "Autentifikator ilovasi uchun QR kod",
+      "setupStep2": "Ilovadagi 6 xonali kodni yozing.",
+      "code": "Kod",
+      "codeHint": "6 ta raqam",
+      "confirm": "Yoqish",
+      "confirming": "Tekshirilmoqda…",
+      "cancel": "Bekor qilish",
+      "enabled": "Ikki bosqichli kirish yoqildi.",
+      "disableTitle": "Ikki bosqichli kirish o‘chirilsinmi?",
+      "disableBody": "Shundan so‘ng kirish uchun parol yetarli bo‘ladi. Tasdiqlash uchun ilovadagi joriy kodni yozing.",
+      "disable": "O‘chirish",
+      "disabling": "O‘chirilmoqda…",
+      "disabled": "Ikki bosqichli kirish o‘chirildi.",
+      "starting": "Tayyorlanmoqda…",
+      "verifyMetaTitle": "Ikkinchi bosqich",
+      "verifyTitle": "Yana bir qadam",
+      "verifyBody": "Hisobingiz ikki bosqichli kirish bilan himoyalangan. Autentifikator ilovasidagi 6 xonali kodni yozing.",
+      "verify": "Kirish",
+      "verifying": "Tekshirilmoqda…",
+      "signOut": "Boshqa hisob bilan kirish",
+      "errors": {
+        "invalidCode": "Kod mos kelmadi. Ilovadagi eng so‘nggi kodni yozing.",
+        "rateLimited": "Urinishlar juda ko‘p. Bir necha daqiqadan so‘ng qayta urinib ko‘ring.",
+        "sessionExpired": "Sessiya tugagan. Qayta kiring.",
+        "unavailable": "Hozir bu imkoniyat mavjud emas.",
+        "generic": "Nimadir xato ketdi. Qayta urinib ko‘ring."
+      }
+    },
+    "errors": {
+      "sessionExpired": "Sessiya tugagan. Qayta kiring.",
+      "invalid": "Qiymat to‘g‘ri emas.",
+      "rateLimited": "Urinishlar juda ko‘p. Birozdan so‘ng qayta urinib ko‘ring.",
+      "unavailable": "Hozir bu amal mavjud emas.",
+      "emailTaken": "Bu email bilan boshqa hisob bor.",
+      "generic": "Saqlab bo‘lmadi. Qayta urinib ko‘ring."
+    }
+  }
+}

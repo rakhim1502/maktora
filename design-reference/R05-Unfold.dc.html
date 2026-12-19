@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<title>Xat — Yoyilish</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Pinyon+Script&display=swap">
+<style>
+body{margin:0}
+.gr{background-image:url(/_blob/f4ea41cee98a193cb1ef9827d7cc91b8);background-size:320px}
+:focus-visible{outline:2px solid #642B3B;outline-offset:4px}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-sizing:border-box}
+.back{transform:rotateX(180deg)}
+@keyframes unB{0%{transform:rotateX(178deg)}100%{transform:rotateX(0)}}
+@keyframes unT{0%{transform:rotateX(-178deg)}100%{transform:rotateX(0)}}
+@keyframes up{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes lift{from{transform:translateY(40px) scale(.92);opacity:0}to{transform:none;opacity:1}}
+.pb{transform-origin:50% 0;animation:unB 1.1s .9s cubic-bezier(.45,.05,.2,1) both}
+.pt{transform-origin:50% 100%;animation:unT 1.1s 1.9s cubic-bezier(.45,.05,.2,1) both}
+.lift{animation:lift .8s .1s cubic-bezier(.2,.7,.2,1) both}
+.u{animation:up .8s 3s cubic-bezier(.2,.7,.2,1) both}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+<div class="gr" style="width: 390px; height: 844px; box-sizing: border-box; overflow: hidden; background-color: #DCC7C1; color: #292522; font-family: 'DM Sans', 'Helvetica Neue', Arial, sans-serif; padding: 40px 24px 32px; display: flex; flex-direction: column; align-items: center; justify-content: space-between">
+<span style="font-size: 11px; letter-spacing: .22em; text-transform: uppercase; color: #4A433E">Yoyilish</span>
+<div class="lift" style="width: 330px; filter: drop-shadow(0 24px 24px rgba(41,37,34,.22))"><div style="perspective: 1400px; display: flex; flex-direction: column">
+<div class="pt" style="position: relative; height: 180px; transform-style: preserve-3d">
+<div class="face gr" style="background-color: #FBF8F2; padding: 28px 26px 0; display: flex; flex-direction: column; gap: 18px; border-bottom: 1px solid rgba(41,37,34,.08)">
+<div style="display: flex; justify-content: space-between; font-size: 9px; letter-spacing: .16em; text-transform: uppercase; color: #6E5836"><span>Toshkent</span><span>18-dekabr</span></div>
+<span style="font-family: 'Cormorant Garamond', Garamond, serif; font-style: italic; font-size: 34px">Leyla —</span>
+</div>
+<div class="face back gr" style="background-color: #F1EADF; box-shadow: inset 0 -30px 40px -30px rgba(41,37,34,.25)"></div>
+</div>
+<div class="gr" style="position: relative; height: 180px; box-sizing: border-box; background-color: #FBF8F2; padding: 6px 26px; box-shadow: inset 0 12px 14px -14px rgba(41,37,34,.35)">
+<p style="margin: 0; font-family: 'Cormorant Garamond', Garamond, serif; font-size: 19px; line-height: 1.55">O‘n yil oldin metroda xaritani teskari ushlab turganim uchun ustimdan kulgan eding. O‘shandan beri bizning har bir lahzamizni asrab keldim…</p>
+</div>
+<div class="pb" style="position: relative; height: 180px; transform-style: preserve-3d">
+<div class="face gr" style="background-color: #FBF8F2; padding: 6px 26px; box-shadow: inset 0 12px 14px -14px rgba(41,37,34,.35)"><div style="display: flex; flex-direction: column; gap: 8px; padding-top: 20px" aria-hidden="true"><span style="height: 6px; width: 92%; background-color: rgba(41,37,34,.1)"></span><span style="height: 6px; width: 80%; background-color: rgba(41,37,34,.1)"></span><span style="height: 6px; width: 86%; background-color: rgba(41,37,34,.1)"></span><span style="height: 6px; width: 40%; background-color: rgba(41,37,34,.1)"></span></div></div>
+<div class="face back gr" style="background-color: #F1EADF; box-shadow: inset 0 30px 40px -30px rgba(41,37,34,.25); display: flex; align-items: center; justify-content: center"><span style="font-family: 'Pinyon Script', cursive; font-size: 30px; color: #642B3B">Leylaga</span></div>
+</div>
+</div>
+</div>
+<div class="u" style="display: flex; flex-direction: column; align-items: center; gap: 8px">
+<a href="R06-Message.dc.html" style="min-height: 52px; padding: 0 34px; display: flex; align-items: center; background-color: #642B3B; color: #F5F0E7; text-decoration: none; font-size: 15px; font-weight: 500; letter-spacing: .03em; border-radius: 2px">O‘qish</a>
+<span style="font-size: 12px; color: #4A433E">Taxminan 2 daqiqa · 214 so‘z</span>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

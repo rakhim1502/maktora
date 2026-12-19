@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <radialGradient id="w" cx="38%" cy="32%" r="75%">
+      <stop offset="0%" stop-color="#8f6874"/>
+      <stop offset="55%" stop-color="#642B3B"/>
+      <stop offset="100%" stop-color="#3e1b25"/>
+    </radialGradient>
+  </defs>
+  <circle cx="32" cy="32" r="30" fill="url(#w)"/>
+  <circle cx="32" cy="32" r="21" fill="none" stroke="#b29aa1" stroke-opacity=".6" stroke-width="1.2"/>
+  <text x="32" y="42" text-anchor="middle" font-family="Cormorant Garamond, Garamond, Georgia, serif" font-style="italic" font-weight="500" font-size="30" fill="#b2959d">M</text>
+</svg>

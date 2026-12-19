@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<title>Kabinet — Maxfiylik</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Pinyon+Script&display=swap">
+<style>
+body{margin:0}
+a{color:#642B3B}a:hover{color:#4A1F2B}
+.gr{background-image:url(/_blob/f4ea41cee98a193cb1ef9827d7cc91b8);background-size:320px}
+.b1{transition:background-color .2s,transform .2s}.b1:hover{background-color:#4E2130!important}.b1:active{transform:translateY(1px)}
+.b2{transition:background-color .2s}.b2:hover{background-color:rgba(41,37,34,.05)!important}
+.bd{transition:background-color .2s}.bd:hover{background-color:#7F2222!important}
+.dn{transition:background-color .2s}.dn:hover{background-color:rgba(245,240,231,.7)}
+.tab{transition:color .2s}.tab:hover{color:#292522!important}
+.ib{transition:background-color .2s}.ib:hover{background-color:rgba(41,37,34,.07)!important}
+.ln{text-decoration:none;background-image:linear-gradient(currentColor,currentColor);background-size:0 1px;background-repeat:no-repeat;background-position:0 100%;transition:background-size .3s}.ln:hover{background-size:100% 1px}
+.fld{transition:border-color .2s,box-shadow .2s}.fld:hover{border-color:rgba(41,37,34,.6)!important}.fld:focus{border-color:#642B3B!important;outline:none;box-shadow:0 0 0 3px rgba(100,43,59,.15)}
+.knob{transition:transform .2s}
+.lt{width:100%;border-collapse:separate;border-spacing:0;overflow:clip;font-size:14px}
+.lt th{text-align:left;font-weight:500;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#6E5836;padding:12px 14px;border-bottom:1px solid #292522}
+.lt td{padding:12px 14px;border-bottom:1px solid rgba(41,37,34,.12);vertical-align:middle}
+.lt tbody tr:hover td{background-color:#FBF8F2}
+.lt tbody tr:last-child td{border-bottom:0}
+.mbar{display:none}
+:focus-visible{outline:2px solid #642B3B;outline-offset:3px}
+@keyframes pop{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.dlg{animation:pop .35s cubic-bezier(.2,.7,.2,1) both}.scrim{animation:fade .25s both}
+@container (max-width: 900px){.navw{display:none!important}.mbar{display:flex}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+<div class="gr" style="position: relative; container-type: inline-size; min-height: 100vh; display: flex; flex-wrap: wrap; background-color: #F5F0E7; color: #292522; font-family: 'DM Sans', 'Helvetica Neue', Arial, sans-serif">
+<div class="navw" style="flex: 0 0 248px; display: flex"><dc-import name="DashNav" active="privacy" hint-size="248px,100%"></dc-import></div>
+<main style="flex: 999 1 600px; min-width: 0; padding: 36px clamp(20px, 3.5cqi, 56px) 40px; box-sizing: border-box; display: flex; flex-direction: column; gap: 26px">
+<div class="mbar" style="justify-content: space-between; align-items: center"><span style="font-family: 'Cormorant Garamond', Garamond, 'Times New Roman', serif; font-size: 24px">Secret<em style="color: #642B3B">Link</em></span><a href="D01-Archive.dc.html" style="font-size: 14px">Menyu</a></div>
+<header style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 20px">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: #6E5836">Siz</span>
+<h1 style="margin: 0; font-family: 'Cormorant Garamond', Garamond, 'Times New Roman', serif; font-weight: 400; font-size: 48px; line-height: 1">Maxfiylik</h1>
+</div>
+
+</header>
+<div style="display: flex; flex-direction: column"><section style="display: flex; flex-wrap: wrap; gap: 18px 48px; padding: 24px 0; border-top: 1px solid #292522"><div style="flex: 1 1 240px; display: flex; flex-direction: column; gap: 6px"><h2 style="margin: 0; font-family: 'Cormorant Garamond', Garamond, 'Times New Roman', serif; font-weight: 400; font-size: 28px">Qabul qiluvchilar nimani ko‘radi</h2><p style="margin: 0; font-size: 14px; line-height: 1.55; color: #5E5650; max-width: 300px">Xatlaringiz faqat siz qo‘ygan narsani ko‘rsatadi.</p></div><div style="flex: 999 1 480px; min-width: 0; display: flex; flex-direction: column; gap: 14px"><div style="display: flex; justify-content: space-between; align-items: center; gap: 20px; padding-bottom: 12px; border-bottom: 1px solid rgba(41,37,34,.1)"><div style="display: flex; flex-direction: column; gap: 3px"><span id="lp1" style="font-size: 15px">Havola ko‘rinishida ismlarni yashirish</span><span style="font-size: 13px; color: #5E5650">Chatlarda «Sizni shaxsiy xat kutmoqda» ko‘rinadi — kimdan yoki kimga ekani hech qachon emas</span></div><button type="button" role="switch" aria-checked="{{p1.on}}" aria-labelledby="lp1" onClick="{{p1.toggle}}" style="{{p1.track}}"><span class="knob" aria-hidden="true" style="{{p1.knob}}"></span></button></div><div style="display: flex; gap: 10px; align-items: flex-start; font-size: 13px; line-height: 1.5; color: #4A433E"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" style="flex: none; margin-top: 2px"><rect x="3" y="7" width="10" height="7" fill="none" stroke="#6E5836" stroke-width="1.2"></rect><path d="M5 7 V5 a3 3 0 0 1 6 0 V7" fill="none" stroke="#6E5836" stroke-width="1.2"></path></svg>Har bir xat oxirida bir satrda o‘quvchiga siz qaysi lahzalarni ko‘rishingiz aytiladi. Buni o‘chirib bo‘lmaydi.</div></div></section><section style="display: flex; flex-wrap: wrap; gap: 18px 48px; padding: 24px 0; border-top: 1px solid rgba(41,37,34,.16)"><div style="flex: 1 1 240px; display: flex; flex-direction: column; gap: 6px"><h2 style="margin: 0; font-family: 'Cormorant Garamond', Garamond, 'Times New Roman', serif; font-weight: 400; font-size: 28px">Siz nimani ko‘rasiz</h2><p style="margin: 0; font-size: 14px; line-height: 1.55; color: #5E5650; max-width: 300px">O‘chirilsa, shunchaki bilmaysiz — xat o‘zgarmaydi.</p></div><div style="flex: 999 1 480px; min-width: 0; display: flex; flex-direction: column; gap: 14px"><div style="display: flex; justify-content: space-between; align-items: center; gap: 20px; padding-bottom: 12px; border-bottom: 1px solid rgba(41,37,34,.1)"><div style="display: flex; flex-direction: column; gap: 3px"><span id="lp2" style="font-size: 15px">Xat ochilganda xabar bering</span><span style="font-size: 13px; color: #5E5650">Faqat sana va vaqt</span></div><button type="button" role="switch" aria-checked="{{p2.on}}" aria-labelledby="lp2" onClick="{{p2.toggle}}" style="{{p2.track}}"><span class="knob" aria-hidden="true" style="{{p2.knob}}"></span></button></div><div style="display: flex; justify-content: space-between; align-items: center; gap: 20px; padding-bottom: 12px; border-bottom: 1px solid rgba(41,37,34,.1)"><div style="display: flex; flex-direction: column; gap: 3px"><span id="lp3" style="font-size: 15px">Ichkaridagi lahzalarni ko‘rsating</span><span style="font-size: 13px; color: #5E5650">Sarflangan vaqt, ko‘rilgan suratlar, qayta ko‘rishlar — joylashuv yoki qurilma hech qachon</span></div><button type="button" role="switch" aria-checked="{{p3.on}}" aria-labelledby="lp3" onClick="{{p3.toggle}}" style="{{p3.track}}"><span class="knob" aria-hidden="true" style="{{p3.knob}}"></span></button></div></div></section><section style="display: flex; flex-wrap: wrap; gap: 18px 48px; padding: 24px 0; border-top: 1px solid rgba(41,37,34,.16)"><div style="flex: 1 1 240px; display: flex; flex-direction: column; gap: 6px"><h2 style="margin: 0; font-family: 'Cormorant Garamond', Garamond, 'Times New Roman', serif; font-weight: 400; font-size: 28px">Xatlarni saqlash</h2><p style="margin: 0; font-size: 14px; line-height: 1.55; color: #5E5650; max-width: 300px">Ochilgan xatlarni qancha saqlaymiz.</p></div><div style="flex: 999 1 480px; min-width: 0; display: flex; flex-direction: column; gap: 14px"><div style="display: flex; flex-direction: column; gap: 8px; max-width: 360px"><label for="ad" style="font-size: 13px; font-weight: 500">Ochilgan xatlarni serverlarimizdan o‘chirish</label><select id="ad" class="fld" style="min-height: 48px; padding: 0 12px; border: 1px solid rgba(41,37,34,.35); border-radius: 2px; background-color: #FBF8F2; font-family: inherit; font-size: 15px; color: #292522"><option>Hech qachon — ikkimiz uchun ham saqlansin</option><option>Ochilgandan bir yil o‘tib</option><option>Ochilgandan 30 kun o‘tib</option></select><span style="font-size: 12px; color: #5E5650">Xatni saqlagan qabul qiluvchilarda o‘z nusxasi qoladi.</span></div></div></section><section style="display: flex; flex-wrap: wrap; gap: 18px 48px; padding: 24px 0; border-top: 1px solid rgba(41,37,34,.16)"><div style="flex: 1 1 240px; display: flex; flex-direction: column; gap: 6px"><h2 style="margin: 0; font-family: 'Cormorant Garamond', Garamond, 'Times New Roman', serif; font-weight: 400; font-size: 28px">Xavfsizlik va ma’lumotlaringiz</h2><p style="margin: 0; font-size: 14px; line-height: 1.55; color: #5E5650; max-width: 300px"></p></div><div style="flex: 999 1 480px; min-width: 0; display: flex; flex-direction: column; gap: 14px"><div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px; padding-bottom: 14px; border-bottom: 1px solid rgba(41,37,34,.1)"><div style="display: flex; flex-direction: column; gap: 3px"><span style="font-size: 15px">Ikki bosqichli kirish</span><span style="font-size: 13px; color: #9B2C2C">O‘chiq — suratli xatlar uchun tavsiya etiladi</span></div><button type="button" class="b2" style="min-height: 44px; padding: 0 16px; border: 1px solid #292522; border-radius: 2px; background: transparent; font-family: inherit; font-size: 14px; color: #292522; cursor: pointer">Sozlash</button></div>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px"><div style="display: flex; flex-direction: column; gap: 3px"><span style="font-size: 15px">Hammasini yuklab olish</span><span style="font-size: 13px; color: #5E5650">Xatlar, suratlar, ovozli xabarlar va javoblar zip arxivda. Bir soat ichida tayyor bo‘ladi.</span></div><button type="button" class="b2" onClick="{{exp}}" style="min-height: 44px; padding: 0 16px; border: 1px solid #292522; border-radius: 2px; background: transparent; font-family: inherit; font-size: 14px; color: #292522; cursor: pointer">{{expLabel}}</button></div></div></section><section style="display: flex; flex-wrap: wrap; gap: 18px 48px; padding: 24px 0; border-top: 1px solid rgba(41,37,34,.16)"><div style="flex: 1 1 240px; display: flex; flex-direction: column; gap: 6px"><h2 style="margin: 0; font-family: 'Cormorant Garamond', Garamond, 'Times New Roman', serif; font-weight: 400; font-size: 28px">Ketish</h2><p style="margin: 0; font-size: 14px; line-height: 1.55; color: #5E5650; max-width: 300px"></p></div><div style="flex: 999 1 480px; min-width: 0; display: flex; flex-direction: column; gap: 14px"><div style="display: flex; flex-direction: column; gap: 12px; padding: 20px; border: 1px solid #9B2C2C; background-color: #F7ECEA">
+<span style="font-size: 15px; font-weight: 500; color: #9B2C2C">Hisobingizni o‘chirish</span>
+<span style="font-size: 14px; line-height: 1.55; color: #292522">Qoralamalar va arxiv darhol o‘chiriladi. Yuborilgan xatlar yopiladi — qabul qiluvchilar xat endi mavjud emasligini ko‘radi. Buni qaytarib bo‘lmaydi.</span>
+<label for="dc" style="font-size: 13px; font-weight: 500">Tasdiqlash uchun «<strong style="font-weight: 600">xatlarimni o‘chir</strong>» deb yozing</label>
+<div style="display: flex; flex-wrap: wrap; gap: 10px"><input id="dc" class="fld" type="text" autocomplete="off" value="{{typed}}" onChange="{{setTyped}}" style="flex: 1 1 220px; min-height: 48px; padding: 0 12px; border: 1px solid rgba(41,37,34,.35); border-radius: 2px; background-color: #FBF8F2; font-family: inherit; font-size: 15px; color: #292522"><button type="button" class="{{delClass}}" disabled="{{locked}}" aria-disabled="{{lockedS}}" style="{{delStyle}}">Hisobni o‘chirish</button></div>
+</div></div></section></div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1180}}'>
+class Component extends DCLogic {
+renderVals() {
+const st = this.state || {};
+const mk = (k, d) => { const on = st[k] ?? d; return { on: String(on), toggle: () => this.setState({ [k]: !on }), track: 'flex:none;width:52px;height:30px;border-radius:15px;border:0;padding:3px;cursor:pointer;display:flex;background-color:' + (on ? '#642B3B' : 'rgba(41,37,34,.25)'), knob: 'width:24px;height:24px;border-radius:50%;background-color:#F5F0E7;transform:translateX(' + (on ? '22px' : '0') + ')' }; };
+const typed = st.typed ?? '';
+const ok = typed.trim().toLowerCase() === 'xatlarimni o‘chir';
+return {
+p1: mk('p1', true), p2: mk('p2', true), p3: mk('p3', true),
+exp: () => this.setState({ exp: true }), expLabel: st.exp ? 'Tayyorlanmoqda — emailga yuboramiz' : 'Yuklab olishni so‘rash',
+typed, setTyped: (e) => this.setState({ typed: e.target.value }), locked: !ok, lockedS: String(!ok), delClass: ok ? 'bd' : '',
+delStyle: 'min-height:48px;padding:0 20px;border:0;border-radius:2px;font-family:inherit;font-size:14px;font-weight:500;' + (ok ? 'background-color:#9B2C2C;color:#F5F0E7;cursor:pointer' : 'background-color:rgba(41,37,34,.12);color:rgba(41,37,34,.5);cursor:not-allowed')
+};
+}
+}
+</script>
+</body>
+</html>

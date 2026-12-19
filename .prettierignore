@@ -1,0 +1,11 @@
+.next
+node_modules
+design-reference
+playwright-report
+test-results
+coverage
+pnpm-lock.yaml
+public
+
+# Approved Phase 0 record: kept exactly as approved (Prettier would pad its tables).
+docs/PHASE-0-AUDIT.md

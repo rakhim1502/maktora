@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<title>SecretLink — Narxlar</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Pinyon+Script&display=swap">
+<style>
+body{margin:0}
+a{color:#642B3B}a:hover{color:#4A1F2B}
+.gr{background-image:url(/_blob/f4ea41cee98a193cb1ef9827d7cc91b8);background-size:320px}
+.b1{transition:background-color .2s,transform .2s}.b1:hover{background-color:#4E2130!important}.b1:active{transform:translateY(1px)}
+.b2{transition:background-color .2s}.b2:hover{background-color:rgba(100,43,59,.07)!important}
+.b3{transition:background-color .2s}.b3:hover{background-color:#FFFFFF!important}
+.ln{text-decoration:none;background-image:linear-gradient(currentColor,currentColor);background-size:0 1px;background-repeat:no-repeat;background-position:0 100%;transition:background-size .3s}.ln:hover{background-size:100% 1px}
+:focus-visible{outline:2px solid #642B3B;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+<div class="gr" style="container-type: inline-size; background-color: #F5F0E7; color: #292522; font-family: 'DM Sans', 'Helvetica Neue', Arial, sans-serif; overflow: hidden">
+<dc-import name="SiteNav" active="pricing" hint-size="100%,88px"></dc-import>
+
+<header style="max-width: 1280px; margin: 0 auto; padding: 96px clamp(20px, 5cqi, 80px) 64px; display: flex; flex-direction: column; align-items: center; gap: 26px; text-align: center">
+<span style="font-size: 12px; letter-spacing: .18em; text-transform: uppercase; color: #6E5836">Narxlar</span>
+<h1 style="margin: 0; max-width: 900px; font-family: 'Cormorant Garamond', Garamond, 'Times New Roman', serif; font-weight: 400; font-size: clamp(50px, 6cqi, 92px); line-height: .98; text-wrap: balance">Xat uchun to‘laysiz,<br><em style="color: #642B3B">o‘qish uchun — hech qachon.</em></h1>
+<p style="margin: 0; max-width: 520px; font-size: 17px; line-height: 1.7; color: #5E5650">Qabul qiluvchilar hech qachon to‘lamaydi, ro‘yxatdan o‘tmaydi va reklama ko‘rmaydi. Birinchi xatingiz bepul.</p>
+<div role="group" aria-label="To‘lov davri" style="display: flex; border: 1px solid #292522; border-radius: 2px; margin-top: 8px">
+<sc-for list="{{periods}}" as="p" hint-placeholder-count="2"><button type="button" aria-pressed="{{p.pressed}}" onClick="{{p.pick}}" style="{{p.style}}">{{p.label}}</button></sc-for>
+</div>
+</header>
+
+<section style="max-width: 1280px; margin: 0 auto; padding: 0 clamp(20px, 5cqi, 80px) 112px">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); border-top: 1px solid #292522; border-bottom: 1px solid #292522">
+<div style="padding: 48px 40px 48px 0; display: flex; flex-direction: column; gap: 22px">
+<span style="font-family: 'Cormorant Garamond', Garamond, serif; font-size: 36px">Bitta xat</span>
+<span style="font-size: 15px; color: #5E5650; min-height: 24px">Muhim bir lahza uchun.</span>
+<div style="display: flex; align-items: baseline; gap: 10px"><span style="font-family: 'Cormorant Garamond', Garamond, serif; font-size: 54px; line-height: 1">[NARX]</span><span style="font-size: 14px; color: #5E5650">bir xat uchun</span></div>
+<a href="S01-Occasion.dc.html" class="b2" style="display: inline-flex; justify-content: center; align-items: center; min-height: 52px; border: 1px solid #642B3B; color: #642B3B; text-decoration: none; font-size: 15px; font-weight: 500; border-radius: 2px">Bitta xat yozish</a>
+<ul style="margin: 8px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; font-size: 15px; line-height: 1.5">
+<li style="padding: 12px 0; border-top: 1px solid rgba(41,37,34,.14)">Asosiy to‘plam</li>
+<li style="padding: 12px 0; border-top: 1px solid rgba(41,37,34,.14)">10 tagacha surat va 2 daqiqalik ovozli xabar</li>
+<li style="padding: 12px 0; border-top: 1px solid rgba(41,37,34,.14)">Parol, maxfiy savol va belgilangan ochilish vaqti</li>
+<li style="padding: 12px 0; border-top: 1px solid rgba(41,37,34,.14)">Havola bir yil ochiq turadi</li>
+</ul>
+</div>
+<div class="gr" style="background-color: #642B3B; color: #F5F0E7; padding: 48px 40px; display: flex; flex-direction: column; gap: 22px; margin: -1px 0">
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px"><span style="font-family: 'Cormorant Garamond', Garamond, serif; font-size: 36px">Maktubdosh</span><span style="font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: #D9C29A">Eng ko‘p tanlanadi</span></div>
+<span style="font-size: 15px; color: rgba(245,240,231,.85); min-height: 24px">Tez-tez yozadiganlar uchun.</span>
+<div style="display: flex; align-items: baseline; gap: 10px"><span style="font-family: 'Cormorant Garamond', Garamond, serif; font-size: 54px; line-height: 1">[NARX]</span><span style="font-size: 14px; color: rgba(245,240,231,.8)">{{per}}</span></div>
+<a href="Auth.dc.html" class="b3" style="display: inline-flex; justify-content: center; align-items: center; min-height: 52px; background-color: #F5F0E7; color: #642B3B; text-decoration: none; font-size: 15px; font-weight: 500; border-radius: 2px">Maktubdosh bo‘lish</a>
+<ul style="margin: 8px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; font-size: 15px; line-height: 1.5">
+<li style="padding: 12px 0; border-top: 1px solid rgba(245,240,231,.22)">Cheksiz xatlar</li>
+<li style="padding: 12px 0; border-top: 1px solid rgba(245,240,231,.22)">To‘liq to‘plam, Atelye qog‘ozlari bilan</li>
+<li style="padding: 12px 0; border-top: 1px solid rgba(245,240,231,.22)">Har bir xatga 20 ta surat, film va yashirin sahifa</li>
+<li style="padding: 12px 0; border-top: 1px solid rgba(245,240,231,.22)">Munosabatlar, javoblar va xat statistikasi</li>
+<li style="padding: 12px 0; border-top: 1px solid rgba(245,240,231,.22)">Biz bilan ekansiz, arxivingiz saqlanadi</li>
+</ul>
+</div>
+<div style="padding: 48px 0 48px 40px; display: flex; flex-direction: column; gap: 22px">
+<span style="font-family: 'Cormorant Garamond', Garamond, serif; font-size: 36px">Atelye buyurtmasi</span>
+<span style="font-size: 15px; color: #5E5650; min-height: 24px">To‘ylar, sovchilik va studiyalar uchun.</span>
+<div style="display: flex; align-items: baseline; gap: 10px"><span style="font-size: 14px; color: #5E5650">boshlab</span><span style="font-family: 'Cormorant Garamond', Garamond, serif; font-size: 54px; line-height: 1">[NARX]</span></div>
+<a href="FAQ.dc.html" class="b2" style="display: inline-flex; justify-content: center; align-items: center; min-height: 52px; border: 1px solid #642B3B; color: #642B3B; text-decoration: none; font-size: 15px; font-weight: 500; border-radius: 2px">Atelye bilan gaplashish</a>
+<ul style="margin: 8px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; font-size: 15px; line-height: 1.5">
+<li style="padding: 12px 0; border-top: 1px solid rgba(41,37,34,.14)">Studiyamiz bilan yaratilgan qog‘oz va mum</li>
+<li style="padding: 12px 0; border-top: 1px solid rgba(41,37,34,.14)">Muhr uchun chizilgan shaxsiy monogramma</li>
+<li style="padding: 12px 0; border-top: 1px solid rgba(41,37,34,.14)">Ko‘pchilik imzolagan xatlar</li>
+<li style="padding: 12px 0; border-top: 1px solid rgba(41,37,34,.14)">Taklifnomalar uchun QR kartochkalar</li>
+</ul>
+</div>
+</div>
+</section>
+
+<section class="gr" style="background-color: #E7E0D5; padding: 104px clamp(20px, 5cqi, 80px)">
+<div style="max-width: 1280px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(360px, 100%), 1fr)); gap: 64px">
+<h2 style="margin: 0; font-family: 'Cormorant Garamond', Garamond, serif; font-weight: 400; font-size: 52px; line-height: 1">Tanlashdan<br><em style="color: #642B3B">oldin.</em></h2>
+<div style="display: flex; flex-direction: column; border-top: 1px solid #292522">
+<div style="padding: 24px 0; border-bottom: 1px solid rgba(41,37,34,.2); display: flex; flex-direction: column; gap: 8px"><strong style="font-weight: 600; font-size: 16px">To‘lovni to‘xtatsam, xatlarimga nima bo‘ladi?</strong><span style="font-size: 15px; line-height: 1.7; color: #4A433E">Yuborgan har bir xatingiz egasi uchun ochiq qoladi. Arxivingizni o‘qish imkoniyati saqlanadi va uni istalgan paytda yuklab olishingiz mumkin.</span></div>
+<div style="padding: 24px 0; border-bottom: 1px solid rgba(41,37,34,.2); display: flex; flex-direction: column; gap: 8px"><strong style="font-weight: 600; font-size: 16px">Bitta xatni keyinroq kengaytirsa bo‘ladimi?</strong><span style="font-size: 15px; line-height: 1.7; color: #4A433E">Ha — xat ochilmasidan oldin suratlar, film yoki yashirin sahifa qo‘shishingiz mumkin, faqat farqini to‘laysiz.</span></div>
+<div style="padding: 24px 0; border-bottom: 1px solid rgba(41,37,34,.2); display: flex; flex-direction: column; gap: 8px"><strong style="font-weight: 600; font-size: 16px">Qabul qiluvchilar to‘laydimi?</strong><span style="font-size: 15px; line-height: 1.7; color: #4A433E">Hech qachon. Xatni ochish, saqlash va unga javob berish doim bepul.</span></div>
+<a href="FAQ.dc.html" class="ln" style="align-self: flex-start; margin-top: 24px; color: #292522; font-size: 15px; font-weight: 500; padding: 6px 0">Barcha savollar&nbsp;&nbsp;→</a>
+</div>
+</div>
+</section>
+<dc-import name="SiteFooter" hint-size="100%,360px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2380}}'>
+class Component extends DCLogic {
+renderVals() {
+const per = (this.state && this.state.per) || 'month';
+const periods = [['month', 'Oylik'], ['year', 'Yillik']].map(([id, label]) => ({ label, pressed: String(id === per), pick: () => this.setState({ per: id }), style: 'min-height:44px;padding:0 22px;border:0;font-family:inherit;font-size:14px;cursor:pointer;background-color:' + (id === per ? '#292522' : 'transparent') + ';color:' + (id === per ? '#F5F0E7' : '#292522') }));
+return { periods, per: per === 'month' ? 'oyiga' : 'yiliga' };
+}
+}
+</script>
+</body>
+</html>

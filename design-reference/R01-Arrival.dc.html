@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<title>Xat — Kelish</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Pinyon+Script&display=swap">
+<style>
+body{margin:0}
+.gr{background-image:url(/_blob/f4ea41cee98a193cb1ef9827d7cc91b8);background-size:320px}
+.bi{transition:background-color .2s,transform .2s}.bi:hover{background-color:#FFFFFF!important}.bi:active{transform:translateY(1px)}
+.fd{transition:border-color .2s}.fd:focus{outline:none;border-color:#D9C29A!important}
+:focus-visible{outline:2px solid #D9C29A;outline-offset:3px}
+@keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes shake{0%,100%{transform:none}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.u1{animation:up 1s .2s cubic-bezier(.2,.7,.2,1) both}.u2{animation:up 1s .6s cubic-bezier(.2,.7,.2,1) both}.u3{animation:up 1s 1s cubic-bezier(.2,.7,.2,1) both}.u4{animation:up 1s 1.4s cubic-bezier(.2,.7,.2,1) both}
+.shk{animation:shake .35s}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+<div class="gr" style="width: 390px; height: 844px; box-sizing: border-box; overflow: hidden; background-color: #292522; color: #F5F0E7; font-family: 'DM Sans', 'Helvetica Neue', Arial, sans-serif; padding: 56px 28px 32px; display: flex; flex-direction: column; justify-content: space-between">
+<span class="u1" style="text-align: center; font-family: 'Cormorant Garamond', Garamond, serif; font-size: 18px; color: rgba(245,240,231,.75)">Secret<em>Link</em></span>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center">
+<span class="u1" style="font-size: 11px; letter-spacing: .22em; text-transform: uppercase; color: #D9C29A">Shaxsiy xat:</span>
+<h1 class="u2" style="margin: 0; font-family: 'Cormorant Garamond', Garamond, serif; font-weight: 400; font-style: italic; font-size: 92px; line-height: .9">Leyla</h1>
+<span class="u2" style="font-size: 14px; color: rgba(245,240,231,.8)">Amirdan</span>
+</div>
+<form class="u3" onSubmit="{{submit}}" style="display: flex; flex-direction: column; gap: 14px; padding: 22px; border: 1px solid rgba(217,194,154,.4)">
+<span style="font-size: 12px; color: #D9C29A">Amir avval bitta savol berdi</span>
+<label for="ans" style="font-family: 'Cormorant Garamond', Garamond, serif; font-style: italic; font-size: 26px; line-height: 1.15">Ilk bor qayerda uchrashganmiz?</label>
+<div class="{{shakeClass}}" style="display: flex; gap: 8px">
+<input id="ans" class="fd" type="text" autocomplete="off" value="{{val}}" onChange="{{setVal}}" aria-invalid="{{invalid}}" aria-describedby="ansMsg" placeholder="Javobingiz" style="{{inputStyle}}">
+<button type="submit" class="bi" style="min-height: 52px; padding: 0 18px; border: 0; border-radius: 2px; background-color: #F5F0E7; color: #642B3B; font-family: inherit; font-size: 15px; font-weight: 500; cursor: pointer">Ochish</button>
+</div>
+<span id="ansMsg" role="status" aria-live="polite" style="{{msgStyle}}">{{msg}}</span>
+<sc-if value="{{ok}}" hint-placeholder-val="{{ false }}"><a href="R02-Envelope.dc.html" style="min-height: 48px; display: flex; align-items: center; justify-content: center; background-color: #642B3B; color: #F5F0E7; text-decoration: none; font-size: 15px; font-weight: 500; border-radius: 2px">Xatingizni oling</a></sc-if>
+</form>
+<div class="u4" style="display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center">
+<span style="font-size: 13px; color: rgba(245,240,231,.75)">Sokin bir lahzani toping. Ovoz yoqimli, lekin shart emas.</span>
+<a href="R06-Message.dc.html" style="min-height: 44px; display: flex; align-items: center; font-size: 13px; color: #F5F0E7">Marosimsiz o‘qish</a>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() {
+const st = this.state || {};
+const val = st.val ?? '';
+const tries = st.tries ?? 3;
+const status = st.status || 'idle';
+const norm = (s) => s.toLowerCase().replace(/[^a-z]/g, '');
+const submit = (e) => {
+if (e && e.preventDefault) e.preventDefault();
+const ok = ['metro', 'themetro', 'metroda', 'chilonzorline', 'chilonzoryoli'].includes(norm(val));
+if (ok) { this.setState({ status: 'ok' }); return; }
+this.setState({ status: 'err', tries: Math.max(0, tries - 1), shake: (st.shake || 0) + 1 });
+};
+const msgs = { idle: 'Katta harf va bo‘shliqlar ahamiyatsiz.', err: tries > 0 ? 'Unday emas. Ishoragacha yana ' + tries + ' ta urinish qoldi.' : 'Amirdan ishora: yer ostida, teskari.', ok: 'To‘g‘ri. Konvert sizniki.' };
+const color = status === 'err' ? '#F2B8B0' : status === 'ok' ? '#B9D6C3' : 'rgba(245,240,231,.7)';
+return {
+val, submit, setVal: (e) => this.setState({ val: e.target.value }),
+msg: msgs[status], ok: status === 'ok', invalid: String(status === 'err'),
+msgStyle: 'font-size:13px;min-height:18px;color:' + color,
+shakeClass: status === 'err' && st.shake % 2 ? 'shk' : '',
+inputStyle: 'flex:1;min-width:0;min-height:52px;padding:0 14px;border-radius:2px;background-color:rgba(245,240,231,.06);font-family:inherit;font-size:16px;color:#F5F0E7;border:1px solid ' + (status === 'err' ? '#F2B8B0' : 'rgba(245,240,231,.35)')
+};
+}
+}
+</script>
+</body>
+</html>

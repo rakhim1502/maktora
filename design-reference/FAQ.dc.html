@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<title>SecretLink — Savollar</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Pinyon+Script&display=swap">
+<style>
+body{margin:0}
+a{color:#642B3B}a:hover{color:#4A1F2B}
+.gr{background-image:url(/_blob/f4ea41cee98a193cb1ef9827d7cc91b8);background-size:320px}
+.b1{transition:background-color .2s,transform .2s}.b1:hover{background-color:#4E2130!important}.b1:active{transform:translateY(1px)}
+.ln{text-decoration:none;background-image:linear-gradient(currentColor,currentColor);background-size:0 1px;background-repeat:no-repeat;background-position:0 100%;transition:background-size .3s}.ln:hover{background-size:100% 1px}
+details summary{list-style:none;cursor:pointer}details summary::-webkit-details-marker{display:none}
+details .pm{transition:transform .3s}details[open] .pm{transform:rotate(45deg)}
+summary:hover .q{color:#642B3B}
+.fld:focus{border-color:#642B3B!important;outline:none;box-shadow:0 0 0 3px rgba(100,43,59,.15)}
+:focus-visible{outline:2px solid #642B3B;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+<div class="gr" style="container-type: inline-size; background-color: #F5F0E7; color: #292522; font-family: 'DM Sans', 'Helvetica Neue', Arial, sans-serif; overflow: hidden">
+<dc-import name="SiteNav" active="faq" hint-size="100%,88px"></dc-import>
+
+<header style="max-width: 1280px; margin: 0 auto; padding: 96px clamp(20px, 5cqi, 80px) 72px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(440px, 100%), 1fr)); gap: 48px; align-items: end">
+<div style="display: flex; flex-direction: column; gap: 22px">
+<span style="font-size: 12px; letter-spacing: .18em; text-transform: uppercase; color: #6E5836">Savollar</span>
+<h1 style="margin: 0; font-family: 'Cormorant Garamond', Garamond, 'Times New Roman', serif; font-weight: 400; font-size: clamp(52px, 6cqi, 92px); line-height: .96">Savollar<br><em style="color: #642B3B">va javoblar.</em></h1>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<label for="faqsearch" style="font-size: 13px; font-weight: 500">Savollardan qidirish</label>
+<input id="faqsearch" class="fld" type="search" placeholder="masalan: Agar u javobni unutsa-chi?" style="min-height: 52px; padding: 0 16px; border: 1px solid rgba(41,37,34,.35); border-radius: 2px; background-color: #FBF8F2; font-family: inherit; font-size: 15px; color: #292522">
+</div>
+</header>
+
+<section style="max-width: 1280px; margin: 0 auto; padding: 0 clamp(20px, 5cqi, 80px) 112px; display: flex; flex-wrap: wrap; gap: 48px 80px">
+<nav aria-label="Mavzular" style="flex: 1 1 220px; display: flex; flex-direction: column; gap: 4px; font-size: 15px">
+<a href="#writing" style="min-height: 44px; display: flex; align-items: center; color: #642B3B; font-weight: 500; text-decoration: none">Xat yozish</a>
+<a href="#privacy" style="min-height: 44px; display: flex; align-items: center; color: #292522; text-decoration: none">Maxfiylik va xavfsizlik</a>
+<a href="#recipients" style="min-height: 44px; display: flex; align-items: center; color: #292522; text-decoration: none">Qabul qiluvchilar uchun</a>
+<a href="#billing" style="min-height: 44px; display: flex; align-items: center; color: #292522; text-decoration: none">To‘lov</a>
+</nav>
+<div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 56px">
+<div id="writing" style="display: flex; flex-direction: column">
+<h2 style="margin: 0 0 16px; font-size: 12px; letter-spacing: .18em; text-transform: uppercase; font-weight: 500; color: #6E5836">Xat yozish</h2>
+<details open style="border-top: 1px solid #292522; border-bottom: 1px solid rgba(41,37,34,.16)"><summary style="display: flex; justify-content: space-between; align-items: center; gap: 24px; min-height: 72px; padding: 12px 0"><span class="q" style="font-family: 'Cormorant Garamond', Garamond, serif; font-size: 28px; line-height: 1.2">Xatni saqlab, keyin tugatsam bo‘ladimi?</span><span class="pm" aria-hidden="true" style="font-size: 26px; font-weight: 300; color: #642B3B">+</span></summary><p style="margin: 0 0 24px; max-width: 640px; font-size: 16px; line-height: 1.75; color: #4A433E">Har bir o‘zgarish yozayotganingizda saqlanadi. Qoralamalar to‘xtagan bosqichingiz bilan arxivingizda kutadi va «Muhrlash va yuborish»ni bosmaguningizcha hech narsa yuborilmaydi.</p></details>
+<details style="border-bottom: 1px solid rgba(41,37,34,.16)"><summary style="display: flex; justify-content: space-between; align-items: center; gap: 24px; min-height: 72px; padding: 12px 0"><span class="q" style="font-family: 'Cormorant Garamond', Garamond, serif; font-size: 28px; line-height: 1.2">Yuborilgan xatni o‘zgartirsa bo‘ladimi?</span><span class="pm" aria-hidden="true" style="font-size: 26px; font-weight: 300; color: #642B3B">+</span></summary><p style="margin: 0 0 24px; max-width: 640px; font-size: 16px; line-height: 1.75; color: #4A433E">Ochilmaguncha — ha, havola o‘zgarmaydi. Muhr sindirilgach, xat qog‘ozdagidek o‘zgarmas bo‘lib qoladi.</p></details>
+<details style="border-bottom: 1px solid rgba(41,37,34,.16)"><summary style="display: flex; justify-content: space-between; align-items: center; gap: 24px; min-height: 72px; padding: 12px 0"><span class="q" style="font-family: 'Cormorant Garamond', Garamond, serif; font-size: 28px; line-height: 1.2">So‘zlardan tashqari nima qo‘shish mumkin?</span><span class="pm" aria-hidden="true" style="font-size: 26px; font-weight: 300; color: #642B3B">+</span></summary><p style="margin: 0 0 24px; max-width: 640px; font-size: 16px; line-height: 1.75; color: #4A433E">Tarifingizga qarab suratlar, ovozli xabar, qisqa film va bitta yashirin syurpriz.</p></details>
+</div>
+<div id="privacy" style="display: flex; flex-direction: column">
+<h2 style="margin: 0 0 16px; font-size: 12px; letter-spacing: .18em; text-transform: uppercase; font-weight: 500; color: #6E5836">Maxfiylik va xavfsizlik</h2>
+<details style="border-top: 1px solid #292522; border-bottom: 1px solid rgba(41,37,34,.16)"><summary style="display: flex; justify-content: space-between; align-items: center; gap: 24px; min-height: 72px; padding: 12px 0"><span class="q" style="font-family: 'Cormorant Garamond', Garamond, serif; font-size: 28px; line-height: 1.2">Xatimni yana kim o‘qiy oladi?</span><span class="pm" aria-hidden="true" style="font-size: 26px; font-weight: 300; color: #642B3B">+</span></summary><p style="margin: 0 0 24px; max-width: 640px; font-size: 16px; line-height: 1.75; color: #4A433E">Havolasi bor har kim — shuning uchun parol yoki savol qo‘yish mumkin. Havolalar uzun va topib bo‘lmaydigan, qidiruv tizimlari ularni hech qachon indekslamaydi.</p></details>
+<details style="border-bottom: 1px solid rgba(41,37,34,.16)"><summary style="display: flex; justify-content: space-between; align-items: center; gap: 24px; min-height: 72px; padding: 12px 0"><span class="q" style="font-family: 'Cormorant Garamond', Garamond, serif; font-size: 28px; line-height: 1.2">Agar u javobni unutib qo‘ysa-chi?</span><span class="pm" aria-hidden="true" style="font-size: 26px; font-weight: 300; color: #642B3B">+</span></summary><p style="margin: 0 0 24px; max-width: 640px; font-size: 16px; line-height: 1.75; color: #4A433E">Uch urinishdan so‘ng sizning ishorangiz ko‘rinadi. Shuningdek, kabinetingizdan bir martalik kalit yuborishingiz mumkin.</p></details>
+</div>
+<div id="recipients" style="display: flex; flex-direction: column">
+<h2 style="margin: 0 0 16px; font-size: 12px; letter-spacing: .18em; text-transform: uppercase; font-weight: 500; color: #6E5836">Qabul qiluvchilar uchun</h2>
+<details style="border-top: 1px solid #292522; border-bottom: 1px solid rgba(41,37,34,.16)"><summary style="display: flex; justify-content: space-between; align-items: center; gap: 24px; min-height: 72px; padding: 12px 0"><span class="q" style="font-family: 'Cormorant Garamond', Garamond, serif; font-size: 28px; line-height: 1.2">Xatni ochish uchun hisob kerakmi?</span><span class="pm" aria-hidden="true" style="font-size: 26px; font-weight: 300; color: #642B3B">+</span></summary><p style="margin: 0 0 24px; max-width: 640px; font-size: 16px; line-height: 1.75; color: #4A433E">Yo‘q. Faqat havola kifoya. Xatni o‘z arxivingizda saqlamoqchi bo‘lsangizgina hisob oching.</p></details>
+<details style="border-bottom: 1px solid rgba(41,37,34,.16)"><summary style="display: flex; justify-content: space-between; align-items: center; gap: 24px; min-height: 72px; padding: 12px 0"><span class="q" style="font-family: 'Cormorant Garamond', Garamond, serif; font-size: 28px; line-height: 1.2">Animatsiyalarni o‘chirsa bo‘ladimi?</span><span class="pm" aria-hidden="true" style="font-size: 26px; font-weight: 300; color: #642B3B">+</span></summary><p style="margin: 0 0 24px; max-width: 640px; font-size: 16px; line-height: 1.75; color: #4A433E">Qurilmangizda kam harakat rejimi yoqilgan bo‘lsa, konvert shunchaki silliq almashadi. Har bir xatda «Marosimsiz o‘qish» havolasi ham bor.</p></details>
+</div>
+<div id="billing" style="display: flex; flex-direction: column">
+<h2 style="margin: 0 0 16px; font-size: 12px; letter-spacing: .18em; text-transform: uppercase; font-weight: 500; color: #6E5836">To‘lov</h2>
+<details style="border-top: 1px solid #292522; border-bottom: 1px solid rgba(41,37,34,.16)"><summary style="display: flex; justify-content: space-between; align-items: center; gap: 24px; min-height: 72px; padding: 12px 0"><span class="q" style="font-family: 'Cormorant Garamond', Garamond, serif; font-size: 28px; line-height: 1.2">Istalgan paytda bekor qilsa bo‘ladimi?</span><span class="pm" aria-hidden="true" style="font-size: 26px; font-weight: 300; color: #642B3B">+</span></summary><p style="margin: 0 0 24px; max-width: 640px; font-size: 16px; line-height: 1.75; color: #4A433E">Ha, Hisob sozlamalaridan, ikki qadamda. Yuborilgan xatlar egalari uchun ochiq qoladi.</p></details>
+</div>
+</div>
+</section>
+
+<section class="gr" style="background-color: #292522; color: #F5F0E7; padding: 96px clamp(20px, 5cqi, 80px)">
+<div style="max-width: 1280px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 32px">
+<div style="display: flex; flex-direction: column; gap: 12px">
+<h2 style="margin: 0; font-family: 'Cormorant Garamond', Garamond, serif; font-weight: 400; font-size: 52px; line-height: 1">Hali ham savolingiz bormi?</h2>
+<p style="margin: 0; font-size: 16px; color: rgba(245,240,231,.82)">Atelyeda har bir xabarni odam o‘qiydi, odatda bir kun ichida.</p>
+</div>
+<a href="Auth.dc.html" class="b1" style="display: inline-flex; align-items: center; min-height: 52px; padding: 0 30px; background-color: #642B3B; color: #F5F0E7; text-decoration: none; font-size: 15px; font-weight: 500; letter-spacing: .04em; border-radius: 2px">Atelyega yozish</a>
+</div>
+</section>
+<dc-import name="SiteFooter" hint-size="100%,360px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2400}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

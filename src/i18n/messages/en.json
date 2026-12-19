@@ -1,0 +1,2132 @@
+{
+  "meta": {
+    "title": "Maktora — sealed personal letters",
+    "titleTemplate": "%s · Maktora",
+    "description": "Maktora turns what you feel into a sealed letter — in your own words, opened by one person only, at the moment you choose."
+  },
+  "brand": {
+    "name": "Maktora",
+    "homeLabel": "Maktora home",
+    "tagline": "Some feelings deserve more than a message."
+  },
+  "a11y": {
+    "skipToContent": "Skip to main content"
+  },
+  "nav": {
+    "label": "Main",
+    "collection": "Collection",
+    "howItWorks": "How it works",
+    "pricing": "Pricing",
+    "faq": "Questions",
+    "signIn": "Sign in",
+    "write": "Write a letter"
+  },
+  "language": {
+    "label": "Language",
+    "switcherLabel": "Choose language",
+    "uz": "O‘zbekcha",
+    "en": "English"
+  },
+  "footer": {
+    "atelier": "Atelier",
+    "collection": "Collection",
+    "howItWorks": "How it works",
+    "pricing": "Pricing",
+    "help": "Help",
+    "faq": "Questions",
+    "privacy": "Privacy",
+    "contact": "Contact the atelier",
+    "account": "Account",
+    "signIn": "Sign in",
+    "archive": "Your archive",
+    "write": "Write a letter",
+    "copyright": "© Maktora. Made with paper, wax and patience.",
+    "promise": "Private by default · No ads · Your letters are never sold"
+  },
+  "common": {
+    "loading": "Loading…",
+    "saving": "Saving…",
+    "saved": "Saved",
+    "savedJustNow": "Saved · just now",
+    "close": "Close",
+    "back": "Back",
+    "undo": "Undo",
+    "optional": "optional",
+    "notifications": "Notifications",
+    "cancel": "Cancel"
+  },
+  "stationery": {
+    "envelopeSealed": "Sealed envelope",
+    "envelopeSealedFor": "Sealed envelope, {name}",
+    "envelopeOpen": "Opened envelope with a letter inside"
+  },
+  "status": {
+    "scheduled": "Opens {date}",
+    "opened": "Opened · {when}",
+    "delivered": "Delivered · not opened",
+    "draft": "Draft · step {step}"
+  },
+  "notFound": {
+    "title": "This page couldn’t be found.",
+    "body": "The link may have expired, or the address may contain a typo. If someone sent you a letter, check that you copied the whole link.",
+    "home": "Back to the home page"
+  },
+  "home": {
+    "volume": "Volume I — Winter letters",
+    "contents": "Letters · Keepsakes · Surprises",
+    "heroTitle": "Some feelings deserve <em>more than a message.</em>",
+    "heroBody": "Maktora turns what you feel into a sealed letter — written in your own words, wrapped in paper and wax, and opened by one person only, at the moment you choose.",
+    "ctaWrite": "Write a letter",
+    "ctaSeeOpening": "See how a letter opens",
+    "sampleAddressee": "For Leyla",
+    "sampleOpensLabel": "Opens",
+    "sampleOpensAt": "18 December, 08:00",
+    "heroIllustration": "A sealed envelope addressed to Leyla, opening on 18 December at 08:00",
+    "ribbonLabel": "Occasions people write Maktora letters for",
+    "ribbon": {
+      "anniversaries": "Anniversaries",
+      "birthdays": "Birthdays",
+      "proposals": "Proposals",
+      "distance": "Long distance",
+      "apologies": "Apologies",
+      "babies": "New babies",
+      "justBecause": "Just because"
+    },
+    "ritualTitle": "A ritual,<br></br><em>in three acts.</em>",
+    "ritualIntro": "Every letter passes through the same quiet ritual. You write; we seal it and keep it safe; when the moment comes, they open it.",
+    "acts": {
+      "write": {
+        "title": "Write",
+        "body": "Write on a page that feels like paper. Add photographs, a voice note, a pause before the line that matters."
+      },
+      "seal": {
+        "title": "Seal",
+        "body": "Choose the paper, the wax and the monogram. Lock it with a question only they can answer, and set the minute it opens."
+      },
+      "open": {
+        "title": "Open",
+        "body": "The seal breaks, the envelope opens, the letter unfolds at reading pace — and on the last page, whatever you hid is waiting."
+      }
+    },
+    "sampleEyebrow": "Sample letter",
+    "samplePlace": "Tashkent, 18 December",
+    "sampleGreeting": "Leyla —",
+    "sampleP1": "Ten years ago you laughed at me for holding the metro map upside down. I have kept every moment of ours since: the tiny flat, the long winter, the summer we said “yes”.",
+    "sampleP2": "This is not a greeting card. It is the letter I have wanted to write for a long time. Turn the page when you are ready.",
+    "sampleSignature": "Always yours, Amir",
+    "recipientEyebrow": "For the recipient",
+    "recipientTitle": "This is a letter,<br></br><em>not a link.</em>",
+    "recipientBody": "What arrives is a private page that holds like paper. It waits, sealed, until it is opened, unfolds at reading pace, and keeps your words exactly as you wrote them.",
+    "recipientFeatures": {
+      "lock": "A password, or a question only they can answer",
+      "time": "An opening set to the minute, in their time zone",
+      "media": "Photographs, a voice note and a hidden last page"
+    },
+    "openSample": "Open the sample letter",
+    "collectionEyebrow": "From the collection",
+    "collectionTitle": "A paper<br></br><em>for every feeling.</em>",
+    "allTemplates": "All templates",
+    "phoneEyebrow": "For the phone in their hand",
+    "phoneTitle": "It opens where<br></br><em>messages arrive.</em>",
+    "phoneBody": "Most letters are opened from WhatsApp, Telegram or iMessage. So every letter is made for the phone first: one hand, sound optional, nothing to install.",
+    "phoneMockLabel": "A sealed letter for Leyla, waiting to be opened on a phone",
+    "phoneMockFor": "A private letter for:",
+    "phoneMockName": "Leyla",
+    "phoneMockHint": "Touch the seal when you are ready",
+    "phoneFeatures": {
+      "noAccount": {
+        "title": "No app, no account",
+        "body": "All they need is the link."
+      },
+      "preview": {
+        "title": "A link preview that keeps the secret",
+        "body": "No names and no secrets show in the chat."
+      },
+      "calm": {
+        "title": "Quiet by nature",
+        "body": "Ready for reduced motion and screen readers."
+      },
+      "opened": {
+        "title": "You’ll know it was opened",
+        "body": "We let you know when the seal breaks."
+      }
+    },
+    "closingTitle": "Write the letter <em>you have been meaning to write.</em>",
+    "closingCta": "Start a letter",
+    "closingNote": "Your first letter is on us. No card needed to start writing."
+  },
+  "occasions": {
+    "anniversary": "Anniversary",
+    "birthday": "Birthday",
+    "distance": "Long distance",
+    "thanks": "Thank you",
+    "apology": "Apology",
+    "just": "Just because",
+    "arrival": "New baby",
+    "proposal": "Proposal"
+  },
+  "howItWorks": {
+    "metaTitle": "How it works",
+    "metaDescription": "From the first line to the moment the seal breaks: how a Maktora letter is written, sealed and opened.",
+    "eyebrow": "How it works",
+    "title": "From the first line to <em>the moment the seal breaks.</em>",
+    "intro": "Unhurried, in five chapters. Most letters are ready in twenty minutes; you can save at any point and come back later.",
+    "chaptersLabel": "Chapters",
+    "chapters": {
+      "write": {
+        "nav": "Write the letter",
+        "title": "Write on a page<br></br>that feels like paper.",
+        "body": "Choose the occasion and who it is for, then write. The editor stays out of the way: a page, a pen and a few gentle tools — a pause that holds back the next line, a place for your signature, starter phrases when the first sentence won’t come."
+      },
+      "wrap": {
+        "nav": "Wrap it in paper and wax",
+        "title": "Wrap it in paper,<br></br>wax and photographs.",
+        "body": "Choose the envelope, the liner, the wax and the letter pressed into it. Add up to {photos} photographs, a voice note or a short film. Every choice shows at once in the live preview beside you."
+      },
+      "seal": {
+        "nav": "Seal it, lock it, set the time",
+        "title": "Seal it, lock it,<br></br>choose the minute.",
+        "body": "Ask a question only they can answer, or set a password. Schedule the opening in their time zone — until then, the link shows a sealed envelope and a quiet countdown."
+      },
+      "send": {
+        "nav": "Send one private link",
+        "title": "One private link.<br></br><em>Nothing gives the secret away.</em>",
+        "body": "Copy the link, print the QR code on a card, or let us deliver it by email. The chat only shows that a letter is waiting — never your words, names or photographs."
+      },
+      "open": {
+        "nav": "They open it",
+        "title": "They open it —<br></br><em>slowly, on purpose.</em>",
+        "body": "They press the seal, the flap lifts, the letter unfolds. Then your photographs and your voice, and at the very end, whatever you hid. When they finish, they can react or write back."
+      }
+    },
+    "editorMock": {
+      "label": "Example of the letter editor",
+      "bold": "Bold",
+      "italic": "Italic",
+      "pause": "Pause",
+      "signature": "Signature",
+      "words": "214 words",
+      "line1": "Leyla — ten years ago you laughed at me for holding the metro map upside down.",
+      "pauseMark": "pause · 2 seconds",
+      "line2": "I have kept every moment of ours since."
+    },
+    "papers": {
+      "porcelain": "Porcelain · burgundy wax",
+      "night": "Night ink · gold wax",
+      "rose": "Dusty rose · ink wax",
+      "ivory": "Ivory · claret wax"
+    },
+    "lockCard": {
+      "questionLabel": "Their question",
+      "question": "Where did we first meet?",
+      "answers": "Accepted answers: “metro”, “on the metro”, “the Chilonzor line” — capitals and spaces are ignored",
+      "opensLabel": "Opens",
+      "opensValue": "18 Dec, 08:00",
+      "timeLabel": "Their time",
+      "timeValue": "Tashkent",
+      "expiryLabel": "Link expires",
+      "expiryValue": "Never"
+    },
+    "chatMock": {
+      "label": "Example of the link preview in a chat",
+      "message": "Don’t open it before Thursday morning.",
+      "previewTitle": "A private letter is waiting for you",
+      "previewMeta": "maktora · sealed"
+    },
+    "stages": {
+      "seal": "The seal",
+      "opening": "The opening",
+      "letter": "The letter",
+      "surprise": "The surprise",
+      "letterGreeting": "Leyla —",
+      "letterLine": "Ten years ago, on the metro, you laughed at me…",
+      "letterSignature": "Amir",
+      "surpriseLine": "There is one more thing."
+    },
+    "closingTitle": "Twenty minutes now.<br></br><em>Kept for years.</em>",
+    "closingCta": "Start a letter",
+    "closingFaq": "Read the questions"
+  },
+  "templates": {
+    "metaTitle": "Collection",
+    "metaDescription": "Maktora templates: each one a complete set of envelope, liner, wax, letter paper and opening.",
+    "eyebrow": "Collection · Winter",
+    "title": "Paper, wax<br></br><em>and occasions.</em>",
+    "intro": "Every template is a complete set: envelope, liner, wax, letter paper and the way it opens. Once you begin, everything can be changed.",
+    "featuredEyebrow": "The atelier’s choice",
+    "featuredView": "View {name}",
+    "filterLabel": "Filter by occasion",
+    "filterAll": "All",
+    "sortLabel": "Sort",
+    "sortNewest": "Newest first",
+    "sortAlpha": "A–Z",
+    "resultCount": "{count, plural, one {# template} other {# templates}}",
+    "tier": {
+      "included": "Included",
+      "atelier": "Atelier"
+    },
+    "empty": {
+      "proposalTitle": "Nothing for proposals yet.",
+      "proposalBody": "A proposal deserves its own paper; ours arrives in spring. Until then, White Vow was made for exactly this.",
+      "title": "No templates for this occasion yet.",
+      "body": "In the meantime, browse the whole collection.",
+      "showAll": "Show all templates"
+    },
+    "detail": {
+      "breadcrumb": "Breadcrumb",
+      "stageLabel": "Preview stage",
+      "stages": {
+        "sealed": "Sealed",
+        "open": "Open",
+        "letter": "Letter"
+      },
+      "deviceLabel": "Device",
+      "devices": {
+        "phone": "Phone",
+        "desktop": "Desktop"
+      },
+      "previewLabel": "Live preview of the {name} template",
+      "previewFor": "A private letter for:",
+      "previewName": "Leyla",
+      "tapSeal": "Press the seal to open",
+      "openSeal": "Press the seal and open the envelope",
+      "readLetter": "Read the letter",
+      "sampleGreeting": "Leyla —",
+      "sampleBody": "Ten years ago you laughed at me for holding the metro map upside down. I have kept every moment of ours since.",
+      "sampleSignature": "Always yours, Amir",
+      "sampleNote": "Sample text — your own words take its place.",
+      "waxLabel": "Wax",
+      "waxLegend": "Wax colour",
+      "wax": {
+        "burgundy": "Burgundy",
+        "garnet": "Claret",
+        "gold": "Antique gold",
+        "ink": "Warm ink"
+      },
+      "waxNote": "{wax} wax, pressed with your initial",
+      "specs": {
+        "envelope": "Envelope",
+        "paper": "Letter paper",
+        "opening": "Opening",
+        "holds": "Holds"
+      },
+      "openingStyles": {
+        "twoFolds": "Seal, flap, two folds · about 4 seconds",
+        "oneFold": "Seal, flap, one fold · about 3 seconds",
+        "ribbon": "Untied ribbon, roll · about 4 seconds"
+      },
+      "holds": "{photos} photographs, a voice note, a film, a hidden page",
+      "start": "Begin with {name}",
+      "save": "Save to favourites",
+      "saved": "Saved to favourites",
+      "saveFailed": "Couldn’t save on this device — your browser may be blocking storage.",
+      "tierIncluded": "Included in every plan",
+      "tierAtelier": "Included with Maktubdosh · or as a single letter, {price}",
+      "tierAtelierNoPrice": "Included with Maktubdosh · also available as a single letter",
+      "related": "Goes well with",
+      "wholeCollection": "The whole collection"
+    },
+    "items": {
+      "oq-ahd": {
+        "name": "White Vow",
+        "tags": "Anniversary · Wedding",
+        "note": "Cotton white, a burgundy liner, a slow two-fold opening.",
+        "feature": "Cotton-white paper, a burgundy liner and a seal pressed with your initial. For renewed vows, anniversaries and questions that deserve to be asked properly.",
+        "description": "Cotton-white paper and a burgundy liner, sealed with your initial. It opens in two slow folds, like a letter kept in a drawer.",
+        "envelope": "Cotton white, burgundy liner",
+        "paper": "Ruled ivory, set in Cormorant"
+      },
+      "nokturn": {
+        "name": "Nocturne",
+        "tags": "Long distance · Night",
+        "note": "Ink-dark paper, gold wax. Best opened in the dark.",
+        "feature": "Ink-dark paper and gold wax, for someone far away to read late at night.",
+        "description": "Ink-dark paper and gold wax, for someone far away to read late at night. It opens in one quiet fold.",
+        "envelope": "Night ink, gold liner",
+        "paper": "Ivory, set in Cormorant"
+      },
+      "atirgul-albomi": {
+        "name": "Rose Album",
+        "tags": "Birthday · Celebration",
+        "note": "An album of photographs sewn in behind the letter.",
+        "feature": "Dusty-rose paper and claret wax, with an album of photographs behind the letter.",
+        "description": "Dusty-rose paper and claret wax. After the letter, the photographs turn one by one, like an album.",
+        "envelope": "Dusty rose, burgundy liner",
+        "paper": "Ivory, with mounts for photographs"
+      },
+      "zigir-maktub": {
+        "name": "Linen Letter",
+        "tags": "Thank you · Apology",
+        "note": "Simple and warm. For gratitude and making amends.",
+        "feature": "Linen paper and ink wax, for gratitude and making amends.",
+        "description": "Linen paper and ink wax, with nothing extra. For when words of thanks or apology are enough on their own.",
+        "envelope": "Linen, ink liner",
+        "paper": "Ivory, set in DM Sans"
+      },
+      "tun-ahdi": {
+        "name": "Night Vow",
+        "tags": "Anniversary · Night",
+        "note": "A claret-black envelope with a hidden last page.",
+        "feature": "A claret-black envelope and gold wax, with a hidden page at the end.",
+        "description": "A claret-black envelope with a gold liner and gold wax. A hidden page waits at the very end.",
+        "envelope": "Claret black, gold liner",
+        "paper": "Ivory, set in Cormorant"
+      },
+      "ilk-qor": {
+        "name": "First Snow",
+        "tags": "Just because",
+        "note": "Almost white, almost silent. A short letter, beautifully kept.",
+        "feature": "Snow-white paper and gold wax, for short letters written for no reason at all.",
+        "description": "Snow-white paper and gold wax. For short letters written for no reason at all.",
+        "envelope": "Snow white, gold liner",
+        "paper": "Ivory, set in Cormorant"
+      },
+      "kichkintoy": {
+        "name": "Little One",
+        "tags": "New baby",
+        "note": "For the first letter someone will read years from now.",
+        "feature": "Warm blush paper and gold wax, tied with a ribbon.",
+        "description": "Warm blush paper and gold wax, tied with a ribbon. For a first letter that will be read years from now.",
+        "envelope": "Warm blush, gold liner",
+        "paper": "Ivory, set in Cormorant"
+      },
+      "katta-dasturxon": {
+        "name": "The Long Table",
+        "tags": "Thank you · Family",
+        "note": "One letter, written on behalf of the whole family.",
+        "feature": "Earthy rose paper and burgundy wax, for a thank-you from the whole family.",
+        "description": "Earthy rose paper and burgundy wax. For a thank-you written on behalf of the whole family.",
+        "envelope": "Earth rose, ink liner",
+        "paper": "Ivory, set in Cormorant"
+      }
+    }
+  },
+  "pricing": {
+    "metaTitle": "Pricing",
+    "metaDescription": "You pay for the letter, never for reading it. Your first letter is free.",
+    "eyebrow": "Pricing",
+    "title": "You pay for the letter,<br></br><em>never for reading it.</em>",
+    "intro": "Recipients never pay, never sign up and never see an ad. Your first letter is free.",
+    "periodLabel": "Billing period",
+    "periods": {
+      "month": "Monthly",
+      "year": "Yearly"
+    },
+    "per": {
+      "month": "per month",
+      "year": "per year",
+      "letter": "per letter"
+    },
+    "from": "from",
+    "priceSoon": "Coming soon",
+    "priceSoonLabel": "Price to be announced",
+    "plans": {
+      "single": {
+        "name": "Single letter",
+        "tagline": "For one moment that matters.",
+        "cta": "Write a single letter",
+        "features": {
+          "core": "The core collection",
+          "media": "Up to {photos} photographs and a {minutes}-minute voice note",
+          "locks": "Password, secret question and a set opening time",
+          "lifetime": "The link stays open for a year"
+        }
+      },
+      "maktubdosh": {
+        "name": "Maktubdosh",
+        "badge": "Our recommendation",
+        "tagline": "For those who write often.",
+        "cta": "Become a Maktubdosh",
+        "features": {
+          "unlimited": "Unlimited letters",
+          "collection": "The full collection, with Atelier papers",
+          "media": "{photos} photographs, a film and a hidden page in every letter",
+          "analytics": "Reactions, replies and letter statistics",
+          "archive": "Your archive is kept for as long as you are with us"
+        }
+      },
+      "atelier": {
+        "name": "Atelier commission",
+        "tagline": "For weddings, proposals and studios.",
+        "cta": "Talk to the atelier",
+        "ctaSoon": "Commissions open soon",
+        "features": {
+          "paper": "Paper and wax made with our studio",
+          "monogram": "A personal monogram drawn for your seal",
+          "signed": "Letters signed by many",
+          "qr": "QR cards for invitations"
+        }
+      }
+    },
+    "faqTitle": "Before<br></br><em>you choose.</em>",
+    "faq": {
+      "stopPaying": {
+        "q": "What happens to my letters if I stop paying?",
+        "a": "Every letter you have sent stays open for its recipient. You can still read your archive, and download it at any time."
+      },
+      "upgrade": {
+        "q": "Can I upgrade a single letter later?",
+        "a": "Yes — before it is opened you can add photographs, a film or a hidden page, and pay only the difference."
+      },
+      "recipientsPay": {
+        "q": "Do recipients pay?",
+        "a": "Never. Opening a letter and replying to it are always free."
+      }
+    },
+    "allQuestions": "All questions"
+  },
+  "faq": {
+    "metaTitle": "Questions",
+    "metaDescription": "Questions and answers about Maktora: writing, privacy, recipients and billing.",
+    "eyebrow": "Questions",
+    "title": "Questions<br></br><em>and answers.</em>",
+    "searchLabel": "Search the questions",
+    "searchPlaceholder": "e.g. What if they forget the answer?",
+    "topicsLabel": "Topics",
+    "results": "{count, plural, one {# question found} other {# questions found}}",
+    "noResultsTitle": "No question like that yet.",
+    "noResultsBody": "Try another word, or write to the atelier.",
+    "noResultsBodyNoContact": "Try another word.",
+    "clearSearch": "Clear search",
+    "topics": {
+      "writing": "Writing a letter",
+      "privacy": "Privacy and security",
+      "recipients": "For recipients",
+      "billing": "Billing"
+    },
+    "items": {
+      "saveDraft": {
+        "q": "Can I save a letter and finish it later?",
+        "a": "Every change is saved as you write. Drafts wait in your archive at the step where you stopped, and nothing is sent until you press “Seal and send”."
+      },
+      "editSent": {
+        "q": "Can I change a letter after sending it?",
+        "a": "Until it is opened, yes — and the link stays the same. Once the seal is broken, the letter is fixed, as it would be on paper."
+      },
+      "whatToAdd": {
+        "q": "What can I add besides words?",
+        "a": "Depending on your plan: photographs, a voice note, a short film and one hidden surprise."
+      },
+      "whoCanRead": {
+        "q": "Who else can read my letter?",
+        "a": "Anyone with the link — which is why you can add a password or a question. Links are long and impossible to guess, and search engines never index them."
+      },
+      "forgotAnswer": {
+        "q": "What if they forget the answer?",
+        "a": "After three tries, your hint appears. You can also send a one-time key from your dashboard."
+      },
+      "needAccount": {
+        "q": "Do I need an account to open a letter?",
+        "a": "No. The link is all you need."
+      },
+      "motion": {
+        "q": "Can I turn off the animations?",
+        "a": "If reduced motion is on for your device, the envelope simply cross-fades. Every letter also has a “Read without the ceremony” link."
+      },
+      "cancel": {
+        "q": "Can I cancel at any time?",
+        "a": "Yes, from Account settings, in two steps. Letters you have sent stay open for their recipients."
+      }
+    },
+    "contactTitle": "Still have a question?",
+    "contactBody": "At the atelier a person reads every message, usually within a day.",
+    "contactCta": "Write to the atelier"
+  },
+  "legal": {
+    "eyebrow": "Legal",
+    "privacy": {
+      "metaTitle": "Privacy",
+      "title": "Privacy",
+      "lead": "Your letters are yours. This is how we treat them.",
+      "commitmentsTitle": "Our commitments",
+      "commitments": {
+        "private": "Private by default. Only someone with the link can open a letter; links are impossible to guess and never appear in search engines.",
+        "neverRead": "We never read or sell your letters. There are no ads.",
+        "recipients": "Recipients are never asked for an account or for personal details.",
+        "noTracking": "We never record a recipient’s location or device. You only see whether your letter was opened, and when.",
+        "control": "You can close or delete a letter at any time; a closed or deleted letter cannot be opened again."
+      },
+      "pendingTitle": "Full privacy policy",
+      "pendingBody": "The full legal text on how data is processed will be published here before the service launches."
+    },
+    "terms": {
+      "metaTitle": "Terms of use",
+      "title": "Terms of use",
+      "lead": "The terms for using Maktora will be published here before the service launches.",
+      "privacyLink": "Read our privacy commitments"
+    }
+  },
+  "auth": {
+    "footnote": "Your letters are private by default. We never read them and never sell them.",
+    "tabsLabel": "Account",
+    "signInTab": "Sign in",
+    "registerTab": "Create account",
+    "signInTitle": "Welcome back.",
+    "registerTitle": "Begin your archive.",
+    "signInMetaTitle": "Sign in",
+    "registerMetaTitle": "Create account",
+    "nameLabel": "Your name",
+    "nameHint": "— your letters are signed with it",
+    "namePlaceholder": "Amir Karimov",
+    "emailLabel": "Email",
+    "emailPlaceholder": "you@example.com",
+    "passwordLabel": "Password",
+    "passwordPlaceholder": "At least {min} characters",
+    "forgot": "Forgot it?",
+    "showPassword": "Show",
+    "hidePassword": "Hide",
+    "showPasswordLabel": "Show password",
+    "hidePasswordLabel": "Hide password",
+    "signInHint": "Rather not use a password? Leave it empty and we’ll email you a sign-in link.",
+    "submitSignIn": "Sign in",
+    "submittingSignIn": "Signing in…",
+    "submitRegister": "Create account",
+    "submittingRegister": "Creating account…",
+    "or": "or",
+    "continueWithGoogle": "Continue with Google",
+    "continueWithApple": "Continue with Apple",
+    "legal": "By continuing you agree to our <terms>terms</terms> and <privacy>privacy policy</privacy>. Opening a letter never requires an account.",
+    "unavailable": "Accounts aren’t available right now. Nothing was sent or stored — please try again shortly.",
+    "forgotMetaTitle": "Reset password",
+    "forgotTitle": "Reset your password.",
+    "forgotBody": "Enter your email and we’ll send you a link to choose a new password.",
+    "forgotSubmit": "Send the link",
+    "forgotSubmitting": "Sending…",
+    "backToSignIn": "Back to sign in",
+    "sentTitle": "Check your inbox.",
+    "sent": {
+      "magicLink": "If {email} has an account, we’ve sent it a sign-in link. The link works once.",
+      "verify": "If {email} didn’t have an account yet, we’ve sent it a confirmation link — open it and your archive is ready. If you already have an account, just sign in.",
+      "reset": "If {email} has an account, we’ve sent it a link to choose a new password."
+    },
+    "errors": {
+      "invalidCredentials": "The email or password is incorrect.",
+      "emailNotConfirmed": "Your email isn’t confirmed yet. Open the link in your inbox, or leave the password empty to get a sign-in link.",
+      "accountExists": "There’s already an account with this email. Sign in, or reset your password.",
+      "rateLimited": "Too many attempts. Please try again in a few minutes.",
+      "sessionExpired": "This link has expired. Request a new password-reset link.",
+      "emailUnavailable": "We couldn’t send email just now, so nothing was sent. Please try again shortly.",
+      "generic": "Something went wrong. Please try again.",
+      "link": "This link has expired, was already used, or was opened on another device. If you’ve confirmed your email, just sign in.",
+      "oauth": "Signing in didn’t finish. Try again, or sign in with your email."
+    },
+    "resetMetaTitle": "New password",
+    "resetTitle": "A new password.",
+    "resetBody": "Choose a new password for your account.",
+    "newPasswordLabel": "New password",
+    "resetSubmit": "Save password",
+    "resetSubmitting": "Saving…",
+    "resetExpiredTitle": "This link has expired.",
+    "resetExpiredBody": "Password-reset links work once, for a short time. Request a new one.",
+    "resetExpiredCta": "Request a new link"
+  },
+  "validation": {
+    "emailRequired": "Enter the email you write from.",
+    "emailInvalid": "Something’s missing from the address — check the part after the @.",
+    "passwordRequired": "Enter your password.",
+    "passwordTooShort": "Use at least {min} characters.",
+    "passwordTooLong": "Use {max} characters or fewer.",
+    "nameRequired": "Enter your name — your letters are signed with it.",
+    "nameTooLong": "Keep your name to {max} characters.",
+    "passwordWeak": "This password is too common or has appeared in a data breach. Choose another.",
+    "passwordSame": "Choose a password different from your current one."
+  },
+  "emails": {
+    "greeting": "Hello.",
+    "greetingNamed": "Hello, {name}.",
+    "linkFallback": "If the button doesn’t work, copy this link into your browser:",
+    "footer": "We sent this because of a request for your Maktora account. If it wasn’t you, ignore it — nothing will change.",
+    "tagline": "Some feelings deserve more than a message.",
+    "signup": {
+      "subject": "Confirm your email · Maktora",
+      "preheader": "One tap and your archive is ready.",
+      "heading": "Confirm your email.",
+      "body": "Confirm that this address is yours to open your Maktora account. The link works for a short time.",
+      "cta": "Confirm email"
+    },
+    "magiclink": {
+      "subject": "Your sign-in link · Maktora",
+      "preheader": "One tap to sign in, no password needed.",
+      "heading": "Your sign-in link.",
+      "body": "Use the button below to sign in to Maktora. The link works once and expires soon.",
+      "cta": "Sign in to Maktora"
+    },
+    "recovery": {
+      "subject": "Reset your password · Maktora",
+      "preheader": "A link to choose a new password.",
+      "heading": "Reset your password.",
+      "body": "We received a request to reset your password. Use the button to choose a new one. The link works once.",
+      "cta": "Choose a new password"
+    },
+    "emailChange": {
+      "subject": "Confirm your new email · Maktora",
+      "preheader": "Your account email is changing.",
+      "heading": "Confirm the new address.",
+      "body": "Your account email is being changed to {email}. Use the button to confirm.",
+      "cta": "Confirm the change"
+    },
+    "reauthentication": {
+      "subject": "Your confirmation code · Maktora",
+      "preheader": "A code to confirm an action.",
+      "heading": "Your confirmation code.",
+      "body": "Enter this code to confirm the action. Never share it with anyone."
+    },
+    "letters": {
+      "sealed": {
+        "subject": "Your letter to {name} is sealed · Maktora",
+        "preheader": "Your letter to {name} is ready.",
+        "heading": "Sealed.",
+        "bodyNow": "Your letter to {name} is sealed and open now.",
+        "bodyScheduled": "Your letter to {name} is sealed. It opens on {when}.",
+        "delivery": {
+          "link": "You’ll share the link yourself: find it on the letter’s page in Maktora.",
+          "emailNow": "We’ve emailed them the link.",
+          "emailLater": "When the opening time comes, we’ll email them the link.",
+          "emailFailed": "We couldn’t email them the link. Take it from the letter’s page and send it yourself."
+        },
+        "cta": "Open the letter’s page"
+      },
+      "forYou": {
+        "subject": "{sender} sent you a letter · Maktora",
+        "preheader": "A sealed envelope is waiting for you.",
+        "heading": "There’s a letter for you.",
+        "body": "{sender} left you a personal letter on Maktora. Open it somewhere quiet, without hurrying.",
+        "locked": "The letter is locked: to open it you’ll need a password or an answer that {sender} will give you.",
+        "cta": "Open the letter",
+        "someone": "Someone",
+        "footer": "{sender} sent this letter through Maktora. If you weren’t expecting it, you can ignore this email."
+      },
+      "reminder": {
+        "subject": "Your letter to {name} opens tomorrow · Maktora",
+        "preheader": "Your letter to {name} opens tomorrow.",
+        "heading": "It opens tomorrow.",
+        "body": "Your letter to {name} opens on {when}.",
+        "edit": "If you’d like to change a word, there’s still time: you can edit the letter until it’s opened.",
+        "cta": "Look over your letter",
+        "footer": "You asked for this reminder. You can turn it off in your settings."
+      },
+      "revealed": {
+        "subject": "Your letter to {name} is open now · Maktora",
+        "preheader": "The time you chose has come.",
+        "heading": "The time has come.",
+        "body": "Your letter to {name} is open now. You’ll see in your archive when it’s been opened.",
+        "cta": "Open your archive"
+      },
+      "opened": {
+        "subject": "{name} opened your letter · Maktora",
+        "preheader": "The seal is broken.",
+        "heading": "{name} opened your letter.",
+        "body": "{name} has just broken the seal on your letter. You’ll see when and how it was read in your archive.",
+        "cta": "Open your archive"
+      },
+      "reaction": {
+        "subject": "{name} replied · Maktora",
+        "preheader": "There’s a reply to your letter.",
+        "heading": "{name} replied.",
+        "body": "{name} replied to your letter: “{reaction}”.",
+        "wrote": "They wrote a few words too. Read them in your archive.",
+        "cta": "Read the reply"
+      }
+    }
+  },
+  "dashboard": {
+    "metaTitle": "Archive",
+    "navLabel": "Your desk",
+    "newLetter": "New letter",
+    "menu": "Menu",
+    "closeMenu": "Close menu",
+    "signOut": "Sign out",
+    "sections": {
+      "letters": "Correspondence",
+      "you": "You"
+    },
+    "items": {
+      "archive": "Archive",
+      "all": "All letters",
+      "drafts": "Drafts",
+      "scheduled": "Scheduled",
+      "opened": "Opened",
+      "analytics": "Analytics",
+      "account": "Account",
+      "privacy": "Privacy"
+    },
+    "plan": {
+      "free": "First letter free",
+      "single": "Single letter",
+      "maktubdosh": "Maktubdosh",
+      "atelier": "Atelier"
+    },
+    "greeting": "{part, select, morning {Good morning} day {Good afternoon} other {Good evening}}, <em>{name}.</em>",
+    "greetingAnonymous": "{part, select, morning {Good morning} day {Good afternoon} other {Good evening}}.",
+    "empty": {
+      "title": "Your archive is still empty.",
+      "body": "Your first letter will rest here — sealed, delivered, and remembering the day it was opened.",
+      "cta": "Write your first letter",
+      "note": "Your first letter is free."
+    },
+    "eyebrow": {
+      "letters": "Correspondence",
+      "you": "You",
+      "detail": "Letter details"
+    },
+    "tabsLabel": "Sort letters",
+    "tabs": {
+      "all": "All",
+      "drafts": "Drafts",
+      "scheduled": "Scheduled",
+      "sealed": "Sealed",
+      "opened": "Opened",
+      "archived": "Put away"
+    },
+    "titles": {
+      "all": "All letters",
+      "drafts": "Drafts",
+      "scheduled": "Scheduled",
+      "sealed": "Sealed letters",
+      "opened": "Opened",
+      "archived": "Put-away letters",
+      "analytics": "Statistics"
+    },
+    "tableLabels": {
+      "all": "All letters",
+      "drafts": "Drafts",
+      "scheduled": "Scheduled letters",
+      "sealed": "Sealed letters",
+      "opened": "Opened letters",
+      "archived": "Put-away letters"
+    },
+    "search": {
+      "label": "Search",
+      "placeholder": "Name or word",
+      "submit": "Search",
+      "clear": "Clear search",
+      "summary": "Found for “{q}”: {count}",
+      "none": "Nothing found for “{q}”.",
+      "archiveLabel": "Search your letters",
+      "archivePlaceholder": "Name, word or occasion"
+    },
+    "columns": {
+      "letter": "Letter",
+      "occasion": "Occasion",
+      "status": "Status",
+      "date": "Date",
+      "actions": "Actions",
+      "where": "Where you stopped",
+      "edited": "Edited",
+      "opens": "Opens",
+      "lock": "Lock",
+      "delivery": "Delivery",
+      "opened": "Opened",
+      "reading": "Reading",
+      "reaction": "Reaction"
+    },
+    "status": {
+      "scheduled": "Opens {date}",
+      "scheduledShort": "Opens {date}",
+      "opened": "Opened · {ago}",
+      "openedShort": "Opened",
+      "openedReplied": "Opened · replied",
+      "delivered": "Delivered · not opened",
+      "deliveredShort": "Delivered",
+      "draft": "Draft · step {step} of 9",
+      "revoked": "Link revoked",
+      "expired": "Link expired"
+    },
+    "dates": {
+      "sealed": "Sealed {date}",
+      "edited": "Edited {date}"
+    },
+    "ago": {
+      "now": "just now",
+      "minutes": "{n, plural, one {# minute ago} other {# minutes ago}}",
+      "hours": "{n, plural, one {# hour ago} other {# hours ago}}",
+      "yesterday": "yesterday",
+      "days": "{n, plural, one {# day ago} other {# days ago}}"
+    },
+    "until": {
+      "soon": "in a few minutes",
+      "minutes": "in {n, plural, one {# minute} other {# minutes}}",
+      "hours": "in {h, plural, one {# hour} other {# hours}}",
+      "daysHours": "in {d, plural, one {# day} other {# days}} {h, plural, one {# hour} other {# hours}}",
+      "days": "in {d, plural, one {# day} other {# days}}",
+      "years": "in {y, plural, one {# year} other {# years}}"
+    },
+    "to": {
+      "named": "To {name}",
+      "none": "No recipient yet"
+    },
+    "untitled": "Untitled letter",
+    "occasionCustom": "{text}",
+    "lock": {
+      "none": "None",
+      "password": "Password",
+      "question": "Question"
+    },
+    "delivery": {
+      "link": "Link",
+      "email": "Email",
+      "emailSent": "Email · sent"
+    },
+    "reading": {
+      "toEnd": "To the end",
+      "toEndTime": "To the end · {min} min",
+      "partTime": "Not to the end · {min} min",
+      "unknown": "—"
+    },
+    "reactionNone": "—",
+    "repliedWrote": "Wrote back",
+    "footer": {
+      "all": "Putting a letter away from this list keeps it open for its recipient.",
+      "drafts": "Drafts are kept for a year after their last edit. Nothing is sent until you press “Seal and send”.",
+      "scheduled": "Until it opens, the recipient sees only a sealed envelope and a countdown. You can still change anything.",
+      "archived": "Put-away letters are only hidden from this list — their links work as before."
+    },
+    "row": {
+      "continue": "Continue",
+      "delete": "Delete",
+      "reschedule": "Change the time",
+      "details": "Details →",
+      "progress": "Step {step} of 9"
+    },
+    "actions": {
+      "menu": "Actions for “{title}”",
+      "preview": "See the letter",
+      "continue": "Continue writing",
+      "edit": "Edit",
+      "details": "Details",
+      "copyLink": "Copy link",
+      "copied": "Link copied.",
+      "qr": "QR code",
+      "duplicate": "Duplicate",
+      "duplicated": "A copy was added to your drafts.",
+      "revoke": "Revoke link",
+      "revoked": "Link revoked. It no longer opens.",
+      "regenerate": "Create a new link",
+      "regenerated": "New link copied. The old one no longer opens.",
+      "regeneratedNoCopy": "New link ready. The old one no longer opens.",
+      "archive": "Put away",
+      "archived": "Letter put away from the list.",
+      "unarchive": "Bring back to the list",
+      "unarchived": "Letter is back in the list.",
+      "delete": "Delete",
+      "deleted": "Letter deleted.",
+      "draftDeleted": "Draft deleted.",
+      "working": "Working…"
+    },
+    "dialogs": {
+      "deleteDraft": {
+        "eyebrow": "Delete draft",
+        "title": "Delete “{title}”?",
+        "body": "Its words, photos and voice note will be deleted. This cannot be undone.",
+        "cancel": "Keep the draft",
+        "confirm": "Delete draft",
+        "busy": "Deleting…"
+      },
+      "deleteLetter": {
+        "eyebrow": "Delete letter",
+        "title": "Delete “{title}” for good?",
+        "body": "The letter, photos, replies and statistics will be deleted. The link closes — anyone opening it will see the letter no longer exists. This cannot be undone.",
+        "cancel": "Keep the letter",
+        "confirm": "Delete for good",
+        "busy": "Deleting…"
+      },
+      "revoke": {
+        "eyebrow": "Revoke link",
+        "title": "Revoke the link to “{title}”?",
+        "body": "The link stops working at once: anyone opening it will see the letter is closed. The letter stays in your archive, and you can create a new link later.",
+        "cancel": "Keep the link",
+        "confirm": "Revoke link",
+        "busy": "Revoking…"
+      },
+      "regenerate": {
+        "eyebrow": "New link",
+        "title": "Create a new link for “{title}”?",
+        "body": "The old link stops working at once. You send the new one to the recipient yourself.",
+        "cancel": "Keep the old one",
+        "confirm": "Create a new link",
+        "busy": "Creating…"
+      },
+      "qr": {
+        "eyebrow": "QR code",
+        "title": "Link to “{title}”",
+        "body": "Scan it with a phone camera or print it on a card. Anyone who sees the code can open the letter.",
+        "imageLabel": "QR code of the letter’s link",
+        "download": "Download PNG",
+        "close": "Close",
+        "fileName": "maktora-qr",
+        "loading": "Preparing the link…"
+      }
+    },
+    "errors": {
+      "sessionExpired": "Your session has ended. Please sign in again.",
+      "notFound": "This letter was not found — perhaps it was already deleted.",
+      "invalid": "That cannot be done with this letter.",
+      "rateLimited": "Too many attempts. Please try again in a moment.",
+      "unavailable": "This is not available right now. Please try again later.",
+      "generic": "Something went wrong. Please try again.",
+      "copyFailed": "Could not copy. The link: {url}"
+    },
+    "pagination": {
+      "label": "Pages",
+      "previous": "Previous",
+      "next": "Next",
+      "page": "Page {page} of {count}"
+    },
+    "emptyTabs": {
+      "all": {
+        "title": "No letters here yet.",
+        "body": "Write a new letter — once sealed, it will stand in this list."
+      },
+      "drafts": {
+        "title": "No drafts. Every letter is either sealed or not yet begun.",
+        "body": "Start a letter and step away — it will wait here, exactly where you left it."
+      },
+      "scheduled": {
+        "title": "No scheduled letters.",
+        "body": "To have a letter open on a particular day, choose the time in the “Lock and time” step before sealing."
+      },
+      "sealed": {
+        "title": "No sealed letters.",
+        "body": "Once you seal a letter, it will stand here."
+      },
+      "opened": {
+        "title": "No letter has been opened yet.",
+        "body": "When a recipient breaks the seal, the letter will appear here."
+      },
+      "archived": {
+        "title": "No put-away letters.",
+        "body": "Letters you put away from the lists are kept here and stay open."
+      },
+      "cta": "Begin a letter"
+    },
+    "archive": {
+      "next": {
+        "label": "Next opening",
+        "in": "{when}",
+        "to": "“{title}” — to {name}",
+        "toNoName": "“{title}”",
+        "when": "{date} · {place}",
+        "preview": "Preview",
+        "edit": "Edit before it opens"
+      },
+      "recent": {
+        "title": "Recently",
+        "empty": "Nothing yet. When your letters are opened or answered, you will see it here.",
+        "opened": "<b>{name}</b> opened:",
+        "openedReaction": "reaction: “{reaction}”",
+        "replied": "<b>{name}</b> wrote back:",
+        "delivered": "“{title}” delivered to <b>{name}</b>",
+        "notOpened": "not opened yet",
+        "someone": "The recipient"
+      },
+      "draft": {
+        "waiting": "A draft is waiting — <em>“{title}”</em>. You stopped at the {step} step.",
+        "waitingUntitled": "A draft is waiting. You stopped at the {step} step.",
+        "continue": "Continue writing"
+      },
+      "shelf": {
+        "title": "On the shelf",
+        "all": "All letters →"
+      }
+    },
+    "detail": {
+      "back": "← Opened letters",
+      "backAll": "← All letters",
+      "meta": "{to} · sent {date}",
+      "metaDraft": "{to} · draft",
+      "badgeToEnd": "Opened · read to the end",
+      "statsLabel": "Letter statistics",
+      "opens": "times opened",
+      "time": "time spent with the letter",
+      "photos": "photos seen",
+      "photosValue": "{seen} of {total}",
+      "voice": "voice note played",
+      "film": "film watched",
+      "timesValue": "{n}×",
+      "none": "—",
+      "evening": "The evening it was opened",
+      "timeline": {
+        "opened": "Opened the link",
+        "sealBroken": "Broke the seal",
+        "readToEnd": "Read to the signature",
+        "photosAll": "Saw every photo",
+        "photosSome": "Saw {seen} of {total} photos",
+        "audio": "Listened to your voice note",
+        "audioTimes": "Listened to your voice note <muted>— {n} times</muted>",
+        "video": "Watched your film",
+        "surprise": "Opened the surprise",
+        "reaction": "Left a reaction <muted>— “{reaction}”</muted>",
+        "reopened": "Opened it again <muted>— {date}</muted>"
+      },
+      "lingered": "Where they lingered",
+      "lingeredLabel": "Time spent: {list}",
+      "stages": {
+        "message": "Letter",
+        "gallery": "Photos",
+        "voice": "Voice note",
+        "surprise": "Surprise",
+        "signature": "Signature and reply"
+      },
+      "noActivity": "Nothing yet. Once the letter is opened, those moments will appear here.",
+      "notOpened": "The letter has not been opened yet.",
+      "basicOnly": "You see only when it was opened: the moments inside are turned off in privacy settings.",
+      "off": "Statistics are turned off in privacy settings — openings are not recorded.",
+      "privacy": "We never record location, contacts or unsent text. At the end of every letter, the recipient is told that you see these moments.",
+      "privacyLink": "Privacy settings",
+      "replies": "Replies",
+      "linkSection": "Link",
+      "linkExpires": "The link works until {date}.",
+      "linkRevoked": "The link was revoked on {date}.",
+      "linkExpired": "The link expired on {date}."
+    },
+    "analyticsEmpty": {
+      "title": "No statistics yet.",
+      "body": "Once your first letter is opened, you will see here how that evening went."
+    },
+    "replyCard": {
+      "label": "Reply",
+      "wrote": "{name} wrote back · {date}",
+      "answer": "Answer with a letter"
+    },
+    "soon": {
+      "title": "Opening soon",
+      "note": "All times are in each recipient’s own time zone"
+    }
+  },
+  "devGallery": {
+    "title": "Components <em>and states</em>",
+    "eyebrow": "Maktora · Design system · Development view",
+    "intro": "Development only. This page shows the real components with sample data and is disabled in production.",
+    "states": {
+      "default": "Default",
+      "loading": "Loading",
+      "disabled": "Disabled",
+      "error": "Error",
+      "success": "Success",
+      "filled": "Filled"
+    },
+    "buttons": {
+      "heading": "Buttons",
+      "title": "Square-cornered, one primary per screen",
+      "primary": "Seal and send",
+      "primaryLoading": "Sealing…",
+      "secondary": "Save draft",
+      "secondaryLoading": "Saving…",
+      "danger": "Delete",
+      "dangerLoading": "Deleting…",
+      "quiet": "See all"
+    },
+    "fields": {
+      "heading": "Fields",
+      "title": "Labels always visible, help below, errors that explain",
+      "nameLabel": "Their name",
+      "namePlaceholder": "e.g. Leyla",
+      "nameHelp": "Exactly as it should be written",
+      "phoneLabel": "Their phone number",
+      "phoneError": "The number seems to be missing one digit.",
+      "lockedLabel": "Signature",
+      "lockedValue": "Locked once opened",
+      "messageLabel": "Write a reply",
+      "messageHelp": "{count} characters left"
+    },
+    "selection": {
+      "heading": "Selection controls",
+      "title": "Native controls, quietly dressed",
+      "occasionLegend": "Occasion",
+      "anniversary": "Anniversary",
+      "birthday": "Birthday",
+      "notifyOnOpen": "Tell me when it’s opened",
+      "deviceLegend": "Device",
+      "phone": "Phone",
+      "tablet": "Tablet",
+      "desktop": "Desktop",
+      "reactionLegend": "Send a reaction",
+      "reactionCried": "I cried a little",
+      "reactionCall": "Call me",
+      "waxLegend": "Wax colour",
+      "waxBurgundy": "Deep burgundy",
+      "waxGarnet": "Garnet",
+      "waxGold": "Antique gold",
+      "waxInk": "Warm ink",
+      "swatchNote": "The selected ring is ink — never colour alone."
+    },
+    "feedback": {
+      "heading": "Feedback",
+      "title": "Quiet, clear, recoverable",
+      "warning": "One photo didn’t upload and won’t be in the letter.",
+      "error": "Too large — 48 MB. The limit is 25 MB.",
+      "success": "Sent. Amir will see it the moment he looks.",
+      "toastButton": "Show a notification",
+      "toastMessage": "Link copied",
+      "toastUndone": "Undone",
+      "dialogButton": "Open the delete dialog",
+      "dialogEyebrow": "Delete draft",
+      "dialogTitle": "Delete “{title}”?",
+      "dialogSampleTitle": "Sorry about Saturday",
+      "dialogBody": "Its text, photos and voice message will be deleted. This can’t be undone.",
+      "dialogKeep": "Keep draft",
+      "dialogConfirm": "Delete",
+      "dialogResultKept": "Draft kept.",
+      "dialogResultDeleted": "Sample: deletion confirmed (nothing was deleted)."
+    },
+    "status": {
+      "heading": "Status and empty state",
+      "scheduledDate": "18 Dec",
+      "openedWhen": "2 hours ago",
+      "emptyTitle": "No drafts.",
+      "emptyBody": "Start a letter and step away — it will wait for you here, exactly where you left it.",
+      "emptyAction": "Start a letter"
+    },
+    "stationery": {
+      "heading": "Stationery",
+      "title": "The only things with depth",
+      "sealedAddressed": "Sealed · addressed",
+      "open": "Open · letter rising",
+      "night": "Ink night · gold",
+      "seals": "Wax seals",
+      "addressee": "For Leyla"
+    }
+  },
+  "studio": {
+    "metaTitle": "New letter",
+    "headerLabel": "Studio",
+    "stepOf": "Step {n} of 9 · {label}",
+    "progressLabel": "Letter progress",
+    "exit": "Exit",
+    "steps": {
+      "occasion": "Occasion",
+      "recipient": "Recipient",
+      "letter": "Letter",
+      "media": "Photos & media",
+      "theme": "Paper & wax",
+      "surprise": "Surprise",
+      "privacy": "Lock & time",
+      "preview": "Preview",
+      "review": "Review & send"
+    },
+    "rail": {
+      "label": "Letter steps",
+      "draft": "Draft",
+      "sealed": "Sealed",
+      "done": "done",
+      "saveAndExit": "Save and exit"
+    },
+    "titleNew": "New letter",
+    "titleFor": "Letter to {to}",
+    "addressee": "For {to}",
+    "save": {
+      "notYet": "Not saved yet",
+      "saving": "Saving…",
+      "saved": "Saved · just now",
+      "retrying": "Not saved — retrying",
+      "failed": "Couldn’t save. Your changes are kept on this device.",
+      "retry": "Try again",
+      "conflict": "This letter was changed in another window. Saving stopped so nothing is overwritten.",
+      "reload": "Load the latest version",
+      "frozen": "This letter has been opened or revoked, so it can no longer change.",
+      "session": "Your session ended. Your changes are kept on this device — sign in again to continue.",
+      "signIn": "Sign in",
+      "restored": "Changes that hadn’t been saved were restored.",
+      "leaveWarning": "Some changes haven’t been saved yet."
+    },
+    "nav": {
+      "back": "Back",
+      "next": {
+        "occasion": "On to the recipient",
+        "recipient": "On to the letter",
+        "letter": "Add photos",
+        "media": "Choose paper & wax",
+        "theme": "Add a surprise",
+        "surprise": "Lock & time",
+        "privacy": "See it through {name}’s eyes",
+        "privacyNoName": "See it through their eyes",
+        "preview": "All good — review"
+      }
+    },
+    "occasion": {
+      "title": "What’s the occasion?",
+      "intro": "It guides the paper we suggest and the prompts we offer if the first line won’t come. You can change it later.",
+      "legend": "Occasion",
+      "hints": {
+        "anniversary": "Years together, properly marked",
+        "birthday": "Another year of them",
+        "distance": "For the miles in between",
+        "proposal": "The question — in writing",
+        "thanks": "Gratitude that needs more room",
+        "apology": "Saying sorry without hurrying",
+        "arrival": "A letter to read years from now",
+        "just": "No reason needed"
+      },
+      "customLabel": "Something else? Describe it",
+      "customPlaceholder": "e.g. First day at the new job",
+      "starting": "Opening your draft…"
+    },
+    "recipient": {
+      "title": "Who is it for?",
+      "intro": "Their name appears on the envelope. Contact details are used only if you ask us to deliver.",
+      "nameLabel": "Their name",
+      "nameHint": "However it should be written — “Leyla”, “Mum”, “Dr. Yusupova”",
+      "senderLabel": "Signed",
+      "senderHint": "The letter shows it is from this name",
+      "wayLegend": "How will it reach them?",
+      "ways": {
+        "link": {
+          "label": "I’ll share the link myself",
+          "hint": "Copy it or print the QR code"
+        },
+        "email": {
+          "label": "Send it by email",
+          "hint": "Sent at the opening time"
+        }
+      },
+      "emailLabel": "Their email",
+      "emailPlaceholder": "leyla@example.com",
+      "emailInvalid": "That doesn’t look like an email address. For example: leyla@example.com"
+    },
+    "letter": {
+      "title": "Write to {to}",
+      "titleNoName": "Write your letter",
+      "stats": "{words, plural, one {# word} other {# words}} · about {minutes, plural, one {# minute} other {# minutes}} to read",
+      "toolbar": "Formatting",
+      "bold": "Bold",
+      "italic": "Italic",
+      "pause": "+ Pause",
+      "pauseLabel": "Pause",
+      "signature": "Sign-off",
+      "photoHere": "Photo here",
+      "fontLabel": "Typeface",
+      "fonts": {
+        "serif": "Cormorant · classic",
+        "sans": "DM Sans · modern"
+      },
+      "sheetLabel": "Your letter",
+      "placeDate": "{place}, {date}",
+      "page": "Page {n}",
+      "pagesLabel": "Pages",
+      "pageTab": "Page {n}",
+      "addPage": "+ Page",
+      "removePage": "Remove this page",
+      "removePageTitle": "Remove page {n}?",
+      "removePageBody": "Its text will be deleted too.",
+      "removePageConfirm": "Remove",
+      "pagesFull": "A letter can have up to {max} pages.",
+      "promptsLabel": "Stuck? Try starting with",
+      "signoffLabel": "Sign-off at the end of the letter",
+      "signoffDefault": "Always yours, {name}",
+      "signoffPlaceholder": "Always yours",
+      "tooLong": "This page is too long — up to {max} characters. Continue on a new page.",
+      "photoPicker": "Which photo?",
+      "photoPickerEmpty": "Upload a photo in “Photos & media” first.",
+      "photoInText": "Photo in the text",
+      "photoMissing": "This photo was removed",
+      "editorLoading": "Preparing the paper…",
+      "prompts": {
+        "anniversary": {
+          "1": "When I first saw you…",
+          "2": "What I’ve never said out loud…",
+          "3": "Ten years from now…"
+        },
+        "birthday": {
+          "1": "On the day you were born…",
+          "2": "What I loved most about you this year…",
+          "3": "What I wish for you…"
+        },
+        "distance": {
+          "1": "The distance between us…",
+          "2": "When you were here…",
+          "3": "Next time we meet…"
+        },
+        "proposal": {
+          "1": "There’s something I want to ask you…",
+          "2": "That day I understood…",
+          "3": "Growing old together…"
+        },
+        "thanks": {
+          "1": "The thank-you I never said…",
+          "2": "That day you…",
+          "3": "Because of you…"
+        },
+        "apology": {
+          "1": "I’ve wanted to say this for a long time…",
+          "2": "Back then I…",
+          "3": "Now I know…"
+        },
+        "arrival": {
+          "1": "On the day you were born…",
+          "2": "When you’re grown, know this…",
+          "3": "Your very first day…"
+        },
+        "just": {
+          "1": "I just wanted to say…",
+          "2": "I thought of you today, because…",
+          "3": "One thing I love about you…"
+        },
+        "custom": {
+          "1": "The reason I’m writing…",
+          "2": "I’ve wanted to tell you for a while…",
+          "3": "I want you to know…"
+        }
+      }
+    },
+    "media": {
+      "title": "Photos & voice",
+      "photoCount": "{count} of {max} photos",
+      "drop": "Drop photos here or choose files",
+      "dropHint": "JPG, PNG or HEIC · up to {max} MB each · drag to reorder",
+      "dropActive": "Let go to add the photos",
+      "photosLabel": "Photos",
+      "photoN": "Photo {n}",
+      "addCaption": "Add a caption",
+      "captionLabel": "Caption for photo {n}",
+      "uploading": "Uploading… {percent}%",
+      "uploadingLabel": "Uploading {name}, {percent} percent",
+      "preparing": "Preparing…",
+      "remove": "Remove",
+      "removeLabel": "Remove photo {n}",
+      "moveEarlier": "Move photo {n} earlier",
+      "moveLater": "Move photo {n} later",
+      "moved": "Photo {n} is now in position {position}",
+      "retry": "Try again",
+      "compressRetry": "Compress and retry",
+      "dismiss": "Dismiss",
+      "errors": {
+        "tooBig": "Too large — {size} MB. The limit is {max} MB.",
+        "type": "This file type isn’t accepted.",
+        "heic": "Your browser couldn’t open this HEIC photo. Save it as a JPG and try again.",
+        "unreadable": "This file couldn’t be opened.",
+        "failed": "Didn’t upload. Check your connection and try again.",
+        "rejected": "The file didn’t pass our checks and wasn’t saved.",
+        "limit": "This letter can hold up to {max} photos.",
+        "tooLong": "Too long — {length}. The limit is {max}.",
+        "notIncluded": "Not included in your plan."
+      },
+      "voice": {
+        "title": "Voice message",
+        "length": "{length} of {max}",
+        "none": "Not recorded yet · up to {max}",
+        "record": "Record",
+        "stop": "Stop",
+        "recording": "Recording… {length}",
+        "play": "Play the voice message",
+        "pause": "Pause the voice message",
+        "rerecord": "Record again",
+        "addTranscript": "Add a transcript",
+        "editTranscript": "Edit the transcript",
+        "transcriptLabel": "Voice message transcript",
+        "transcriptHint": "For anyone who can’t listen, or is somewhere noisy",
+        "upload": "Choose an audio file",
+        "micDenied": "Microphone access was refused. Allow it in your browser settings, or choose an audio file.",
+        "unsupported": "This browser can’t record audio. Choose an audio file instead."
+      },
+      "film": {
+        "title": "Short film",
+        "hint": "Up to 60 seconds. Plays after the photos, silent until tapped.",
+        "choose": "Choose a video",
+        "replace": "Choose another video",
+        "notIncluded": "Short films come with the Maktubdosh subscription."
+      }
+    },
+    "theme": {
+      "title": "Paper, liner & wax",
+      "base": "Based on <strong>{name}</strong>. Change anything — the preview follows.",
+      "changeBase": "Change the base",
+      "baseLegend": "Base template",
+      "baseApplied": "Applied the paper, liner and wax of “{name}”",
+      "atelier": "Atelier",
+      "paper": "Envelope paper",
+      "papers": {
+        "ivory": "Porcelain",
+        "linen": "Linen",
+        "rose": "Faded rose",
+        "night": "Ink night"
+      },
+      "liner": "Liner",
+      "liners": {
+        "burgundy": "Burgundy",
+        "gold": "Antique gold",
+        "ink": "Warm ink"
+      },
+      "wax": "Wax",
+      "waxLegend": "Wax colour",
+      "monogram": "Letter pressed into the seal",
+      "monogramHint": "One or two letters",
+      "opening": "How it opens",
+      "openings": {
+        "twoFolds": "Seal, flap, two folds",
+        "oneFold": "Seal, flap, one fold",
+        "ribbon": "Untied ribbon, a scroll"
+      }
+    },
+    "surprise": {
+      "title": "Hide something at the end",
+      "intro": "Optional. It stays hidden until the moment you choose.",
+      "legend": "Kind of surprise",
+      "kinds": {
+        "none": {
+          "label": "No surprise",
+          "hint": "The letter is the gift."
+        },
+        "inner_envelope": {
+          "label": "A small inner envelope",
+          "hint": "Marked “open last”, tucked behind the letter."
+        },
+        "hidden_page": {
+          "label": "A hidden last page",
+          "hint": "Appears only once they reach your signature."
+        },
+        "scratch": {
+          "label": "Scratch to reveal",
+          "hint": "A gold layer to scratch away with a finger."
+        },
+        "gift_code": {
+          "label": "A gift or voucher code",
+          "hint": "Shown once, then it can be copied."
+        },
+        "countdown": {
+          "label": "A countdown",
+          "hint": "To a date you’ve planned together."
+        }
+      },
+      "contentLabel": "What’s inside",
+      "codeLabel": "The code, and what it’s for",
+      "countdownNoteLabel": "What we’re counting down to",
+      "left": "{count, plural, one {# character} other {# characters}} left",
+      "whenLabel": "When should it open",
+      "whens": {
+        "after_letter": "After the letter is read",
+        "after_photos": "After the photos",
+        "at_time": "At a set time"
+      },
+      "revealDate": "Date",
+      "revealTime": "Time",
+      "countdownLabel": "Counting down to",
+      "confirm": "Ask “Ready?” before it opens",
+      "notIncluded": "The hidden page comes with the Maktubdosh subscription."
+    },
+    "privacy": {
+      "title": "Who can open it, and when",
+      "lock": "Lock",
+      "lockType": "Lock type",
+      "locks": {
+        "none": "No lock",
+        "password": "Password",
+        "question": "Question"
+      },
+      "question": "A question only {name} can answer",
+      "questionNoName": "A question only they can answer",
+      "answers": "Accepted answers",
+      "answersHint": "Type each one and press Enter. Capitals and apostrophes don’t matter.",
+      "addAnswer": "Add another…",
+      "removeAnswer": "Remove “{answer}”",
+      "answersSaved": "{count, plural, one {# answer saved} other {# answers saved}}. For safety they aren’t shown.",
+      "replaceAnswers": "Replace the answers",
+      "hint": "Hint after three tries",
+      "optional": "(optional)",
+      "password": "Password",
+      "passwordHint": "You’ll need to tell them this separately.",
+      "passwordSaved": "A password is set. For safety it isn’t shown.",
+      "changePassword": "Change the password",
+      "saveLock": "Save the lock",
+      "lockSaved": "Lock saved",
+      "lockUnsaved": "Lock not saved yet",
+      "openNote": "Anyone with the link can open it. For most letters that’s enough — the link is long and private.",
+      "opening": "Opening",
+      "date": "Date",
+      "time": "Time",
+      "whose": "Whose clock",
+      "zoneRecipient": "{name} · {city}",
+      "zoneRecipientNoName": "Recipient · {city}",
+      "zoneMe": "Me · {city}",
+      "zoneOther": "Another city",
+      "zoneLabel": "City",
+      "expiry": "Link expires",
+      "expiries": {
+        "never": "Never",
+        "after_first_open": "After the first opening",
+        "after_30_days": "After 30 days"
+      },
+      "expiryNotes": {
+        "never": "The link works until you revoke it.",
+        "after_first_open": "The link closes 24 hours after it’s first opened.",
+        "after_30_days": "The link closes 30 days after the letter opens."
+      },
+      "clearSchedule": "Open at once",
+      "scheduledNote": "Until {when}, {name} sees a sealed envelope and a countdown — not a word of the letter.",
+      "scheduledNoteNoName": "Until {when}, they see a sealed envelope and a countdown — not a word of the letter.",
+      "immediateNote": "With no date, the letter opens as soon as it’s sealed.",
+      "pastNote": "That time has passed. Choose a time in the future.",
+      "notIncluded": "Locks and scheduled opening aren’t included in your plan.",
+      "passwordTooShort": "The password needs at least {min} characters."
+    },
+    "livePreview": {
+      "label": "Live preview",
+      "sees": "What {name} will see",
+      "seesNoName": "What they will see",
+      "device": "Preview device",
+      "devices": {
+        "phone": "Phone",
+        "desktop": "Desktop"
+      },
+      "updates": "Updates as you work",
+      "openFull": "Open the full preview →",
+      "personal": "A personal letter for:",
+      "from": "From {sender} · {occasion}",
+      "fromNoOccasion": "From {sender}",
+      "tapSeal": "Tap the seal to open",
+      "yourPhoto": "Your photo",
+      "noPhotos": "Your photos will appear here",
+      "oneMore": "There’s one more thing.",
+      "opensIn": "Opens in",
+      "countdown": "{days} days · {hours} hours",
+      "thenQuestion": "Then one question:",
+      "thenPassword": "Then a password.",
+      "recipientFallback": "You",
+      "count": "{n} / {total}",
+      "placeholderText": "Your letter will appear here."
+    },
+    "preview": {
+      "eyebrow": "Through {name}’s eyes",
+      "eyebrowNoName": "Through their eyes",
+      "title": "Exactly what they’ll see",
+      "device": "Device",
+      "devices": {
+        "phone": "Phone",
+        "tablet": "Tablet",
+        "desktop": "Desktop"
+      },
+      "reducedMotion": "Reduced motion: {state}",
+      "momentsLabel": "Moments",
+      "moments": {
+        "arrival": "Arrival",
+        "envelope": "Sealed envelope",
+        "seal": "Wax seal",
+        "opening": "Opening",
+        "unfold": "Unfolding",
+        "letter": "Letter",
+        "photos": "Photos",
+        "voice": "Voice & film",
+        "surprise": "Surprise",
+        "signature": "Signature"
+      },
+      "prev": "Previous moment",
+      "next": "Next moment",
+      "position": "{n} / {total}",
+      "frameLabel": "Preview on a {device}: {moment}",
+      "noVoice": "No voice message or film added",
+      "noSurprise": "No surprise added",
+      "breakSeal": "Break the seal",
+      "playVoice": "Voice message",
+      "film": "Short film",
+      "motionOn": "on",
+      "motionOff": "off",
+      "noPhotos": "No photos added",
+      "note": "This is a preview: no reply is sent and nothing is recorded."
+    },
+    "review": {
+      "title": "A last look",
+      "intro": "You can change anything until {name} breaks the seal.",
+      "introNoName": "You can change anything until they break the seal.",
+      "rows": {
+        "to": "To",
+        "letter": "Letter",
+        "media": "Enclosed",
+        "design": "Stationery",
+        "surprise": "At the very end",
+        "opens": "Opens"
+      },
+      "edit": "Edit",
+      "editRow": "Edit “{row}”",
+      "fix": "Fix",
+      "values": {
+        "toLink": "{name} · you’ll share the link yourself",
+        "toEmail": "{name} · email: {email}",
+        "noName": "No name yet",
+        "letter": "{occasion} · {words} words · signed “{signature}”",
+        "letterNoSignature": "{occasion} · {words} words",
+        "noOccasion": "No occasion chosen",
+        "photos": "{count, plural, one {# photo} other {# photos}}",
+        "voice": "voice message, {length}",
+        "film": "short film",
+        "noMedia": "Nothing enclosed",
+        "design": "{paper} paper, {liner} liner, {wax} wax, pressed with “{monogram}”",
+        "noSurprise": "No surprise",
+        "surprise": "{kind}: “{content}”",
+        "countdown": "{kind}: until {date}",
+        "opensNow": "As soon as it’s sealed",
+        "opensAt": "{when} · {city} time",
+        "afterQuestion": "after the question “{question}”",
+        "afterPassword": "after a password"
+      },
+      "notify": "Let me know when {name} opens the letter.",
+      "notifyNoName": "Let me know when the letter is opened.",
+      "seal": "Seal and send",
+      "sealing": "Pressing the seal…",
+      "sealed": "Sealed — see the link",
+      "alreadySealed": "This letter is already sealed. Changes save straight away — until it’s opened.",
+      "openSealed": "See the link",
+      "issuesTitle": "Before sealing",
+      "issues": {
+        "recipientMissing": "The recipient’s name is missing.",
+        "recipientEmailInvalid": "The recipient’s email isn’t valid.",
+        "letterEmpty": "The first page of the letter is still empty.",
+        "mediaUploading": "{count, plural, one {One file is} other {# files are}} still uploading.",
+        "mediaFailed": "{count, plural, one {One file didn’t upload and won’t be included} other {# files didn’t upload and won’t be included}}.",
+        "photosOverLimit": "Too many photos: up to {count}.",
+        "filmNotIncluded": "Short films aren’t included in your plan.",
+        "voiceTooLong": "The voice message is too long.",
+        "surpriseEmpty": "The surprise is empty.",
+        "surpriseTimeMissing": "No time chosen for the surprise.",
+        "countdownDateMissing": "No date chosen for the countdown.",
+        "hiddenPageNotIncluded": "The hidden page isn’t included in your plan.",
+        "passwordMissing": "Password chosen but not set yet.",
+        "answersMissing": "Add at least one answer to the question.",
+        "locksNotIncluded": "Locks and scheduled opening aren’t included in your plan.",
+        "scheduleInPast": "The opening time has passed.",
+        "templateNotIncluded": "This Atelier paper isn’t included in your plan.",
+        "noLetterLeft": "Your free letter has been used. A plan is needed for a new one."
+      }
+    },
+    "sent": {
+      "metaTitle": "Sealed",
+      "archive": "Your archive",
+      "title": "Sealed.<br></br><em>On its way to {to}.</em>",
+      "bodyScheduled": "It opens on {when}, their time. Until then they’ll see the envelope and a quiet countdown.",
+      "bodyNow": "The letter is open now — send them the link however suits you.",
+      "delivery": {
+        "emailNow": "We’ve emailed them the link.",
+        "emailLater": "At that very moment, we’ll email them the link.",
+        "emailFailed": "We couldn’t email them the link — please share the link below yourself."
+      },
+      "linkLabel": "Your private link",
+      "linkUnavailable": "The link can’t be shown right now: a server setting is missing. The letter is sealed and the link works.",
+      "copy": "Copy the link",
+      "copied": "Copied",
+      "copiedMsg": "Copied. Now paste it wherever {name} will see it.",
+      "copyFailed": "Couldn’t copy — select the link and copy it yourself.",
+      "shareVia": "Or send it with",
+      "share": {
+        "whatsapp": "WhatsApp",
+        "telegram": "Telegram",
+        "email": "Email",
+        "messages": "Messages"
+      },
+      "shareMessage": "There’s a letter for you. Open it somewhere quiet.",
+      "shareSubject": "There’s a letter for you",
+      "card": {
+        "personal": "A personal letter for:",
+        "scan": "Scan with your phone’s camera.",
+        "opensAt": "Opens on {when}",
+        "qrLabel": "QR code for the letter’s link",
+        "download": "Download the card",
+        "print": "Print",
+        "tip": "Tuck the printed card into flowers, a book or a coat pocket.",
+        "fileName": "maktora-letter"
+      },
+      "seeScheduled": "See it in scheduled letters",
+      "seeArchive": "See it in your archive",
+      "writeAnother": "Write another letter →",
+      "notSealed": "This letter isn’t sealed yet.",
+      "backToReview": "Back to review"
+    },
+    "errors": {
+      "generic": "Something went wrong. Please try again.",
+      "rateLimited": "Too many attempts. Please try again shortly.",
+      "unavailable": "This isn’t available right now: the server isn’t fully configured.",
+      "limit": "You’ve reached your plan’s limit.",
+      "notFound": "This letter wasn’t found, or it isn’t yours.",
+      "invalid": "Some values aren’t valid. Check them and try again.",
+      "frozen": "This letter has been opened or revoked, so it can no longer change.",
+      "sessionExpired": "Your session ended. Please sign in again.",
+      "conflict": "This letter was changed elsewhere. Please reload.",
+      "notReady": "A few things need fixing before sealing.",
+      "uploadRejected": "The file didn’t pass our checks and wasn’t saved."
+    },
+    "notFound": {
+      "title": "This letter wasn’t found.",
+      "body": "It may have been deleted, or it belongs to another account.",
+      "back": "Back to the archive"
+    },
+    "cities": {
+      "tashkent": "Tashkent",
+      "samarkand": "Samarkand",
+      "almaty": "Almaty",
+      "bishkek": "Bishkek",
+      "dushanbe": "Dushanbe",
+      "baku": "Baku",
+      "dubai": "Dubai",
+      "istanbul": "Istanbul",
+      "moscow": "Moscow",
+      "kyiv": "Kyiv",
+      "warsaw": "Warsaw",
+      "berlin": "Berlin",
+      "paris": "Paris",
+      "london": "London",
+      "newYork": "New York",
+      "chicago": "Chicago",
+      "losAngeles": "Los Angeles",
+      "toronto": "Toronto",
+      "delhi": "Delhi",
+      "beijing": "Beijing",
+      "seoul": "Seoul",
+      "tokyo": "Tokyo",
+      "sydney": "Sydney"
+    }
+  },
+  "recipient": {
+    "meta": {
+      "title": "A private letter · Maktora",
+      "description": "A private letter is waiting for you."
+    },
+    "common": {
+      "readWithoutCeremony": "Read without ceremony",
+      "from": "From {sender}",
+      "line": "For {to}, from {sender}",
+      "continue": "Continue",
+      "loading": "Loading…",
+      "mediaFailed": "This couldn’t be loaded.",
+      "retry": "Try again",
+      "ownerNote": "This is your letter. Your own visits aren’t recorded.",
+      "skipAnimation": "Skip the animation"
+    },
+    "arrival": {
+      "eyebrow": "A private letter for",
+      "hush": "Find a quiet moment. Sound is nice, but not needed.",
+      "begin": "Take your letter"
+    },
+    "lock": {
+      "askedQuestion": "{sender} asks one question first",
+      "askedQuestionNoSender": "One question first",
+      "askedPassword": "{sender} locked this letter with a password",
+      "askedPasswordNoSender": "This letter is locked with a password",
+      "passwordLabel": "Password",
+      "answerPlaceholder": "Your answer",
+      "submit": "Open",
+      "checking": "Checking…",
+      "idleQuestion": "Capitals and spaces don’t matter.",
+      "idlePassword": "The person who sent it will have told you the password.",
+      "wrongLeft": "Not quite. Tries left before the hint: {count}.",
+      "wrong": "Not quite. Try again.",
+      "wrongPassword": "That password doesn’t match. Try again.",
+      "hint": "A hint from {sender}: {hint}",
+      "hintNoSender": "A hint: {hint}",
+      "ok": "That’s right. The envelope is yours.",
+      "required": "Type your answer.",
+      "rateLimited": "Too many tries. Wait a little and try again later.",
+      "error": "We couldn’t check that just now. Please try again shortly."
+    },
+    "envelope": {
+      "openLabel": "Open the envelope",
+      "prompt": "Touch the seal when you’re ready.",
+      "soundOn": "Sound on",
+      "soundOff": "Sound off"
+    },
+    "seal": {
+      "eyebrow": "Sealed by {sender}",
+      "eyebrowNoSender": "The seal",
+      "title": "Break the seal",
+      "brokenEyebrow": "The seal is broken",
+      "brokenTitle": "There. It’s open.",
+      "holdHelp": "Press and hold the wax. It takes a moment — just like the real thing.",
+      "tapHelp": "Tap the seal once.",
+      "withoutHolding": "Open without holding",
+      "holdLabel": "Press and hold to break the seal",
+      "tapLabel": "Break the seal",
+      "brokenLabel": "Seal broken",
+      "lift": "Lift the flap"
+    },
+    "opening": {
+      "eyebrow": "Opening",
+      "styles": {
+        "twoFolds": "A letter folded twice.",
+        "oneFold": "A letter folded once.",
+        "ribbon": "A scroll tied with ribbon."
+      },
+      "takeOut": "Take out the letter",
+      "replay": "Watch again"
+    },
+    "unfold": {
+      "eyebrow": "Unfolding",
+      "read": "Read",
+      "meta": "About {minutes} min · {words} words"
+    },
+    "message": {
+      "pageOf": "From {sender} · {n} of {total}",
+      "pageOfNoSender": "{n} of {total}",
+      "largerText": "Larger text",
+      "articleLabel": "A letter from {sender}",
+      "articleLabelNoSender": "The letter",
+      "back": "Back",
+      "nextPage": "Turn the page",
+      "photo": "A photo in the letter"
+    },
+    "gallery": {
+      "eyebrow": "Photos",
+      "position": "{n} / {total}",
+      "label": "Photos from {sender}",
+      "labelNoSender": "Photos",
+      "prev": "Previous photo",
+      "next": "Next photo",
+      "dot": "Photo {n} of {total}",
+      "photo": "Photo {n}",
+      "onward": "{sender} left something more",
+      "onwardNoSender": "There’s something more"
+    },
+    "voice": {
+      "eyebrow": "In their own voice",
+      "title": "A voice message from {sender}",
+      "titleNoSender": "A voice message",
+      "filmEyebrow": "A short film",
+      "filmTitle": "A short film from {sender}",
+      "filmTitleNoSender": "A short film",
+      "play": "Play the voice message",
+      "pause": "Pause the voice message",
+      "readAlong": "Read along",
+      "film": "Short film · muted",
+      "watchFilm": "Watch the film",
+      "filmLabel": "Short film"
+    },
+    "surprise": {
+      "eyebrow": "Open at the end",
+      "title": "There’s one more thing.",
+      "open": {
+        "inner_envelope": "Open the little envelope",
+        "hidden_page": "Open the hidden page",
+        "scratch": "Scratch the gold away",
+        "gift_code": "Open the gift",
+        "countdown": "See the countdown"
+      },
+      "envelopeAddressee": "open at the end",
+      "ask": "Ready? {sender} asked you that.",
+      "askNoSender": "Ready?",
+      "notYet": "Not yet",
+      "ready": "I’m ready",
+      "finish": "Finish the letter",
+      "laterTitle": "Not quite yet.",
+      "later": "This part opens on {when}.",
+      "scratchHelp": "Scratch with a finger or the mouse.",
+      "scratchReveal": "Show without scratching",
+      "scratchLabel": "A gold layer to scratch away",
+      "copyCode": "Copy",
+      "copied": "Copied.",
+      "countdownDays": "Days to go: {days}",
+      "countdownToday": "It’s today!",
+      "countdownPast": "The day has come.",
+      "countdownUntil": "Until {when}",
+      "hiddenPage": "A hidden page"
+    },
+    "signature": {
+      "sealedOpened": "Sealed {sealed} · opened {opened}",
+      "legend": "Reply to {to}",
+      "legendNoSender": "Send a reply",
+      "reactions": {
+        "smiling": "I’m smiling",
+        "tearful": "I cried a little",
+        "callMe": "Call me",
+        "keepForever": "I’ll keep this forever"
+      },
+      "replyLabel": "Write a reply",
+      "optional": "(optional)",
+      "replyPlaceholder": "They’ll see it in their archive.",
+      "send": "Send to {to}",
+      "sendNoSender": "Send",
+      "sending": "Sending…",
+      "sentTitle": "Sent.",
+      "sentBody": "“{reaction}” is on its way. {sender} will see it as soon as they look.",
+      "sentBodyNoSender": "“{reaction}” is on its way.",
+      "pick": "Choose a reaction.",
+      "error": "Your reply couldn’t be sent. Please try again shortly.",
+      "rateLimited": "Too many replies for now. Try again later.",
+      "ownerNote": "This is your letter: only the recipient can reply.",
+      "previewNote": "Preview: replies are not sent.",
+      "reopen": "Open again from the seal",
+      "messageLeft": "{count} characters left",
+      "sees": {
+        "full": "{sender} sees when this letter was opened and the moments inside it: how long it was read, which photos were seen. Your location and device are never recorded.",
+        "basic": "{sender} sees only when this letter was opened. The moments inside, your location and your device are not recorded.",
+        "off": "{sender} only knows the letter was opened — not when, and nothing of the moments inside."
+      },
+      "someone": "The sender"
+    },
+    "notYet": {
+      "eyebrow": "Not yet",
+      "opensOn": "Opens {when}",
+      "countdownLabel": "Until it opens",
+      "countdown": "{days} d · {hours} h · {minutes} min",
+      "note": "The letter is here, sealed and waiting. Open this link again when the time comes.",
+      "check": "Check again"
+    },
+    "gone": {
+      "eyebrow": "A private letter",
+      "notFound": {
+        "title": "We couldn’t find this letter.",
+        "body": "Check that the whole link was copied, or ask the person who sent it to share it again."
+      },
+      "revoked": {
+        "title": "This letter is no longer available.",
+        "body": "The sender has closed this link."
+      },
+      "expired": {
+        "title": "This link has expired.",
+        "body": "The letter was open for a limited time. Ask the sender for a new link if you’d like to read it."
+      },
+      "unavailable": {
+        "title": "The letter can’t be opened right now.",
+        "body": "This is a problem on our side. Please refresh the page shortly."
+      },
+      "about": "About Maktora",
+      "reload": "Refresh the page"
+    },
+    "sample": {
+      "title": "A sample letter · Maktora",
+      "description": "See how a Maktora letter opens.",
+      "recipient": "Leyla",
+      "sender": "Amir",
+      "signature": "Always yours, Amir",
+      "surprise": "Look under your pillow.",
+      "note": "This is a sample letter: replies are not sent.",
+      "paragraphs": {
+        "p1": "Ten years ago you laughed at me on the metro for holding the map upside down. Without a word you turned it the right way up, and got off at my stop instead of yours.",
+        "p2": "I have kept every moment of ours since: the tiny flat with the singing radiator, the long winter, the summer we said yes.",
+        "p3": "This isn’t a greeting card. It’s the letter I’ve meant to write for years and never did — because you are always right here.",
+        "p4": "There is one more thing at the very end. Open it last."
+      }
+    }
+  },
+  "settings": {
+    "account": {
+      "metaTitle": "Account",
+      "title": "Account",
+      "profile": {
+        "title": "Profile",
+        "intro": "How you appear on envelopes and signatures.",
+        "name": "Name",
+        "saved": "Saved",
+        "saving": "Saving…",
+        "nameError": "Your name should be 1 to 80 characters.",
+        "email": "Email",
+        "emailNote": "To change it, confirm the new address from your inbox. Until then we write to the old one.",
+        "emailChange": "Change email",
+        "emailSent": "A confirmation link was sent to {email}. The old address stays in use until you follow it.",
+        "emailTaken": "Another account uses this email.",
+        "signature": "Signature style",
+        "signatureScript": "Handwritten",
+        "signatureSerif": "Printed",
+        "signatureSample": "{name}"
+      },
+      "notifications": {
+        "title": "Notifications",
+        "intro": "Only what you want to know.",
+        "opened": "When a letter is opened",
+        "openedHint": "A quiet email, never a push at night",
+        "reaction": "When someone reacts or writes back",
+        "reactionHint": "So you can answer while it is still warm",
+        "reminder": "Reminder before a scheduled letter opens",
+        "reminderHint": "The evening before, in case you want to change something"
+      },
+      "plan": {
+        "title": "Plan",
+        "intro": "Whatever you choose, letters already sent stay open.",
+        "free": "First letter free",
+        "single": "Single letter",
+        "maktubdosh": "Maktubdosh",
+        "atelier": "Atelier",
+        "none": "No plan chosen",
+        "early": "Everything is open until launch.",
+        "renews": "Renews on {date}",
+        "credits": "Unused letters: {count}",
+        "change": "Change plan"
+      }
+    },
+    "privacy": {
+      "metaTitle": "Privacy",
+      "title": "Privacy",
+      "recipients": {
+        "title": "What recipients see",
+        "intro": "Your letters show only what you put in them.",
+        "hideNames": "Hide names in link previews",
+        "hideNamesHint": "Chats show “A private letter is waiting for you” — never who it is from or to",
+        "hideNamesAlways": "On Maktora this is always on.",
+        "disclosure": "At the end of every letter, one line tells the reader which moments you see. This cannot be turned off."
+      },
+      "you": {
+        "title": "What you see",
+        "intro": "Turned off, you simply won’t know — the letter does not change.",
+        "opening": "Tell me when a letter is opened",
+        "openingHint": "Only the date and time",
+        "moments": "Show the moments inside",
+        "momentsHint": "Time spent, photos seen, return visits — never location or device"
+      },
+      "retention": {
+        "title": "Keeping letters",
+        "intro": "How long we keep opened letters.",
+        "label": "Delete opened letters from our servers",
+        "never": "Never — keep it for both of us",
+        "one_year": "A year after opening",
+        "after_open_30d": "30 days after opening",
+        "note": "Once deleted, the link closes too: the recipient cannot open the letter again."
+      },
+      "security": {
+        "title": "Security and your data",
+        "twoStep": "Two-step sign-in",
+        "twoStepOff": "Off — recommended for letters with photos",
+        "twoStepOn": "On — signing in asks for a code from your authenticator app",
+        "setUp": "Set up",
+        "turnOff": "Turn off",
+        "export": "Download everything",
+        "exportHint": "Letters, replies and statistics in one file. Photos, voice notes and films come as links that work for 24 hours.",
+        "exportButton": "Download",
+        "exporting": "Preparing…",
+        "exportFailed": "The file could not be prepared. Please try again in a moment.",
+        "exportRateLimited": "You have downloaded enough for now. Please try again in an hour."
+      },
+      "leave": {
+        "title": "Leaving",
+        "delete": "Delete your account",
+        "deleteHint": "Drafts and your archive are deleted at once. Sent letters close — recipients will see the letter no longer exists. This cannot be undone.",
+        "confirmLabel": "To confirm, type “<strong>{phrase}</strong>”",
+        "button": "Delete account",
+        "deleting": "Deleting…"
+      }
+    },
+    "twoStep": {
+      "setupTitle": "Turn on two-step sign-in",
+      "setupStep1": "Open your authenticator app (Google Authenticator, 1Password, Authy and others) and scan the QR code.",
+      "setupManual": "If you cannot scan, enter this key by hand:",
+      "qrLabel": "QR code for your authenticator app",
+      "setupStep2": "Type the 6-digit code from the app.",
+      "code": "Code",
+      "codeHint": "6 digits",
+      "confirm": "Turn on",
+      "confirming": "Checking…",
+      "cancel": "Cancel",
+      "enabled": "Two-step sign-in is on.",
+      "disableTitle": "Turn off two-step sign-in?",
+      "disableBody": "Your password alone will then be enough to sign in. To confirm, type the current code from your app.",
+      "disable": "Turn off",
+      "disabling": "Turning off…",
+      "disabled": "Two-step sign-in is off.",
+      "starting": "Preparing…",
+      "verifyMetaTitle": "Second step",
+      "verifyTitle": "One more step",
+      "verifyBody": "Your account is protected with two-step sign-in. Type the 6-digit code from your authenticator app.",
+      "verify": "Sign in",
+      "verifying": "Checking…",
+      "signOut": "Sign in with another account",
+      "errors": {
+        "invalidCode": "That code did not match. Type the newest code from your app.",
+        "rateLimited": "Too many attempts. Please try again in a few minutes.",
+        "sessionExpired": "Your session has ended. Please sign in again.",
+        "unavailable": "This is not available right now.",
+        "generic": "Something went wrong. Please try again."
+      }
+    },
+    "errors": {
+      "sessionExpired": "Your session has ended. Please sign in again.",
+      "invalid": "That value is not valid.",
+      "rateLimited": "Too many attempts. Please try again in a moment.",
+      "unavailable": "This is not available right now.",
+      "emailTaken": "Another account uses this email.",
+      "generic": "Could not save. Please try again."
+    }
+  }
+}

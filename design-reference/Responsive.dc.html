@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<title>Dizayn tizimi — Moslashuvchanlik</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Pinyon+Script&display=swap">
+<style>
+body{margin:0}
+a{color:#642B3B}a:hover{color:#4A1F2B}
+.gr{background-image:url(/_blob/f4ea41cee98a193cb1ef9827d7cc91b8);background-size:320px}
+.lbl{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#6E5836}
+
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+<div class="gr" style="width: 1440px; min-height: 1240px; box-sizing: border-box; padding: 72px 80px; background-color: #F5F0E7; color: #292522; font-family: 'DM Sans', 'Helvetica Neue', Arial, sans-serif; display: flex; flex-direction: column; gap: 72px">
+<header style="display: flex; flex-direction: column; gap: 14px"><span class="lbl">SecretLink · Dizayn tizimi · E5</span><h1 style="margin: 0; font-family: 'Cormorant Garamond', Garamond, 'Times New Roman', serif; font-weight: 400; font-size: 96px; line-height: .95">Moslashuvchan <em style="color: #642B3B">dizayn</em></h1><p style="margin: 0; max-width: 760px; font-size: 16px; line-height: 1.65; color: #5E5650">Sahifalar almashtirilmaydi, balki oqadi: quyida o‘sha bosh sahifa planshet va telefon kengligida jonli o‘rnatilgan. Shrift va oraliqlar konteyner bilan o‘zgaradi; joy tugaganda to‘rlar bitta ustunga tushadi.</p></header>
+<div style="display: flex; gap: 40px; align-items: flex-start">
+<div style="flex: 0 0 260px; display: flex; flex-direction: column; gap: 18px"><div style="display: flex; flex-direction: column; gap: 6px; padding-top: 14px; border-top: 1px solid rgba(41,37,34,.16)"><span style="font-family: 'Cormorant Garamond', Garamond, 'Times New Roman', serif; font-size: 22px">Telefon · 360–599</span><span style="font-size: 13px; line-height: 1.55; color: #4A433E">Bitta ustun. Bosh sarlavha 50px gacha kichrayadi. Menyu logotip ostiga tushadi. Studiya paneli yashiriladi; jonli ko‘rinish formadan keyin keladi. Kabinet menyusi yuqori panelga aylanadi. Jadvallar o‘z qutisi ichida aylanadi.</span></div><div style="display: flex; flex-direction: column; gap: 6px; padding-top: 14px; border-top: 1px solid rgba(41,37,34,.16)"><span style="font-family: 'Cormorant Garamond', Garamond, 'Times New Roman', serif; font-size: 22px">Planshet · 600–1023</span><span style="font-size: 13px; line-height: 1.55; color: #4A433E">Ustun ~420px dan torayganda ikki ustunli kompozitsiyalar ustma-ust tushadi. Studiyada forma va ko‘rinish qoladi; panel 900 dan kichikda yashiriladi.</span></div><div style="display: flex; flex-direction: column; gap: 6px; padding-top: 14px; border-top: 1px solid rgba(41,37,34,.16)"><span style="font-family: 'Cormorant Garamond', Garamond, 'Times New Roman', serif; font-size: 22px">Kompyuter · 1024+</span><span style="font-size: 13px; line-height: 1.55; color: #4A433E">Kontent maks. 1280, chetlar 80 gacha. Asimmetrik siljishlar va burilgan buyumlar faqat shu yerda va planshetda.</span></div><div style="display: flex; flex-direction: column; gap: 6px; padding-top: 14px; border-top: 1px solid rgba(41,37,34,.16)"><span style="font-family: 'Cormorant Garamond', Garamond, 'Times New Roman', serif; font-size: 22px">Qabul qiluvchi</span><span style="font-size: 13px; line-height: 1.55; color: #4A433E">Chat ilovalaridan ochiladigan telefonlar uchun 390×844 da yaratilgan. Kattaroq ekranlarda o‘sha ustun o‘z foni ustida 480 kenglikda markazlashadi.</span></div></div>
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 12px"><div style="width: 566px; height: 808px; box-sizing: border-box; border: 8px solid #292522; border-radius: 22px; overflow: hidden; background-color: #F5F0E7; box-shadow: 0 30px 50px -34px rgba(41,37,34,.6)"><div style="width: 834px; height: 1200px; transform: scale(0.66); transform-origin: 0 0; overflow: hidden"><dc-import name="Main" hint-size="834px,1200px"></dc-import></div></div><figcaption style="font-size: 13px; color: #5E5650">Planshet · 834 kenglik</figcaption></figure>
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 12px"><div style="width: 348px; height: 733px; box-sizing: border-box; border: 8px solid #292522; border-radius: 40px; overflow: hidden; background-color: #F5F0E7; box-shadow: 0 30px 50px -34px rgba(41,37,34,.6)"><div style="width: 390px; height: 844px; transform: scale(0.85); transform-origin: 0 0; overflow: hidden"><dc-import name="Main" hint-size="390px,844px"></dc-import></div></div><figcaption style="font-size: 13px; color: #5E5650">Telefon · 390 kenglik</figcaption></figure>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1240}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

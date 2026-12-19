@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<title>Studiya — Xat muharriri</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Pinyon+Script&display=swap">
+<style>
+body{margin:0}
+a{color:#642B3B}a:hover{color:#4A1F2B}
+.gr{background-image:url(/_blob/f4ea41cee98a193cb1ef9827d7cc91b8);background-size:320px}
+.b1{transition:background-color .2s,transform .2s}.b1:hover{background-color:#4E2130!important}.b1:active{transform:translateY(1px)}
+.b2{transition:background-color .2s}.b2:hover{background-color:rgba(41,37,34,.05)!important}
+.tb{transition:background-color .15s}.tb:hover{background-color:rgba(41,37,34,.07)!important}
+.pr{transition:border-color .2s}.pr:hover{border-color:#642B3B!important}
+.rail:hover{background-color:rgba(245,240,231,.7)}
+.paper:focus{outline:none}
+.sheet:focus-within{box-shadow:0 0 0 2px rgba(100,43,59,.25),0 30px 50px -36px rgba(41,37,34,.5)!important}
+:focus-visible{outline:2px solid #642B3B;outline-offset:3px}
+@container (max-width: 900px){.railw{display:none!important}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+<div class="gr" style="container-type: inline-size; min-height: 100vh; display: flex; flex-direction: column; background-color: #F5F0E7; color: #292522; font-family: 'DM Sans', 'Helvetica Neue', Arial, sans-serif">
+<header style="min-height: 64px; padding: 0 28px; display: flex; align-items: center; justify-content: space-between; gap: 24px; border-bottom: 1px solid rgba(41,37,34,.14)">
+<a href="Main.dc.html" style="color: #292522; text-decoration: none; font-family: 'Cormorant Garamond', Garamond, serif; font-size: 26px">Secret<em style="color: #642B3B">Link</em></a>
+<div style="flex: 1; max-width: 420px; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 12px; color: #5E5650; text-align: center">9 tadan 3-qadam · Xat</span><div role="progressbar" aria-label="Xat tayyorligi" aria-valuemin="0" aria-valuemax="9" aria-valuenow="3" style="height: 2px; background-color: rgba(41,37,34,.12)"><div style="width: 33%; height: 100%; background-color: #642B3B"></div></div></div>
+<a href="D01-Archive.dc.html" style="font-size: 14px; color: #292522; min-height: 44px; display: flex; align-items: center">Chiqish</a>
+</header>
+<div style="flex: 1; display: flex; flex-wrap: wrap; align-items: stretch">
+<div class="railw" style="flex: 0 0 260px; display: flex"><dc-import name="StudioRail" step="{{ 3 }}" title="Leylaga xat" saved="{{saved}}" hint-size="260px,100%"></dc-import></div>
+<main style="flex: 999 1 520px; min-width: 0; padding: 32px clamp(24px, 3cqi, 56px) 28px; box-sizing: border-box; display: flex; flex-direction: column; gap: 18px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px">
+<h1 style="margin: 0; font-family: 'Cormorant Garamond', Garamond, 'Times New Roman', serif; font-weight: 400; font-size: 44px; line-height: 1">Leylaga yozing</h1>
+<span style="font-size: 13px; color: #5E5650">{{words}} so‘z · o‘qishga taxminan {{mins}} daqiqa</span>
+</div>
+<div role="toolbar" aria-label="Formatlash" style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px; padding: 4px; border: 1px solid rgba(41,37,34,.18); border-radius: 2px; background-color: #FBF8F2">
+<button type="button" class="tb" aria-label="Qalin" style="width: 44px; height: 40px; border: 0; background: transparent; font-family: inherit; font-weight: 600; font-size: 15px; cursor: pointer">B</button>
+<button type="button" class="tb" aria-label="Kursiv" aria-pressed="true" style="width: 44px; height: 40px; border: 0; background-color: rgba(41,37,34,.08); font-family: 'Cormorant Garamond', Garamond, serif; font-style: italic; font-size: 19px; cursor: pointer">I</button>
+<span aria-hidden="true" style="width: 1px; height: 22px; background-color: rgba(41,37,34,.18); margin: 0 6px"></span>
+<button type="button" class="tb" onClick="{{addPause}}" style="height: 40px; padding: 0 12px; border: 0; background: transparent; font-family: inherit; font-size: 13px; cursor: pointer">+ To‘xtam</button>
+<button type="button" class="tb" style="height: 40px; padding: 0 12px; border: 0; background: transparent; font-family: inherit; font-size: 13px; cursor: pointer">Imzo</button>
+<button type="button" class="tb" style="height: 40px; padding: 0 12px; border: 0; background: transparent; font-family: inherit; font-size: 13px; cursor: pointer">Shu yerga surat</button>
+<label for="face" style="margin-left: auto; font-size: 12px; color: #5E5650">Shrift</label>
+<select id="face" style="height: 40px; padding: 0 10px; border: 1px solid rgba(41,37,34,.2); border-radius: 2px; background: #F5F0E7; font-family: inherit; font-size: 13px"><option>Cormorant · klassik</option><option>DM Sans · zamonaviy</option></select>
+</div>
+<div class="gr sheet" style="flex: 1; min-height: 360px; background-color: #FBF8F2; border: 1px solid rgba(41,37,34,.14); box-shadow: 0 30px 50px -36px rgba(41,37,34,.5); padding: 40px clamp(24px, 4cqi, 64px); display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; justify-content: space-between; font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: #6E5836"><span>Toshkent, 18-dekabr</span><span>1-sahifa</span></div>
+<label for="letter" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Xatingiz</label>
+<textarea id="letter" class="paper" value="{{text}}" onChange="{{setText}}" style="flex: 1; min-height: 240px; border: 0; resize: none; background: transparent; font-family: 'Cormorant Garamond', Garamond, serif; font-size: 22px; line-height: 1.6; color: #292522; padding: 0"></textarea>
+<span style="font-family: 'Pinyon Script', cursive; font-size: 36px; color: #642B3B">Doim seniki, Amir</span>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px">
+<span style="font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: #6E5836; margin-right: 6px">Qiynalyapsizmi? Shunday boshlang</span>
+<sc-for list="{{prompts}}" as="p" hint-placeholder-count="3"><button type="button" class="pr" onClick="{{p.use}}" style="min-height: 40px; padding: 0 14px; border: 1px solid rgba(41,37,34,.25); border-radius: 2px; background: transparent; font-family: 'Cormorant Garamond', Garamond, serif; font-style: italic; font-size: 17px; color: #292522; cursor: pointer">{{p.label}}</button></sc-for>
+</div>
+<div style="padding-top: 18px; border-top: 1px solid rgba(41,37,34,.14); display: flex; justify-content: space-between; align-items: center; gap: 16px">
+<a href="S02-Recipient.dc.html" class="b2" style="display: inline-flex; align-items: center; min-height: 52px; padding: 0 24px; border: 1px solid rgba(41,37,34,.35); color: #292522; text-decoration: none; font-size: 15px; border-radius: 2px">Orqaga</a>
+<a href="S04-Media.dc.html" class="b1" style="display: inline-flex; align-items: center; min-height: 52px; padding: 0 30px; background-color: #642B3B; color: #F5F0E7; text-decoration: none; font-size: 15px; font-weight: 500; letter-spacing: .03em; border-radius: 2px">Suratlar qo‘shish</a>
+</div>
+</main>
+<div style="flex: 1 1 400px; max-width: 480px; display: flex"><dc-import name="LivePreview" stage="letter" excerpt="{{excerpt}}" hint-size="100%,100%"></dc-import></div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+renderVals() {
+const st = this.state || {};
+const text = st.text ?? 'O‘n yil oldin metroda xaritani teskari ushlab turganim uchun ustimdan kulgan eding.\n\nO‘shandan beri bizning har bir lahzamizni asrab keldim: kichkina xonadon, uzun qish, «ha» degan yozimiz.\n\nBu tabriknoma emas. Bu ko‘pdan beri yozmoqchi bo‘lgan xatim.';
+const words = text.trim() ? text.trim().split(/\s+/).length : 0;
+const set = (t) => this.setState({ text: t, saved: 'Saqlanmoqda…' }, () => setTimeout(() => this.setState({ saved: 'Saqlandi · hozirgina' }), 700));
+const prompts = ['Seni ilk bor ko‘rganimda…', 'Hech qachon baland ovozda aytmaganim…', 'O‘n yildan keyin…'].map((label) => ({ label, use: () => set(text + '\n\n' + label) }));
+return {
+text, words, mins: Math.max(1, Math.round(words / 200)), prompts,
+excerpt: text.length > 260 ? text.slice(0, 260) + '…' : text,
+setText: (e) => set(e.target.value),
+addPause: () => set(text + '\n\n— to‘xtam —\n\n'),
+saved: st.saved || 'Saqlandi · hozirgina'
+};
+}
+}
+</script>
+</body>
+</html>

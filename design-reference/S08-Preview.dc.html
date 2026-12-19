@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<title>Studiya — Qabul qiluvchi ko‘rinishi</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Pinyon+Script&display=swap">
+<style>
+body{margin:0}
+a{color:#642B3B}a:hover{color:#4A1F2B}
+.gr{background-image:url(/_blob/f4ea41cee98a193cb1ef9827d7cc91b8);background-size:320px}
+.b1{transition:background-color .2s,transform .2s}.b1:hover{background-color:#4E2130!important}.b1:active{transform:translateY(1px)}
+.b2{transition:background-color .2s}.b2:hover{background-color:rgba(41,37,34,.05)!important}
+.ch{transition:background-color .2s,color .2s}.ch:hover{background-color:rgba(245,240,231,.08)!important}
+.nv:hover{background-color:rgba(245,240,231,.12)!important}
+.rail:hover{background-color:rgba(245,240,231,.7)}
+:focus-visible{outline:2px solid #D9C29A;outline-offset:3px}
+@container (max-width: 900px){.railw{display:none!important}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+<div class="gr" style="container-type: inline-size; min-height: 100vh; display: flex; flex-direction: column; background-color: #F5F0E7; color: #292522; font-family: 'DM Sans', 'Helvetica Neue', Arial, sans-serif">
+<header style="min-height: 64px; padding: 0 28px; display: flex; align-items: center; justify-content: space-between; gap: 24px; border-bottom: 1px solid rgba(41,37,34,.14)">
+<a href="Main.dc.html" style="color: #292522; text-decoration: none; font-family: 'Cormorant Garamond', Garamond, serif; font-size: 26px">Secret<em style="color: #642B3B">Link</em></a>
+<div style="flex: 1; max-width: 420px; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 12px; color: #5E5650; text-align: center">9 tadan 8-qadam · Ko‘rinish</span><div role="progressbar" aria-label="Xat tayyorligi" aria-valuemin="0" aria-valuemax="9" aria-valuenow="8" style="height: 2px; background-color: rgba(41,37,34,.12)"><div style="width: 88%; height: 100%; background-color: #642B3B"></div></div></div>
+<a href="D01-Archive.dc.html" style="font-size: 14px; color: #292522; min-height: 44px; display: flex; align-items: center">Chiqish</a>
+</header>
+<div style="flex: 1; display: flex; flex-wrap: wrap; align-items: stretch">
+<div class="railw" style="flex: 0 0 260px; display: flex"><dc-import name="StudioRail" step="{{ 8 }}" title="Leylaga xat" hint-size="260px,100%"></dc-import></div>
+<main class="gr" style="flex: 999 1 640px; min-width: 0; background-color: #292522; color: #F5F0E7; padding: 20px clamp(24px, 3cqi, 48px); box-sizing: border-box; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px">
+<div style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: #D9C29A">Leyla ko‘zi bilan</span><h1 style="margin: 0; font-family: 'Cormorant Garamond', Garamond, serif; font-weight: 400; font-size: 38px; line-height: 1">Aynan u ko‘radigan narsa</h1></div>
+<div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center">
+<div role="group" aria-label="Qurilma" style="display: flex; border: 1px solid rgba(245,240,231,.3); border-radius: 2px">
+<button type="button" aria-pressed="true" style="min-height: 40px; padding: 0 14px; border: 0; background-color: #F5F0E7; color: #292522; font-family: inherit; font-size: 13px; cursor: pointer">Telefon</button>
+<button type="button" aria-pressed="false" class="nv" style="min-height: 40px; padding: 0 14px; border: 0; background: transparent; color: #F5F0E7; font-family: inherit; font-size: 13px; cursor: pointer">Planshet</button>
+<button type="button" aria-pressed="false" class="nv" style="min-height: 40px; padding: 0 14px; border: 0; background: transparent; color: #F5F0E7; font-family: inherit; font-size: 13px; cursor: pointer">Kompyuter</button>
+</div>
+<button type="button" role="switch" aria-checked="{{rmOn}}" onClick="{{toggleRm}}" style="min-height: 40px; padding: 0 12px; border: 1px solid rgba(245,240,231,.3); border-radius: 2px; background: transparent; color: #F5F0E7; font-family: inherit; font-size: 13px; cursor: pointer">Kam harakat: {{rmLabel}}</button>
+</div>
+</div>
+<div style="flex: 1; display: flex; flex-wrap: wrap; gap: 32px; align-items: center; justify-content: center">
+<ol aria-label="Lahzalar" style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 2px; min-width: 200px">
+<sc-for list="{{chapters}}" as="c" hint-placeholder-count="10"><li><button type="button" class="ch" aria-current="{{c.cur}}" onClick="{{c.pick}}" style="{{c.style}}"><span style="font-family: 'Cormorant Garamond', Garamond, serif; font-size: 16px; width: 24px; color: #D9C29A">{{c.num}}</span>{{c.label}}</button></li></sc-for>
+</ol>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 12px">
+<div style="width: 275px; height: 575px; box-sizing: border-box; border: 9px solid #0F0D0C; border-radius: 44px; overflow: hidden; background-color: #F5F0E7; box-shadow: 0 40px 70px -30px rgba(0,0,0,.7)">
+<div style="width: 390px; height: 844px; transform: scale(.659); transform-origin: 0 0">
+<sc-if value="{{s1}}" hint-placeholder-val="{{ true }}"><dc-import name="R01-Arrival" hint-size="390px,844px"></dc-import></sc-if>
+<sc-if value="{{s2}}" hint-placeholder-val="{{ false }}"><dc-import name="R02-Envelope" hint-size="390px,844px"></dc-import></sc-if>
+<sc-if value="{{s3}}" hint-placeholder-val="{{ false }}"><dc-import name="R03-Seal" hint-size="390px,844px"></dc-import></sc-if>
+<sc-if value="{{s4}}" hint-placeholder-val="{{ false }}"><dc-import name="R04-Opening" hint-size="390px,844px"></dc-import></sc-if>
+<sc-if value="{{s5}}" hint-placeholder-val="{{ false }}"><dc-import name="R05-Unfold" hint-size="390px,844px"></dc-import></sc-if>
+<sc-if value="{{s6}}" hint-placeholder-val="{{ false }}"><dc-import name="R06-Message" hint-size="390px,844px"></dc-import></sc-if>
+<sc-if value="{{s7}}" hint-placeholder-val="{{ false }}"><dc-import name="R07-Gallery" hint-size="390px,844px"></dc-import></sc-if>
+<sc-if value="{{s8}}" hint-placeholder-val="{{ false }}"><dc-import name="R08-Voice" hint-size="390px,844px"></dc-import></sc-if>
+<sc-if value="{{s9}}" hint-placeholder-val="{{ false }}"><dc-import name="R09-Surprise" hint-size="390px,844px"></dc-import></sc-if>
+<sc-if value="{{s10}}" hint-placeholder-val="{{ false }}"><dc-import name="R10-Signature" hint-size="390px,844px"></dc-import></sc-if>
+</div>
+</div>
+<div style="display: flex; align-items: center; gap: 14px">
+<button type="button" class="nv" onClick="{{prev}}" aria-label="Oldingi lahza" style="width: 44px; height: 44px; border: 1px solid rgba(245,240,231,.3); border-radius: 50%; background: transparent; color: #F5F0E7; font-size: 18px; cursor: pointer">←</button>
+<span aria-live="polite" style="font-size: 13px; color: rgba(245,240,231,.8); min-width: 64px; text-align: center">{{pos}} / 10</span>
+<button type="button" class="nv" onClick="{{next}}" aria-label="Keyingi lahza" style="width: 44px; height: 44px; border: 1px solid rgba(245,240,231,.3); border-radius: 50%; background: transparent; color: #F5F0E7; font-size: 18px; cursor: pointer">→</button>
+</div>
+</div>
+</div>
+<div style="padding-top: 16px; border-top: 1px solid rgba(245,240,231,.16); display: flex; justify-content: space-between; align-items: center; gap: 16px">
+<a href="S07-Privacy.dc.html" class="nv" style="display: inline-flex; align-items: center; min-height: 52px; padding: 0 24px; border: 1px solid rgba(245,240,231,.35); color: #F5F0E7; text-decoration: none; font-size: 15px; border-radius: 2px">Orqaga</a>
+<a href="S09-Review.dc.html" style="display: inline-flex; align-items: center; min-height: 52px; padding: 0 30px; background-color: #F5F0E7; color: #642B3B; text-decoration: none; font-size: 15px; font-weight: 500; letter-spacing: .03em; border-radius: 2px">Hammasi joyida — tekshirish</a>
+</div>
+</main>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+renderVals() {
+const st = this.state || {};
+const i = st.i ?? 0;
+const rm = !!st.rm;
+const names = ['Kelish', 'Muhrlangan konvert', 'Mum muhr', 'Ochilish', 'Yoyilish', 'Xat', 'Suratlar', 'Ovoz va film', 'Syurpriz', 'Imzo'];
+const chapters = names.map((label, n) => ({ label, num: String(n + 1).padStart(2, '0'), cur: n === i ? 'step' : 'false', pick: () => this.setState({ i: n }), style: 'width:100%;display:flex;align-items:center;gap:10px;min-height:40px;padding:0 12px;border:0;border-radius:2px;font-family:inherit;font-size:14px;text-align:left;cursor:pointer;' + (n === i ? 'background-color:rgba(245,240,231,.12);color:#F5F0E7;font-weight:500' : 'background:transparent;color:rgba(245,240,231,.72)') }));
+const v = {};
+for (let n = 0; n < 10; n++) v['s' + (n + 1)] = n === i;
+return { ...v, chapters, pos: i + 1, prev: () => this.setState({ i: Math.max(0, i - 1) }), next: () => this.setState({ i: Math.min(9, i + 1) }), rmOn: String(rm), rmLabel: rm ? 'yoniq' : 'o‘chiq', toggleRm: () => this.setState({ rm: !rm }) };
+}
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+# Supply-chain protection: install scripts are denied unless listed here.
+# @parcel/watcher and @swc/core ship prebuilt binaries via optional deps, so
+# their install scripts are not needed.
+allowBuilds:
+  '@parcel/watcher': false
+  '@swc/core': false
