@@ -31,6 +31,7 @@ export type LetterCreditRow = Tables<'letter_credits'>;
 export type RateLimitBucketRow = Tables<'rate_limit_buckets'>;
 export type RetiredLinkRow = Tables<'retired_links'>;
 export type TelegramAccountRow = Tables<'telegram_accounts'>;
+export type TelegramLoginRow = Tables<'telegram_logins'>;
 export type EmailLogRow = Tables<'email_log'>;
 
 export type LetterStatus = Enums<'letter_status'>;

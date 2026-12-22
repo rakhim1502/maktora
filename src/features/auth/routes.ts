@@ -6,9 +6,6 @@
 /** Finishes every email link and OAuth sign-in: verifies, sets the session, redirects. */
 export const CONFIRM_ROUTE = '/api/auth/confirm';
 
-/** Telegram sends people back here after "Telegram orqali davom etish". */
-export const TELEGRAM_CALLBACK_ROUTE = '/api/auth/telegram/callback';
-
 /** Lands the link that confirms an email added to a Telegram account. */
 export const EMAIL_ADD_ROUTE = '/api/auth/email-add';
 

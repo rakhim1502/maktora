@@ -228,10 +228,14 @@ to a Telegram account's placeholder address. The Telegram channel is the
 Maktora bot (`src/lib/telegram/bot.ts`); the same message parts feed the email
 and the bot (`letterMessageParts`).
 
-Telegram sign-in: `src/lib/telegram/oidc.ts` (PKCE, code exchange, ID token
-check), `src/features/auth/server/telegram.ts` (find or create the account,
-open the session), `src/features/auth/server/telegram-actions.ts` and
-`src/app/api/auth/telegram/callback/route.ts`. See SECURITY.md.
+Telegram sign-in (phone number → the bot confirms it and sends a code → the
+code on the site): `src/features/auth/telegram-login.ts` (phone, code, cookie
+and webhook-secret helpers), `src/features/auth/server/telegram-actions.ts`
+(the two steps on the site), `src/features/auth/server/telegram-bot.ts` and
+`src/app/api/telegram/webhook/route.ts` (what the bot does with a message),
+`src/features/auth/server/telegram.ts` (find or create the account, open the
+session), `src/components/auth/telegram-phone-flow.tsx` (the screens, on
+`/login/telegram` and in Settings → Account). See SECURITY.md.
 
 ## Testing
 

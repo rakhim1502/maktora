@@ -9,10 +9,12 @@ import {
   type TwoStepResult,
 } from '@/features/auth/server/two-step';
 import {
-  startTelegramAction,
+  startTelegramLoginAction,
   testTelegramAction,
   unlinkTelegramAction,
+  verifyTelegramCodeAction,
   type TelegramActionResult,
+  type TelegramStartResult,
 } from '@/features/auth/server/telegram-actions';
 import {
   changeEmailAction,
@@ -33,8 +35,10 @@ export interface SettingsServices {
   startTwoStep(): Promise<TwoStepResult<{ factorId: string; uri: string; secret: string }>>;
   confirmTwoStep(factorId: string, code: string): Promise<TwoStepResult>;
   disableTwoStep(code: string): Promise<TwoStepResult>;
-  /** Leaves for Telegram to link it (the page is replaced on success). */
-  linkTelegram(): Promise<TelegramActionResult>;
+  /** Linking, step 1: the phone number; answers with the link to the bot. */
+  startTelegramLink(phone: string): Promise<TelegramStartResult>;
+  /** Linking, step 2: the code the bot sent. */
+  verifyTelegramCode(code: string): Promise<TelegramActionResult>;
   unlinkTelegram(): Promise<TelegramActionResult>;
   /** Sends a test message through the bot. */
   testTelegram(): Promise<TelegramActionResult>;
@@ -73,7 +77,8 @@ export function LiveSettingsServices({ children }: { children: ReactNode }) {
       startTwoStep: () => startTwoStepAction().catch(() => failed),
       confirmTwoStep: (id, code) => confirmTwoStepAction(id, code).catch(() => failed),
       disableTwoStep: (code) => disableTwoStepAction(code).catch(() => failed),
-      linkTelegram: () => startTelegramAction('link'),
+      startTelegramLink: (phone) => startTelegramLoginAction('link', phone).catch(() => failed),
+      verifyTelegramCode: (code) => verifyTelegramCodeAction(code).catch(() => failed),
       unlinkTelegram: () => unlinkTelegramAction().catch(() => failed),
       testTelegram: () => testTelegramAction().catch(() => failed),
       exportUrl: '/api/account/export',

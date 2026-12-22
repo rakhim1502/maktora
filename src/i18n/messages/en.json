@@ -544,7 +544,7 @@
         "neverRead": "We never read or sell your letters. There are no ads.",
         "recipients": "Recipients are never asked for an account or for personal details.",
         "noTracking": "We never record a recipient’s location or device. You only see whether your letter was opened, and when.",
-        "telegram": "If you sign in with Telegram, we keep only your Telegram ID and name: no username, photo or phone number. The bot writes to you only about your own letters.",
+        "telegram": "When you sign in with Telegram, your phone number is used only to confirm your Telegram account and is not stored. Your account keeps only your Telegram ID and name; the bot writes to you only about your own letters.",
         "control": "You can close or delete a letter at any time; a closed or deleted letter cannot be opened again."
       },
       "pendingTitle": "Full privacy policy",
@@ -620,7 +620,43 @@
     "resetSubmitting": "Saving…",
     "resetExpiredTitle": "This link has expired.",
     "resetExpiredBody": "Password-reset links work once, for a short time. Request a new one.",
-    "resetExpiredCta": "Request a new link"
+    "resetExpiredCta": "Request a new link",
+    "telegram": {
+      "metaTitle": "Continue with Telegram",
+      "title": "Continue with Telegram",
+      "lead": "Enter your phone number. The Maktora bot will confirm it and send you a sign-in code.",
+      "linkLead": "Enter the phone number of your Telegram account. The bot will confirm it and send you a code.",
+      "phoneLabel": "Phone number",
+      "phoneHint": "The number on your Telegram account",
+      "phonePlaceholder": "+998 90 123 45 67",
+      "continue": "Continue",
+      "continuing": "Preparing…",
+      "confirmTitle": "Confirm your number in the bot",
+      "phoneShown": "Number: {phone}",
+      "stepOpen": "Open the Maktora bot and press “Start”.",
+      "openBot": "Open the bot",
+      "stepShare": "When the bot asks, press “Share my number”.",
+      "stepCode": "Enter the 6-digit code the bot sends you here.",
+      "codeLabel": "Code",
+      "signIn": "Sign in",
+      "link": "Link",
+      "verifying": "Checking…",
+      "changePhone": "Change the number",
+      "cancel": "Cancel",
+      "otherWays": "Sign in another way",
+      "errors": {
+        "invalidPhone": "Enter the full number, for example +998 90 123 45 67.",
+        "invalidCode": "That code is not right. Enter the 6-digit code from the bot.",
+        "notConfirmed": "Confirm your number in the bot first: the code comes after that.",
+        "expired": "Time ran out. Please enter your number again.",
+        "tooManyAttempts": "Too many wrong tries. Please enter your number again.",
+        "taken": "This Telegram account is already linked to another Maktora account.",
+        "rateLimited": "Too many tries. Please wait a little and try again.",
+        "sessionExpired": "Your session has ended. Please sign in again.",
+        "unavailable": "Telegram sign-in is not working right now. Try again shortly, or sign in with email.",
+        "generic": "Something went wrong. Please try again."
+      }
+    }
   },
   "validation": {
     "emailRequired": "Enter the email you write from.",
@@ -2047,9 +2083,7 @@
         "testSent": "The bot sent you a message. Have a look in Telegram.",
         "testMessage": "Maktora notifications will come here: when your letter is opened, when someone replies, and reminders before an opening.",
         "result": {
-          "linked": "Telegram is linked.",
-          "taken": "This Telegram is linked to another Maktora account.",
-          "failed": "Telegram was not linked. Please try again."
+          "linked": "Telegram is linked."
         }
       },
       "notifications": {
@@ -2167,5 +2201,18 @@
       "emailTaken": "Another account uses this email.",
       "generic": "Could not save. Please try again."
     }
+  },
+  "telegramBot": {
+    "welcome": "Hello! This is the Maktora bot. To sign in, press “Continue with Telegram” on {site}. News about your letters will come here too.",
+    "askContact": "To sign in to Maktora, confirm your phone number: press “Share my number” below.",
+    "shareButton": "Share my number",
+    "expired": "This link has expired or was already used. Press “Continue with Telegram” on the site again.",
+    "notOwn": "Please share your own number with the “Share my number” button below.",
+    "noRequest": "No sign-in request was found, or it has expired. Please start again on the site.",
+    "mismatch": "This number does not match the one entered on the site. Check the number on the site and try again.",
+    "tooMany": "Too many codes were requested for this sign-in. Please start again on the site.",
+    "codeIntro": "Your Maktora code:",
+    "codeBody": "Enter it on the site; it is valid for 5 minutes. Never share it: Maktora will never ask you for it.",
+    "unavailable": "Signing in is not possible right now. Please try again shortly."
   }
 }

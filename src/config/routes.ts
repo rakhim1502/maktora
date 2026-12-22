@@ -13,6 +13,7 @@ export const routes = {
   /** The FAQ's closing "Hali ham savolingiz bormi?" section. */
   contact: '/faq#contact',
   login: '/login',
+  loginTelegram: '/login/telegram',
   register: '/register',
   forgotPassword: '/forgot-password',
   resetPassword: '/reset-password',

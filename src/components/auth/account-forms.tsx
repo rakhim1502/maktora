@@ -5,6 +5,7 @@ import { useTranslations } from 'next-intl';
 import { useState } from 'react';
 import { useForm, type FieldValues, type Path, type UseFormSetError } from 'react-hook-form';
 import { Button } from '@/components/ui/button';
+import { ButtonLink } from '@/components/ui/button-link';
 import { TextField } from '@/components/ui/field';
 import { InlineMessage } from '@/components/ui/inline-message';
 import { PasswordField } from '@/components/ui/password-field';
@@ -31,7 +32,6 @@ import {
   type AuthActionResult,
 } from '@/features/auth/server/actions';
 import type { OAuthProvider } from '@/lib/env';
-import { startTelegramAction } from '@/features/auth/server/telegram-actions';
 import { Link } from '@/i18n/navigation';
 
 /**
@@ -327,7 +327,7 @@ export function OAuthButtons({
 }) {
   const t = useTranslations('auth');
   const [notice, setNotice] = useState<Notice | null>(null);
-  const [pending, setPending] = useState<OAuthProvider | 'telegram' | null>(null);
+  const [pending, setPending] = useState<OAuthProvider | null>(null);
   if (providers.length === 0 && !telegram) return null;
 
   const start = async (provider: OAuthProvider) => {
@@ -339,27 +339,11 @@ export function OAuthButtons({
     setNotice(applyResult(result, () => undefined));
   };
 
-  const startTelegram = async () => {
-    setPending('telegram');
-    setNotice(null);
-    // On success the browser leaves for Telegram and this never returns.
-    const result = await startTelegramAction('signIn', next).catch(() => null);
-    setPending(null);
-    if (result && result.ok) return;
-    const code = result?.code === 'rateLimited' ? 'rateLimited' : 'unavailable';
-    setNotice(applyResult({ status: 'error', code }, () => undefined));
-  };
-
-  const options: { key: OAuthProvider | 'telegram'; label: string; run: () => void }[] = [
-    ...(telegram
-      ? [{ key: 'telegram' as const, label: t('continueWithTelegram'), run: startTelegram }]
-      : []),
-    ...providers.map((provider) => ({
-      key: provider,
-      label: provider === 'google' ? t('continueWithGoogle') : t('continueWithApple'),
-      run: () => void start(provider),
-    })),
-  ];
+  const options = providers.map((provider) => ({
+    key: provider,
+    label: provider === 'google' ? t('continueWithGoogle') : t('continueWithApple'),
+    run: () => void start(provider),
+  }));
 
   return (
     <div className="flex flex-col gap-5">
@@ -369,6 +353,17 @@ export function OAuthButtons({
         <span aria-hidden className="h-px flex-1 bg-ink/16" />
       </div>
       <div className="grid grid-cols-[repeat(auto-fit,minmax(min(200px,100%),1fr))] gap-3">
+        {telegram ? (
+          // Its own page: phone number, then the bot, then the code.
+          <ButtonLink
+            href={next ? { pathname: routes.loginTelegram, query: { next } } : routes.loginTelegram}
+            variant="secondary"
+            size="lg"
+            className="min-h-[52px] tracking-normal"
+          >
+            {t('continueWithTelegram')}
+          </ButtonLink>
+        ) : null}
         {options.map((option) => (
           <Button
             key={option.key}

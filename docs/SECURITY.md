@@ -56,19 +56,29 @@ and optional Google or Apple sign-in.
 
 ### Telegram sign-in
 
-"Continue with Telegram" uses Telegram's OpenID Connect (authorization code
-with PKCE), not the old login widget.
+"Telegram orqali kirish": the phone number on the site, a code from the
+Maktora bot, the code on the site.
 
-- **Start** (`startTelegramAction`): a fresh random `state` and PKCE verifier
-  (32 bytes each) go into an HTTP-only, SameSite=Lax cookie scoped to
-  `/api/auth/telegram`, valid 10 minutes, together with the intent (sign in or
-  link), the safe next path and, for linking, the signed-in user's id.
-- **Callback** (`/api/auth/telegram/callback`): the cookie is deleted at once;
-  the `state` must match it (constant-time). The code is exchanged on the
-  server with the client secret and the verifier. The ID token's signature is
-  checked against Telegram's published keys (RS256/ES256), with issuer
-  `https://oauth.telegram.org`, audience = our bot id, expiry and an age of at
-  most 10 minutes. Anything else goes to sign-in with the generic error.
+- **Step 1** (`startTelegramLoginAction`): the number is normalised to digits
+  and kept only as an HMAC (key derived from `TOKEN_ENCRYPTION_KEY` for this
+  purpose). A request row (`telegram_logins`, server only, 15 minutes) holds
+  that hash, a random t.me start token and the SHA-256 of a 32-byte secret;
+  the secret itself goes to the browser in an HTTP-only, SameSite=Lax cookie.
+  Rate limits: per address and per number.
+- **The bot** (`/api/telegram/webhook`): only calls with Telegram's secret
+  header (derived from the bot token, constant-time comparison) are read; only
+  private chats with people are answered. `/start <token>` binds the request to
+  that Telegram user; a link already opened by someone else is refused. The
+  person shares their contact through Telegram's own button: it must be their
+  own (`contact.user_id` = sender) and its number must match the hash. Then the
+  bot sends a 6-digit code (5 minutes; at most 3 per request), stored only as
+  SHA-256 bound to the request.
+- **Step 2** (`verifyTelegramCodeAction`): the code works only with the
+  cookie's secret (so only in the browser that typed the number), only once,
+  and only within 5 tries per request (each counted before comparing) and a
+  per-address limit.
+- The webhook registers itself on the first sign-in (`setWebhook` with the
+  secret), only for an https address.
 - **The session:** the account is found by its Telegram id
   (`telegram_accounts`, unique) or created with a placeholder address
   `tg-<id>@telegram.maktora.invalid` (the reserved `.invalid` domain, so it
@@ -77,9 +87,9 @@ with PKCE), not the old login widget.
   session cookie. No email is sent; the token never leaves the server. Two-step
   sign-in still applies: an account with an authenticator goes on to
   `/login/verify`.
-- **Linking** happens only when the user signed in at the callback is the one
-  who started it, and never takes a Telegram id that belongs to another
-  account.
+- **Linking** (Settings → Account, the same two steps) happens only when the
+  user signed in at step 2 is the one who started it, and never takes a
+  Telegram id that belongs to another account.
 - **Unlinking** is refused while the account has no real email, so it can
   always be signed into.
 - **Adding an email** to a Telegram account: Supabase's own email change would
@@ -87,8 +97,9 @@ with PKCE), not the old login widget.
   signed with HMAC (key derived from `TOKEN_ENCRYPTION_KEY` for this purpose
   only), valid 24 hours. It sets the address, confirmed, only if the account
   still has its placeholder.
-- **What is stored:** the Telegram id and name. No username, photo or phone.
-  The email hook skips placeholder addresses.
+- **What is stored:** the Telegram id and name. The phone number is compared
+  as a keyed hash and deleted with the request; no username or photo. The
+  email hook skips placeholder addresses.
 - **The bot** writes only to people who linked Telegram, only about their own
   letters (or a test they ask for). If Telegram says the bot is blocked, it
   stops trying until the person signs in with Telegram or sends a test again,

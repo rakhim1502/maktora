@@ -89,4 +89,8 @@ test.describe('Send Email Hook endpoint', () => {
 test('social sign-in buttons stay hidden until a provider is configured', async ({ page }) => {
   await page.goto('/login');
   await expect(page.getByRole('button', { name: /Google|Apple/ })).toHaveCount(0);
+  await expect(page.getByRole('link', { name: /Telegram/ })).toHaveCount(0);
+  // Without the bot, the Telegram page sends people back to sign-in.
+  await page.goto('/login/telegram');
+  await expect(page).toHaveURL(/\/login$/);
 });

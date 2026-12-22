@@ -163,9 +163,8 @@ export function AccountSettingsView({
   settings: AccountSettings;
   plan: Pick<Entitlements, 'label' | 'source' | 'unusedCredits'>;
   planRenewsOn: string | null;
-  /** Results of returning from Telegram or from an email link. */
+  /** The result of following an email link. */
   notices?: {
-    telegram?: 'linked' | 'taken' | 'failed' | null;
     email?: 'added' | 'taken' | 'expired' | null;
   };
 }) {
@@ -362,7 +361,6 @@ export function AccountSettingsView({
             onChannel={(channel) =>
               void save({ notifyChannel: channel }, { notifyChannel: channel })
             }
-            initialNotice={notices.telegram ?? null}
           />
         </SettingsSection>
       ) : null}

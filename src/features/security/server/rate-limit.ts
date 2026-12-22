@@ -102,9 +102,23 @@ export const RATE_LIMITS = {
     windowSeconds: 600,
     whenUnavailable: 'deny',
   },
-  // Telegram: each return from Telegram makes a token request and may create
-  // an account; test messages go through the bot.
+  // Telegram sign-in: requests per address (each one opens a chat with the
+  // bot); test messages go through the bot.
   telegramPerIp: { name: 'telegram:ip', limit: 20, windowSeconds: 600, whenUnavailable: 'allow' },
+  // One phone number: 5 sign-in requests an hour.
+  telegramPerPhone: {
+    name: 'telegram:phone',
+    limit: 5,
+    windowSeconds: 3600,
+    whenUnavailable: 'allow',
+  },
+  // Codes typed, per address (each request also stops after 5 wrong codes).
+  telegramCodePerIp: {
+    name: 'telegram-code:ip',
+    limit: 30,
+    windowSeconds: 600,
+    whenUnavailable: 'deny',
+  },
   telegramTestPerUser: {
     name: 'telegram-test:user',
     limit: 5,

@@ -243,12 +243,12 @@ Status of each phase in the approved plan ([PHASE-0-AUDIT.md](PHASE-0-AUDIT.md))
 
 ## Telegram sign-in and bot notifications (2026-12-22)
 
-- "Telegram orqali davom etish" on sign-in and registration (Telegram's OpenID Connect with PKCE; ID token checked on the server). New accounts need no email.
+- "Telegram orqali davom etish" on sign-in and registration opens `/login/telegram`: the phone number, then the Maktora bot (the person shares their own contact; the number must match) sends a 6-digit code, then the code on the site signs in or makes the account. No email needed. This replaced a first version built on Telegram's OpenID Connect, at the owner's request.
 - Notifications (sealed, opened, reply, reveal, reminder) go through the Maktora bot to Telegram accounts, by email to others; the channel can be chosen in Settings → Account. A blocked bot falls back to email.
-- Settings → Account: link and unlink Telegram, choose the channel, open the bot, send a test; Telegram accounts can add an email through a signed link.
-- Privacy page: the Telegram ID and name are the only things stored.
-- Migration `20261223100000_telegram.sql`. Tests: `tests/unit/telegram.test.ts`, `tests/integration/telegram-{flow,settings,database}.test.ts`.
-- Not yet tried against Telegram itself: it needs a bot registered for an https address (the test site).
+- Settings → Account: link Telegram (the same phone-and-code steps) and unlink it, choose the channel, open the bot, send a test; Telegram accounts can add an email through a signed link.
+- The bot's webhook is set automatically on the first sign-in. Only `TELEGRAM_BOT_TOKEN` and `TELEGRAM_BOT_USERNAME` are needed.
+- Privacy page: the phone number is only compared, never stored; the Telegram ID and name are kept.
+- Migrations `20261223100000_telegram.sql`, `20261224100000_telegram_phone_login.sql`. Tests: `tests/unit/telegram.test.ts`, `tests/integration/telegram-{flow,settings,database}.test.ts`.
 
 ## Known issues and gaps
 

@@ -33,7 +33,6 @@ export default async function AccountPage({
 }) {
   const locale = await resolveLocaleParam(params);
   const query = await searchParams;
-  const telegramNotice = pick(query.telegram, ['linked', 'taken', 'failed'] as const);
   const emailNotice = pick(query.email, ['added', 'taken', 'expired'] as const);
   const user = await requireUser(locale, getPathname({ href: dashboardRoutes.account, locale }));
   const [settings, entitlements] = await Promise.all([
@@ -56,7 +55,7 @@ export default async function AccountPage({
             unusedCredits: entitlements.unusedCredits,
           }}
           planRenewsOn={null}
-          notices={{ telegram: telegramNotice, email: emailNotice }}
+          notices={{ email: emailNotice }}
         />
       </LiveSettingsServices>
     </DeskPage>

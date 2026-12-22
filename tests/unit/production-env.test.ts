@@ -129,45 +129,47 @@ describe('production settings check', () => {
 
   describe('Telegram', () => {
     const telegram = {
-      TELEGRAM_CLIENT_ID: '7123456789',
-      TELEGRAM_CLIENT_SECRET: 'client-secret-from-botfather',
       TELEGRAM_BOT_TOKEN: '7123456789:AAH-throwaway_token_value_1234',
       TELEGRAM_BOT_USERNAME: 'maktora_bot',
     };
 
     it('is optional, and passes when complete', () => {
-      expect(checkProductionEnv({ ...complete(), ...telegram })).toEqual({
-        errors: [],
-        warnings: [],
-      });
+      expect(checkProductionEnv(complete()).errors).toEqual([]);
+      const { errors, warnings } = checkProductionEnv({ ...complete(), ...telegram });
+      expect(errors).toEqual([]);
+      expect(warnings.join(' ')).not.toContain('TELEGRAM');
     });
 
-    it('needs both client values, and the id in digits', () => {
-      const { errors } = checkProductionEnv({ ...complete(), TELEGRAM_CLIENT_ID: '7123456789' });
-      expect(errors.join(' ')).toContain('TELEGRAM_CLIENT_SECRET');
-      const named = checkProductionEnv({ ...complete(), ...telegram, TELEGRAM_CLIENT_ID: '@bot' });
-      expect(named.errors.join(' ')).toContain('digits');
-    });
-
-    it('catches a token from another bot or of the wrong shape', () => {
-      const other = checkProductionEnv({
+    it('needs the token and the username together', () => {
+      const token = checkProductionEnv({
         ...complete(),
-        ...telegram,
-        TELEGRAM_BOT_TOKEN: '999:AAH-throwaway_token_value_1234',
+        TELEGRAM_BOT_TOKEN: telegram.TELEGRAM_BOT_TOKEN,
       });
-      expect(other.errors.join(' ')).toContain('different bots');
+      expect(token.errors.join(' ')).toContain('TELEGRAM_BOT_USERNAME');
+      const user = checkProductionEnv({ ...complete(), TELEGRAM_BOT_USERNAME: 'maktora_bot' });
+      expect(user.errors.join(' ')).toContain('TELEGRAM_BOT_TOKEN');
+    });
+
+    it('checks the shape of both', () => {
       const shape = checkProductionEnv({ ...complete(), ...telegram, TELEGRAM_BOT_TOKEN: 'nope' });
       expect(shape.errors.join(' ')).toContain('TELEGRAM_BOT_TOKEN');
+      const name = checkProductionEnv({ ...complete(), ...telegram, TELEGRAM_BOT_USERNAME: 'a b' });
+      expect(name.errors.join(' ')).toContain('TELEGRAM_BOT_USERNAME');
+      expect(
+        checkProductionEnv({ ...complete(), ...telegram, TELEGRAM_BOT_USERNAME: '@maktora_bot' })
+          .errors,
+      ).toEqual([]);
     });
 
-    it('warns when sign-in has no bot for notifications', () => {
+    it('says the old OpenID values can go', () => {
       const { errors, warnings } = checkProductionEnv({
         ...complete(),
-        TELEGRAM_CLIENT_ID: telegram.TELEGRAM_CLIENT_ID,
-        TELEGRAM_CLIENT_SECRET: telegram.TELEGRAM_CLIENT_SECRET,
+        ...telegram,
+        TELEGRAM_CLIENT_ID: '7123456789',
+        TELEGRAM_CLIENT_SECRET: 'x',
       });
       expect(errors).toEqual([]);
-      expect(warnings.join(' ')).toContain('TELEGRAM_BOT_TOKEN');
+      expect(warnings.join(' ')).toContain('no longer used');
     });
 
     it('refuses the bot token under a public name', () => {

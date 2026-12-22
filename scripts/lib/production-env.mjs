@@ -131,33 +131,26 @@ export function checkProductionEnv(env) {
     );
   }
 
-  // Telegram (optional): sign-in needs both client values; notifications the bot token.
-  const tgId = get('TELEGRAM_CLIENT_ID');
-  const tgSecret = get('TELEGRAM_CLIENT_SECRET');
+  // Telegram (optional): the bot signs people in (phone + code) and notifies them.
   const tgToken = get('TELEGRAM_BOT_TOKEN');
-  if (tgId || tgSecret) {
-    if (!tgId || !tgSecret) {
+  const tgUser = get('TELEGRAM_BOT_USERNAME');
+  if (tgToken || tgUser) {
+    if (!tgToken || !tgUser) {
       errors.push(
-        'TELEGRAM_CLIENT_ID and TELEGRAM_CLIENT_SECRET go together (BotFather → Login Widget).',
+        'TELEGRAM_BOT_TOKEN and TELEGRAM_BOT_USERNAME go together (both from @BotFather).',
       );
-    } else if (!/^\d{1,20}$/u.test(tgId)) {
-      errors.push('TELEGRAM_CLIENT_ID must be the bot id (digits only).');
     }
-    if (!tgToken) {
-      warnings.push(
-        'TELEGRAM_BOT_TOKEN is not set: people who sign in with Telegram get no notifications.',
-      );
+    if (tgToken && !/^\d+:[\w-]{20,}$/u.test(tgToken)) {
+      errors.push('TELEGRAM_BOT_TOKEN does not look like a bot token (123456:ABC…).');
+    }
+    if (tgUser && !/^@?\w{5,32}$/u.test(tgUser)) {
+      errors.push('TELEGRAM_BOT_USERNAME must be the bot username, e.g. maktora_bot.');
     }
   }
-  if (tgToken) {
-    if (!/^\d+:[\w-]{20,}$/u.test(tgToken)) {
-      errors.push('TELEGRAM_BOT_TOKEN does not look like a bot token (123456:ABC…).');
-    } else if (tgId && tgToken.split(':')[0] !== tgId) {
-      errors.push('TELEGRAM_BOT_TOKEN and TELEGRAM_CLIENT_ID belong to different bots.');
-    }
-    if (!get('TELEGRAM_BOT_USERNAME')) {
-      warnings.push('TELEGRAM_BOT_USERNAME is not set: the settings cannot link to the bot.');
-    }
+  if (get('TELEGRAM_CLIENT_ID') || get('TELEGRAM_CLIENT_SECRET')) {
+    warnings.push(
+      'TELEGRAM_CLIENT_ID / TELEGRAM_CLIENT_SECRET are no longer used (sign-in goes through the bot); they can be removed.',
+    );
   }
 
   // Development switches

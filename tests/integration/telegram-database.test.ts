@@ -143,3 +143,69 @@ describe('send log', () => {
     ).rejects.toThrow(/check constraint/);
   });
 });
+
+describe('telegram sign-in requests', () => {
+  const hash = (c: string) => c.repeat(64);
+  const insert = (over: Record<string, string | null> = {}) => {
+    const row = {
+      browser_hash: hash('a'),
+      start_token: 'AbCdEfGhIjKlMnOpQrStUvWx',
+      phone_hash: hash('b'),
+      intent: 'signIn',
+      user_id: null as string | null,
+      ...over,
+    };
+    return query(
+      db,
+      service,
+      `insert into public.telegram_logins (browser_hash, start_token, phone_hash, intent, user_id)
+       values ($1, $2, $3, $4, $5) returning expires_at > now() + interval '14 minutes' as fresh,
+       expires_at <= now() + interval '15 minutes' as short`,
+      [row.browser_hash, row.start_token, row.phone_hash, row.intent, row.user_id],
+    );
+  };
+
+  it('the server keeps a request for fifteen minutes, with hashes only', async () => {
+    expect(await insert()).toEqual([{ fresh: true, short: true }]);
+  });
+
+  it('a start token is unique and safe for a t.me link', async () => {
+    await expect(insert()).rejects.toThrow(/duplicate key/);
+    await expect(insert({ start_token: 'has spaces and is long enough' })).rejects.toThrow(
+      /check constraint/,
+    );
+  });
+
+  it('linking names the account that asked; signing in names none', async () => {
+    await expect(insert({ start_token: 'link-without-user-123', intent: 'link' })).rejects.toThrow(
+      /check constraint/,
+    );
+    await expect(insert({ start_token: 'signin-with-user-1234', user_id: alice })).rejects.toThrow(
+      /check constraint/,
+    );
+    expect(
+      await insert({ start_token: 'link-with-user-123456', intent: 'link', user_id: bob }),
+    ).toHaveLength(1);
+  });
+
+  it('signed-in users and visitors cannot read or write it', async () => {
+    for (const role of [user(alice), anon]) {
+      await expect(query(db, role, 'select * from public.telegram_logins')).rejects.toThrow(
+        /permission denied/,
+      );
+      await expect(
+        query(db, role, `update public.telegram_logins set attempts = 0`),
+      ).rejects.toThrow(/permission denied/);
+    }
+  });
+
+  it('goes with the account that asked to link', async () => {
+    await db.query('delete from auth.users where id = $1', [bob]);
+    const rows = await query(
+      db,
+      service,
+      `select 1 from public.telegram_logins where start_token = 'link-with-user-123456'`,
+    );
+    expect(rows).toEqual([]);
+  });
+});

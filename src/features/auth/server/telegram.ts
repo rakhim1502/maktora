@@ -3,9 +3,8 @@ import 'server-only';
 import type { SupabaseClient } from '@supabase/supabase-js';
 import type { Locale } from '@/i18n/routing';
 import type { createAdminClient } from '@/lib/supabase/admin';
-import type { TelegramIdentity } from '@/lib/telegram/oidc';
 import type { Database } from '@/types/database';
-import { telegramPlaceholderEmail } from '../telegram-identity';
+import { telegramPlaceholderEmail, type TelegramIdentity } from '../telegram-identity';
 
 /**
  * Telegram accounts on Supabase Auth.
@@ -32,7 +31,7 @@ export async function findOrCreateTelegramUser(
   const existing = await findByTelegramId(admin, identity.telegramId);
   if (existing === undefined) return null;
   if (existing) {
-    // They just signed in through Telegram, which asked to let the bot write.
+    // They just talked to the bot, so it may write to them again.
     await admin
       .from('telegram_accounts')
       .update({ display_name: identity.name, messages_allowed: true })
@@ -136,42 +135,4 @@ export async function openSession(admin: Admin, server: Server, userId: string):
   if (link.error || !tokenHash) return false;
   const { error } = await server.auth.verifyOtp({ token_hash: tokenHash, type: 'magiclink' });
   return !error;
-}
-
-// ── The round trip through Telegram ─────────────────────────────────────────
-
-/** Kept in an httpOnly cookie between leaving for Telegram and coming back. */
-export interface TelegramFlow {
-  state: string;
-  verifier: string;
-  intent: 'signIn' | 'link';
-  /** For `link`: the account that started it; the callback must be the same. */
-  userId: string | null;
-  next: string;
-  locale: Locale;
-}
-
-export const TELEGRAM_FLOW_COOKIE = 'mk_tg';
-export const TELEGRAM_FLOW_SECONDS = 10 * 60;
-export const TELEGRAM_FLOW_PATH = '/api/auth/telegram';
-
-export function encodeFlow(flow: TelegramFlow): string {
-  return Buffer.from(JSON.stringify(flow)).toString('base64url');
-}
-
-export function decodeFlow(value: string | undefined): TelegramFlow | null {
-  if (!value || value.length > 2048) return null;
-  try {
-    const flow = JSON.parse(Buffer.from(value, 'base64url').toString('utf8')) as TelegramFlow;
-    const ok =
-      typeof flow.state === 'string' &&
-      typeof flow.verifier === 'string' &&
-      (flow.intent === 'signIn' || flow.intent === 'link') &&
-      (flow.userId === null || typeof flow.userId === 'string') &&
-      typeof flow.next === 'string' &&
-      (flow.locale === 'uz' || flow.locale === 'en');
-    return ok ? flow : null;
-  } catch {
-    return null;
-  }
 }

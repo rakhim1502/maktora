@@ -3,6 +3,7 @@
 import { useTranslations } from 'next-intl';
 import { useId, useState } from 'react';
 import { Button } from '@/components/ui/button';
+import { TelegramPhoneFlow } from '@/components/auth/telegram-phone-flow';
 import { InlineMessage } from '@/components/ui/inline-message';
 import type { NotifyChannel, TelegramSettings } from '@/features/profiles/settings';
 import { cn } from '@/lib/utils/cn';
@@ -20,29 +21,20 @@ export function TelegramControls({
   hasEmail,
   channel,
   onChannel,
-  initialNotice,
 }: {
   telegram: TelegramSettings;
   /** The account has a real email (needed to unlink, and to choose email). */
   hasEmail: boolean;
   channel: NotifyChannel;
   onChannel: (channel: NotifyChannel) => void;
-  /** The result of returning from Telegram (?telegram=linked|taken|failed). */
-  initialNotice: 'linked' | 'taken' | 'failed' | null;
 }) {
   const t = useTranslations('settings.account.telegram');
   const tErrors = useTranslations('settings.errors');
   const services = useSettingsServices();
   const ids = useId();
-  const [pending, setPending] = useState<'link' | 'unlink' | 'test' | null>(null);
-  const [notice, setNotice] = useState<Notice | null>(
-    initialNotice
-      ? {
-          tone: initialNotice === 'linked' ? 'success' : 'error',
-          text: t(`result.${initialNotice}`),
-        }
-      : null,
-  );
+  const [pending, setPending] = useState<'unlink' | 'test' | null>(null);
+  const [linking, setLinking] = useState(false);
+  const [notice, setNotice] = useState<Notice | null>(null);
   const [blocked, setBlocked] = useState(!telegram.messagesAllowed);
 
   const errorText = (code: string) =>
@@ -51,15 +43,6 @@ export function TelegramControls({
       : code === 'rateLimited' || code === 'sessionExpired' || code === 'unavailable'
         ? tErrors(code)
         : tErrors('generic');
-
-  const link = async () => {
-    setPending('link');
-    setNotice(null);
-    // On success the browser leaves for Telegram and this never returns.
-    const result = await services.linkTelegram().catch(() => null);
-    setPending(null);
-    if (!result || !result.ok) setNotice({ tone: 'error', text: errorText(result?.code ?? '') });
-  };
 
   const unlink = async () => {
     setPending('unlink');
@@ -92,16 +75,31 @@ export function TelegramControls({
       {!telegram.linked ? (
         <div className="flex flex-col gap-3">
           <p className="m-0 max-w-[52ch] text-[15px] leading-[1.55]">{t('notLinked')}</p>
-          <Button
-            variant="secondary"
-            size="sm"
-            className="self-start"
-            loading={pending === 'link'}
-            disabled={pending !== null}
-            onClick={() => void link()}
-          >
-            {t('link')}
-          </Button>
+          {linking ? (
+            <TelegramPhoneFlow
+              intent="link"
+              start={(phone) => services.startTelegramLink(phone)}
+              verify={(code) => services.verifyTelegramCode(code)}
+              onDone={() => {
+                setLinking(false);
+                setNotice({ tone: 'success', text: t('result.linked') });
+                services.refresh();
+              }}
+              onCancel={() => setLinking(false)}
+            />
+          ) : (
+            <Button
+              variant="secondary"
+              size="sm"
+              className="self-start"
+              onClick={() => {
+                setNotice(null);
+                setLinking(true);
+              }}
+            >
+              {t('link')}
+            </Button>
+          )}
         </div>
       ) : (
         <>

@@ -10,6 +10,7 @@ import { MEDIA_BUCKET } from '@/features/letters/server/queries';
  * letters". Opened letters whose first opening is older than the sender's
  * chosen period are deleted with everything in them (pages, files, replies,
  * views); their links then show "not found". "Never" keeps them.
+ * It also clears finished or expired Telegram sign-in requests.
  * Called by the platform's cron with `Authorization: Bearer <CRON_SECRET>`.
  */
 
@@ -76,6 +77,10 @@ export async function GET(request: NextRequest) {
       }
     }
   }
+
+  // Telegram sign-in requests live 15 minutes; nothing in them is kept after.
+  const logins = await admin.from('telegram_logins').delete().lt('expires_at', now.toISOString());
+  if (logins.error) console.error('[housekeeping] telegram sign-in requests not cleared');
 
   return NextResponse.json({ deleted, failed });
 }

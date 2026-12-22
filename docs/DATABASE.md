@@ -237,10 +237,26 @@ What this means in practice:
 - `retired_links` and the `letters_retire_link` trigger
   (`private.retire_letter_link()`), described above.
 
+### telegram_logins
+
+Pending "Telegram orqali kirish" requests, 15 minutes each: `browser_hash`
+(SHA-256 of the secret in the browser's httpOnly cookie), `start_token` (in
+the t.me link, unique), `phone_hash` (HMAC of the number, never the number),
+`intent` (`signIn` | `link`, with `user_id` only for `link`), `next_path`,
+`locale`, `telegram_id` and `display_name` (once the bot sees the person),
+`code_hash` and `code_expires_at` (the bot's code, 5 minutes), `codes_sent`
+(at most 3), `attempts` (at most 5), `used_at`, `expires_at`. Server only: RLS
+on, no policies, no grants to `anon` or `authenticated`. The daily
+housekeeping job deletes expired rows.
+
 ### Telegram (migration `20261223100000_telegram.sql`)
 
 - `telegram_accounts`, `profiles.notify_channel`, `email_log.channel`,
   described above.
+
+### Telegram sign-in by phone (migration `20261224100000_telegram_phone_login.sql`)
+
+- `telegram_logins`, described above.
 
 ## Storage
 

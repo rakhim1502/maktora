@@ -156,6 +156,28 @@ test('two-step sign-in is set up with a QR code and a code from the app', async 
   await expect(page.getByText(/Yoqiq — kirishda/u)).toBeVisible();
 });
 
+test('Telegram is linked with the phone number and the code from the bot', async ({ page }) => {
+  await page.goto('/dev/dashboard/account');
+  await page.getByRole('button', { name: 'Telegram’ni ulash' }).click();
+  const phone = page.getByLabel('Telefon raqami');
+  await phone.fill('12');
+  await page.getByRole('button', { name: 'Davom etish' }).click();
+  await expect(page.getByRole('heading', { name: 'Botda raqamingizni tasdiqlang' })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Botni ochish' })).toHaveAttribute(
+    'href',
+    'https://t.me/maktora_bot?start=demo',
+  );
+  const code = page.getByLabel('Kod', { exact: true });
+  await code.fill('000000');
+  await page.getByRole('button', { name: 'Ulash' }).click();
+  await expect(
+    page.getByText('Kod noto‘g‘ri. Bot yuborgan 6 xonali kodni kiriting.'),
+  ).toBeVisible();
+  await code.fill('123456');
+  await page.getByRole('button', { name: 'Ulash' }).click();
+  await expect(page.getByText('Telegram ulandi.')).toBeVisible();
+});
+
 test('the English desk speaks English', async ({ page }) => {
   await page.goto('/en/dev/dashboard/all');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('All letters');

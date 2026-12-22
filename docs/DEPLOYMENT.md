@@ -136,28 +136,28 @@ Finally, open **Advisors → Security Advisor** and confirm it reports no errors
 
 ### Telegram (optional)
 
-"Continue with Telegram" and the bot's notifications need one bot **per site
-address**: a test bot for the `vercel.app` test site and a production bot for
-the domain. For each:
+"Telegram orqali kirish" and the notifications go through one Maktora bot
+**per site address**: a test bot for the `vercel.app` test site and a
+production bot for the domain. For each:
 
 1. In Telegram, open **@BotFather**, send `/newbot`, and choose its name and
    username (e.g. `maktora_bot`; for the test site `maktora_test_bot`).
    BotFather replies with the bot's **token**: it is a password, keep it only
-   in your password manager and Vercel.
-2. In BotFather, open the bot → **Login Widget** (Bot Settings), and add to
-   **Allowed URLs**:
-   - `https://<site>` (the origin), and
-   - `https://<site>/api/auth/telegram/callback`.
+   in your password manager and Vercel. Give the bot the Maktora name and
+   picture: people see them when they sign in.
+2. Add to Vercel (step 6) `TELEGRAM_BOT_TOKEN` and `TELEGRAM_BOT_USERNAME`
+   (without `@`), and redeploy.
 
-   BotFather then shows the **Client ID** (the bot's numeric id) and the
-   **Client Secret**.
+Nothing else to set up: on the first Telegram sign-in the site tells Telegram
+to send the bot's messages to `https://<site>/api/telegram/webhook`, with a
+secret header derived from the token; any other caller is refused. BotFather's
+Login Widget and OpenID Connect settings are not used.
 
-3. Add them to Vercel (step 6): `TELEGRAM_CLIENT_ID`, `TELEGRAM_CLIENT_SECRET`,
-   `TELEGRAM_BOT_TOKEN`, `TELEGRAM_BOT_USERNAME` (without `@`). Redeploy.
-
-`pnpm check:deploy` refuses a client id without its secret, and a bot token
-that belongs to a different bot than the client id. Without the bot token,
-sign-in works but Telegram accounts get no notifications (it warns).
+How sign-in works: the person types their phone number on the site and opens
+the bot from the link shown. The bot asks them to share their contact, checks
+it is their own and that its number matches, and sends a 6-digit code (valid
+5 minutes). The code typed on the site, in the same browser, signs them in or
+makes their account. The number is compared as a keyed hash and never stored.
 
 Telegram accounts have no email: Supabase holds a placeholder address
 (`tg-<id>@telegram.maktora.invalid`) that is never written to. People can add
@@ -204,21 +204,21 @@ does:
 3. **Settings → General → Node.js Version:** 22.x or newer.
 4. **Settings → Environment Variables**, scope **Production**:
 
-   | Variable                        | Value                                                            |
-   | ------------------------------- | ---------------------------------------------------------------- |
-   | `NEXT_PUBLIC_APP_URL`           | `https://<your-domain>` (no trailing slash)                      |
-   | `NEXT_PUBLIC_SUPABASE_URL`      | the production Project URL                                       |
-   | `NEXT_PUBLIC_SUPABASE_ANON_KEY` | the production anon / publishable key                            |
-   | `SUPABASE_SERVICE_ROLE_KEY`     | the production service_role key (mark **Sensitive**)             |
-   | `TOKEN_ENCRYPTION_KEY`          | from step 5 (Sensitive)                                          |
-   | `UNLOCK_COOKIE_SECRET`          | from step 5 (Sensitive)                                          |
-   | `CRON_SECRET`                   | from step 5 (Sensitive)                                          |
-   | `RESEND_API_KEY`                | from step 4 (Sensitive)                                          |
-   | `EMAIL_FROM`                    | from step 4                                                      |
-   | `SEND_EMAIL_HOOK_SECRET`        | from step 3, once the hook exists (Sensitive)                    |
-   | `CONTACT_EMAIL`                 | the atelier's inbox                                              |
-   | `TELEGRAM_*` (four)             | optional, from "Telegram" in step 3 (the production bot)         |
-   | `ENABLE_EXPERIMENTAL_COREPACK`  | `1` (so Vercel installs with the pnpm version in `package.json`) |
+   | Variable                          | Value                                                            |
+   | --------------------------------- | ---------------------------------------------------------------- |
+   | `NEXT_PUBLIC_APP_URL`             | `https://<your-domain>` (no trailing slash)                      |
+   | `NEXT_PUBLIC_SUPABASE_URL`        | the production Project URL                                       |
+   | `NEXT_PUBLIC_SUPABASE_ANON_KEY`   | the production anon / publishable key                            |
+   | `SUPABASE_SERVICE_ROLE_KEY`       | the production service_role key (mark **Sensitive**)             |
+   | `TOKEN_ENCRYPTION_KEY`            | from step 5 (Sensitive)                                          |
+   | `UNLOCK_COOKIE_SECRET`            | from step 5 (Sensitive)                                          |
+   | `CRON_SECRET`                     | from step 5 (Sensitive)                                          |
+   | `RESEND_API_KEY`                  | from step 4 (Sensitive)                                          |
+   | `EMAIL_FROM`                      | from step 4                                                      |
+   | `SEND_EMAIL_HOOK_SECRET`          | from step 3, once the hook exists (Sensitive)                    |
+   | `CONTACT_EMAIL`                   | the atelier's inbox                                              |
+   | `TELEGRAM_BOT_TOKEN`, `_USERNAME` | optional, from "Telegram" in step 3 (the production bot)         |
+   | `ENABLE_EXPERIMENTAL_COREPACK`    | `1` (so Vercel installs with the pnpm version in `package.json`) |
 
    Do **not** set `ENABLE_DEV_ROUTES`, `MAKTORA_TEST_SITE`,
    `SUPABASE_DB_PASSWORD` or `SUPABASE_PROJECT_REF` in Vercel for the real
@@ -321,8 +321,10 @@ Tick every line before announcing the site.
 - [ ] The sender sees the opening on the desk and receives the emails they
       turned on.
 - [ ] A letter with a password: wrong answer refused, right answer opens.
-- [ ] If Telegram is on: "Continue with Telegram" signs in; the bot writes
-      when a letter is opened; Settings → Account → "Send a test" arrives.
+- [ ] If Telegram is on: "Telegram orqali davom etish" → phone number → the
+      bot asks for the contact and sends a code → the code signs in; the bot
+      writes when a letter is opened; Settings → Account → "Send a test"
+      arrives.
 - [ ] A scheduled letter shows its countdown and opens at its time.
 - [ ] Revoke a link: the old link says "Bu xat endi mavjud emas."
 - [ ] Settings → Privacy: export downloads a file; deleting a test account
@@ -340,19 +342,19 @@ can sign in.
 1. Vercel → **Add New → Project**, import the repository. Before **Deploy**,
    open **Environment Variables** and add (scope: Production):
 
-   | Variable                        | Value                                                    |
-   | ------------------------------- | -------------------------------------------------------- |
-   | `MAKTORA_TEST_SITE`             | `true`                                                   |
-   | `NEXT_PUBLIC_APP_URL`           | `https://<project-name>.vercel.app` (shown after import) |
-   | `NEXT_PUBLIC_SUPABASE_URL`      | from `.env.local` (dev)                                  |
-   | `NEXT_PUBLIC_SUPABASE_ANON_KEY` | from `.env.local` (dev)                                  |
-   | `SUPABASE_SERVICE_ROLE_KEY`     | from `.env.local` (dev), Sensitive                       |
-   | `TOKEN_ENCRYPTION_KEY`          | from `.env.local` (dev), Sensitive                       |
-   | `UNLOCK_COOKIE_SECRET`          | from `.env.local` (dev), Sensitive                       |
-   | `CRON_SECRET`                   | a new random value (step 5), Sensitive                   |
-   | `CONTACT_EMAIL`                 | from `.env.local`                                        |
-   | `TELEGRAM_*` (four)             | optional, the **test** bot (see "Telegram" in step 3)    |
-   | `ENABLE_EXPERIMENTAL_COREPACK`  | `1`                                                      |
+   | Variable                          | Value                                                    |
+   | --------------------------------- | -------------------------------------------------------- |
+   | `MAKTORA_TEST_SITE`               | `true`                                                   |
+   | `NEXT_PUBLIC_APP_URL`             | `https://<project-name>.vercel.app` (shown after import) |
+   | `NEXT_PUBLIC_SUPABASE_URL`        | from `.env.local` (dev)                                  |
+   | `NEXT_PUBLIC_SUPABASE_ANON_KEY`   | from `.env.local` (dev)                                  |
+   | `SUPABASE_SERVICE_ROLE_KEY`       | from `.env.local` (dev), Sensitive                       |
+   | `TOKEN_ENCRYPTION_KEY`            | from `.env.local` (dev), Sensitive                       |
+   | `UNLOCK_COOKIE_SECRET`            | from `.env.local` (dev), Sensitive                       |
+   | `CRON_SECRET`                     | a new random value (step 5), Sensitive                   |
+   | `CONTACT_EMAIL`                   | from `.env.local`                                        |
+   | `TELEGRAM_BOT_TOKEN`, `_USERNAME` | optional, the **test** bot (see "Telegram" in step 3)    |
+   | `ENABLE_EXPERIMENTAL_COREPACK`    | `1`                                                      |
 
 2. Deploy. `pnpm check:deploy` still checks every secret and the address; with
    `MAKTORA_TEST_SITE=true` it allows the missing email and says so.

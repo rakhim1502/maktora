@@ -1,22 +1,15 @@
 // @vitest-environment node
 /**
- * Telegram sign-in and the bot: the ID token is trusted only when Telegram
- * signed it for our bot recently; the PKCE values are fresh and correct; the
- * bot client sends escaped HTML and recognises a blocked bot; placeholder
- * addresses never pass for real ones; the email-add link cannot be forged.
+ * Telegram sign-in and the bot: phone numbers compare as digits with their
+ * country code; codes, cookies and the webhook secret are well formed; the
+ * bot client sends escaped HTML, recognises a blocked bot and sets its own
+ * webhook; placeholder addresses never pass for real ones; the email-add
+ * link cannot be forged.
  */
-import { createHash } from 'node:crypto';
-import { exportJWK, generateKeyPair, SignJWT, createLocalJWKSet, type JWK } from 'jose';
-import { beforeAll, describe, expect, it, vi } from 'vitest';
-import {
-  authorizeUrl,
-  createPkce,
-  exchangeCode,
-  TELEGRAM_ISSUER,
-  verifyIdToken,
-} from '@/lib/telegram/oidc';
+import { describe, expect, it, vi } from 'vitest';
 import {
   createTelegramProvider,
+  ensureWebhook,
   escapeTelegramHtml,
   telegramLetterMessage,
 } from '@/lib/telegram/bot';
@@ -25,7 +18,20 @@ import {
   realEmail,
   telegramPlaceholderEmail,
 } from '@/features/auth/telegram-identity';
-import { decodeFlow, encodeFlow } from '@/features/auth/server/telegram';
+import {
+  botStartUrl,
+  cleanCode,
+  codeHash,
+  decodeLoginCookie,
+  encodeLoginCookie,
+  newCode,
+  newLoginSecrets,
+  normalizePhone,
+  phoneHash,
+  phoneKey,
+  webhookSecret,
+} from '@/features/auth/telegram-login';
+import { telegramName } from '@/features/auth/server/telegram-bot';
 import {
   EMAIL_ADD_TTL_SECONDS,
   emailAddKey,
@@ -33,185 +39,142 @@ import {
   verifyEmailAdd,
 } from '@/features/profiles/email-add-token';
 import { letterMessageParts } from '@/lib/email/letter-emails';
+import { sha256Hex } from '@/lib/security/hash';
 
-const BOT_ID = '7123456789';
-let privateKey: CryptoKey;
-let otherKey: CryptoKey;
-let keys: ReturnType<typeof createLocalJWKSet>;
+const KEY = Buffer.alloc(32, 7).toString('base64');
 
-beforeAll(async () => {
-  const pair = await generateKeyPair('RS256');
-  privateKey = pair.privateKey;
-  otherKey = (await generateKeyPair('RS256')).privateKey;
-  const jwk: JWK = { ...(await exportJWK(pair.publicKey)), kid: 'k1', alg: 'RS256' };
-  keys = createLocalJWKSet({ keys: [jwk] });
-});
-
-function token(
-  claims: Record<string, unknown>,
-  options: { key?: CryptoKey; iss?: string; aud?: string; iat?: number; exp?: number } = {},
-) {
-  const now = Math.floor(Date.now() / 1000);
-  return new SignJWT({ id: 987654321, name: 'Leyla Karimova', ...claims })
-    .setProtectedHeader({ alg: 'RS256', kid: 'k1' })
-    .setIssuer(options.iss ?? TELEGRAM_ISSUER)
-    .setAudience(options.aud ?? BOT_ID)
-    .setSubject('1234123412341234123')
-    .setIssuedAt(options.iat ?? now)
-    .setExpirationTime(options.exp ?? now + 3600)
-    .sign(options.key ?? privateKey);
-}
-
-describe('ID token', () => {
-  it('gives the Telegram id and name from a token Telegram signed for our bot', async () => {
-    expect(await verifyIdToken(await token({}), BOT_ID, keys)).toEqual({
-      telegramId: '987654321',
-      name: 'Leyla Karimova',
-    });
-  });
-
-  it('refuses a token signed with another key', async () => {
-    expect(await verifyIdToken(await token({}, { key: otherKey }), BOT_ID, keys)).toBeNull();
-  });
-
-  it('refuses a token for another bot or from another issuer', async () => {
-    expect(await verifyIdToken(await token({}, { aud: '1111' }), BOT_ID, keys)).toBeNull();
-    expect(
-      await verifyIdToken(await token({}, { iss: 'https://evil.example' }), BOT_ID, keys),
-    ).toBeNull();
-  });
-
-  it('refuses an expired token, or one issued long ago', async () => {
-    const now = Math.floor(Date.now() / 1000);
-    expect(
-      await verifyIdToken(await token({}, { iat: now - 7200, exp: now - 3600 }), BOT_ID, keys),
-    ).toBeNull();
-    expect(
-      await verifyIdToken(await token({}, { iat: now - 3000, exp: now + 600 }), BOT_ID, keys),
-    ).toBeNull();
-  });
-
-  it('refuses a token without a usable Telegram id', async () => {
-    expect(await verifyIdToken(await token({ id: undefined }), BOT_ID, keys)).toBeNull();
-    expect(await verifyIdToken(await token({ id: '12a' }), BOT_ID, keys)).toBeNull();
-    expect(await verifyIdToken(await token({ id: -5 }), BOT_ID, keys)).toBeNull();
-  });
-
-  it('cleans the name and falls back to given and family names', async () => {
-    const odd = await verifyIdToken(
-      await token({ name: '  Amir\u200b \n Karimov\u0007 ' }),
-      BOT_ID,
-      keys,
-    );
-    expect(odd?.name).toBe('Amir Karimov');
-    const parts = await verifyIdToken(
-      await token({ name: undefined, given_name: 'Amir', family_name: 'Karimov' }),
-      BOT_ID,
-      keys,
-    );
-    expect(parts?.name).toBe('Amir Karimov');
-    const none = await verifyIdToken(await token({ name: '' }), BOT_ID, keys);
-    expect(none?.name).toBeNull();
-  });
-
-  it('refuses garbage', async () => {
-    expect(await verifyIdToken('not.a.token', BOT_ID, keys)).toBeNull();
-  });
-});
-
-describe('authorization request', () => {
-  it('makes fresh state and verifier, with the S256 challenge of the verifier', () => {
-    const a = createPkce();
-    const b = createPkce();
-    expect(a.state).not.toBe(b.state);
-    expect(a.verifier).not.toBe(b.verifier);
-    expect(a.verifier).toMatch(/^[\w-]{43}$/u);
-    expect(a.challenge).toBe(createHash('sha256').update(a.verifier).digest('base64url'));
-  });
-
-  it('asks Telegram for the code with PKCE and only the scopes we need', () => {
-    const url = new URL(
-      authorizeUrl({
-        clientId: BOT_ID,
-        redirectUri: 'https://maktora.example/api/auth/telegram/callback',
-        state: 's',
-        challenge: 'c',
-      }),
-    );
-    expect(url.origin + url.pathname).toBe('https://oauth.telegram.org/auth');
-    expect(Object.fromEntries(url.searchParams)).toEqual({
-      client_id: BOT_ID,
-      redirect_uri: 'https://maktora.example/api/auth/telegram/callback',
-      response_type: 'code',
-      scope: 'openid profile telegram:bot_access',
-      state: 's',
-      code_challenge: 'c',
-      code_challenge_method: 'S256',
-    });
-  });
-
-  it('exchanges the code with the secret and verifier, and returns only the ID token', async () => {
-    const fetchImpl = vi.fn(async (_url: unknown, init?: RequestInit) => {
-      void init;
-      return new Response(JSON.stringify({ access_token: 'a', id_token: 'header.body.sig' }), {
-        status: 200,
-      });
-    });
-    const id = await exchangeCode({
-      clientId: BOT_ID,
-      clientSecret: 'shh',
-      code: 'the-code',
-      redirectUri: 'https://maktora.example/cb',
-      verifier: 'v',
-      fetchImpl: fetchImpl as unknown as typeof fetch,
-    });
-    expect(id).toBe('header.body.sig');
-    const [url, init] = fetchImpl.mock.calls[0]!;
-    expect(url).toBe('https://oauth.telegram.org/token');
-    expect((init!.headers as Record<string, string>).authorization).toBe(
-      `Basic ${Buffer.from(`${BOT_ID}:shh`).toString('base64')}`,
-    );
-    expect(Object.fromEntries(new URLSearchParams(String(init!.body)))).toEqual({
-      grant_type: 'authorization_code',
-      code: 'the-code',
-      redirect_uri: 'https://maktora.example/cb',
-      client_id: BOT_ID,
-      code_verifier: 'v',
-    });
-  });
-
-  it('returns nothing when Telegram refuses the code or is unreachable', async () => {
-    const refused = vi.fn(async () => new Response('{"error":"invalid_grant"}', { status: 400 }));
-    const down = vi.fn(async () => {
-      throw new TypeError('fetch failed');
-    });
-    for (const fetchImpl of [refused, down]) {
-      expect(
-        await exchangeCode({
-          clientId: BOT_ID,
-          clientSecret: 's',
-          code: 'c',
-          redirectUri: 'https://x.example/cb',
-          verifier: 'v',
-          fetchImpl: fetchImpl as unknown as typeof fetch,
-        }),
-      ).toBeNull();
+describe('phone numbers', () => {
+  it('reads the usual ways of writing an Uzbek number as the same digits', () => {
+    for (const input of [
+      '+998 90 123 45 67',
+      '998901234567',
+      '90 123-45-67',
+      '(90) 1234567',
+      '00998901234567',
+    ]) {
+      expect(normalizePhone(input)).toBe('998901234567');
     }
   });
 
-  it('keeps the round-trip state only when it is well formed', () => {
-    const flow = {
-      state: 's',
-      verifier: 'v',
-      intent: 'signIn' as const,
-      userId: null,
-      next: '/dashboard',
-      locale: 'uz' as const,
-    };
-    expect(decodeFlow(encodeFlow(flow))).toEqual(flow);
-    expect(decodeFlow(undefined)).toBeNull();
-    expect(decodeFlow('not-json')).toBeNull();
-    expect(decodeFlow(encodeFlow({ ...flow, intent: 'admin' as never }))).toBeNull();
+  it('keeps other countries as written, and refuses what is not a number', () => {
+    expect(normalizePhone('+7 912 345 67 89')).toBe('79123456789');
+    for (const input of [
+      '',
+      '12345',
+      'abc',
+      '+998 90 123 45 67 89 00 11',
+      '0901234567',
+      42,
+      null,
+    ]) {
+      expect(normalizePhone(input)).toBeNull();
+    }
+  });
+
+  it('hashes with a key of its own, so the hash says nothing without it', () => {
+    const key = phoneKey(KEY)!;
+    expect(phoneHash(key, '998901234567')).toMatch(/^[0-9a-f]{64}$/);
+    expect(phoneHash(key, '998901234567')).not.toBe(sha256Hex('998901234567'));
+    expect(phoneHash(phoneKey(Buffer.alloc(32, 8).toString('base64'))!, '998901234567')).not.toBe(
+      phoneHash(key, '998901234567'),
+    );
+    expect(phoneKey(undefined)).toBeNull();
+    expect(phoneKey('short')).toBeNull();
+  });
+});
+
+describe('sign-in request', () => {
+  it('makes fresh, unguessable secrets, storing only a hash of the browser’s', () => {
+    const a = newLoginSecrets();
+    const b = newLoginSecrets();
+    expect(a.secret).not.toBe(b.secret);
+    expect(a.browserHash).toBe(sha256Hex(a.secret));
+    expect(a.startToken).toMatch(/^[A-Za-z0-9_-]{32}$/);
+    expect(botStartUrl('maktora_bot', a.startToken)).toBe(
+      `https://t.me/maktora_bot?start=${a.startToken}`,
+    );
+  });
+
+  it('keeps the cookie only when it is well formed', () => {
+    const { secret } = newLoginSecrets();
+    const id = '11111111-2222-4333-8444-555555555555';
+    expect(decodeLoginCookie(encodeLoginCookie(id, secret))).toEqual({ id, secret });
+    for (const bad of [
+      undefined,
+      '',
+      'x.y',
+      `${id}.short`,
+      `${id}.${secret}.extra`,
+      `not-an-id.${secret}`,
+    ]) {
+      expect(decodeLoginCookie(bad)).toBeNull();
+    }
+  });
+
+  it('makes six-digit codes bound to their request', () => {
+    const codes = new Set(Array.from({ length: 50 }, newCode));
+    for (const code of codes) expect(code).toMatch(/^\d{6}$/);
+    expect(codes.size).toBeGreaterThan(40);
+    expect(codeHash('a', '123456')).not.toBe(codeHash('b', '123456'));
+    expect(cleanCode(' 123 456 ')).toBe('123456');
+    for (const bad of ['12345', '1234567', 'abcdef', 123456, null])
+      expect(cleanCode(bad)).toBeNull();
+  });
+
+  it('derives the webhook secret from the bot token, in the characters Telegram allows', () => {
+    const secret = webhookSecret('7123456789:AAH-throwaway_token_value_1234');
+    expect(secret).toMatch(/^[A-Za-z0-9_-]{43}$/);
+    expect(webhookSecret('7123456789:AAH-another_token_value_12345')).not.toBe(secret);
+  });
+
+  it('takes the person’s name without control characters', () => {
+    expect(telegramName('Leyla', 'Karimova')).toBe('Leyla Karimova');
+    expect(telegramName('Le\u202Eyla\u0000', undefined)).toBe('Leyla');
+    expect(telegramName(undefined, undefined)).toBeNull();
+    expect(telegramName('x'.repeat(300))).toHaveLength(128);
+  });
+});
+
+describe('webhook setup', () => {
+  const TOKEN = '7123456789:AAH-throwaway_token_value_1234';
+  const URL_ = 'https://maktora.example/api/telegram/webhook';
+  const reply = (body: object) => new Response(JSON.stringify(body), { status: 200 });
+
+  it('points the bot at this site with our secret, once', async () => {
+    const fetchImpl = vi.fn(async (url: string | URL | Request, _init?: RequestInit) =>
+      String(url).endsWith('/getWebhookInfo')
+        ? reply({ ok: true, result: { url: '' } })
+        : reply({ ok: true }),
+    );
+    expect(await ensureWebhook(TOKEN, URL_, 'secret', fetchImpl as typeof fetch)).toBe(true);
+    const set = fetchImpl.mock.calls.find(([url]) => String(url).endsWith('/setWebhook'))!;
+    expect(JSON.parse((set[1] as RequestInit).body as string)).toEqual({
+      url: URL_,
+      secret_token: 'secret',
+      allowed_updates: ['message'],
+      max_connections: 10,
+    });
+    // Remembered for this server instance.
+    expect(await ensureWebhook(TOKEN, URL_, 'secret', fetchImpl as typeof fetch)).toBe(true);
+    expect(fetchImpl).toHaveBeenCalledTimes(2);
+  });
+
+  it('leaves a webhook that already points here, refuses http, and retries after a failure', async () => {
+    const already = vi.fn(async () => reply({ ok: true, result: { url: `${URL_}?a` } }));
+    expect(await ensureWebhook(TOKEN, `${URL_}?a`, 's', already as typeof fetch)).toBe(true);
+    expect(already).toHaveBeenCalledTimes(1);
+
+    expect(await ensureWebhook(TOKEN, 'http://localhost:3000/api/telegram/webhook', 's')).toBe(
+      false,
+    );
+
+    const failing = vi.fn(async () => {
+      throw new Error('offline');
+    });
+    expect(await ensureWebhook(TOKEN, `${URL_}?b`, 's', failing as typeof fetch)).toBe(false);
+    await Promise.resolve();
+    expect(await ensureWebhook(TOKEN, `${URL_}?b`, 's', failing as typeof fetch)).toBe(false);
+    expect(failing).toHaveBeenCalledTimes(2);
   });
 });
 

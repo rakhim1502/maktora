@@ -137,25 +137,9 @@ export function getEnabledOAuthProviders(): OAuthProvider[] {
 }
 
 /**
- * "Telegram orqali davom etish": the OpenID Connect client BotFather issues
- * under the bot's Login Widget settings. Server-only (the secret). `null`
- * hides the button, so it never leads nowhere.
- */
-export function getTelegramLoginConfig(): { clientId: string; clientSecret: string } | null {
-  if (typeof window !== 'undefined') return null;
-  const clientId = process.env.TELEGRAM_CLIENT_ID?.trim() ?? '';
-  const clientSecret = process.env.TELEGRAM_CLIENT_SECRET?.trim() ?? '';
-  if (!/^\d{1,20}$/.test(clientId) || !clientSecret) return null;
-  return { clientId, clientSecret };
-}
-
-export function isTelegramLoginEnabled(): boolean {
-  return getTelegramLoginConfig() !== null && isSupabaseConfigured();
-}
-
-/**
- * The same bot, for notifications through the Bot API. `username` (without
- * "@") makes the "open the bot" link in the settings. Server-only.
+ * The Maktora bot: "Telegram orqali kirish" (the bot confirms the phone
+ * number and sends the code) and notifications. `username` (without "@")
+ * makes the links to the bot. Server-only (the token).
  */
 export function getTelegramBotConfig(): { token: string; username: string | null } | null {
   if (typeof window !== 'undefined') return null;
@@ -163,6 +147,11 @@ export function getTelegramBotConfig(): { token: string; username: string | null
   if (!/^\d+:[\w-]{20,}$/.test(token)) return null;
   const username = process.env.TELEGRAM_BOT_USERNAME?.trim().replace(/^@/, '') ?? '';
   return { token, username: /^\w{5,32}$/.test(username) ? username : null };
+}
+
+/** Sign-in through the bot needs the token, the username (for t.me links) and Supabase. */
+export function isTelegramLoginEnabled(): boolean {
+  return Boolean(getTelegramBotConfig()?.username) && isSupabaseConfigured();
 }
 
 /**

@@ -4,10 +4,9 @@ import { getTelegramBotConfig } from '@/lib/env';
 import type { NotificationProvider, SendResult, TelegramMessage } from '@/lib/notifications/types';
 
 /**
- * The Maktora bot, through the Bot API (sendMessage). A person who signed in
- * with Telegram and allowed the bot to write (telegram:bot_access), or who
- * pressed Start in the bot, can be messaged in their private chat, whose id
- * is their Telegram user id.
+ * The Maktora bot, through the Bot API. A person who pressed Start in the bot
+ * (every Telegram sign-in does) can be messaged in their private chat, whose
+ * id is their Telegram user id.
  *
  * The bot token is part of the request address, so nothing about a request
  * (address, body, Telegram's description) is ever logged or returned.
@@ -109,4 +108,98 @@ export function telegramLetterMessage(parts: {
       : [...lines, escapeTelegramHtml(parts.action.url)].join('\n\n'),
     button: https ? { text: parts.action.label, url: parts.action.url } : undefined,
   };
+}
+
+// ── Talking to people in the bot (sign-in) ───────────────────────────────────
+
+/** A keyboard under the message: one button that shares the person's own contact. */
+export function contactKeyboard(label: string) {
+  return {
+    keyboard: [[{ text: label, request_contact: true }]],
+    resize_keyboard: true,
+    one_time_keyboard: true,
+    is_persistent: false,
+  };
+}
+
+export const REMOVE_KEYBOARD = { remove_keyboard: true } as const;
+
+/** One message in a chat. Resolves to whether Telegram took it; never throws. */
+export async function sendBotMessage(
+  token: string,
+  chatId: number | string,
+  html: string,
+  replyMarkup?: object,
+  fetchImpl: typeof fetch = fetch,
+): Promise<boolean> {
+  try {
+    const response = await fetchImpl(`${API}/bot${token}/sendMessage`, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({
+        chat_id: chatId,
+        text: html,
+        parse_mode: 'HTML',
+        link_preview_options: { is_disabled: true },
+        ...(replyMarkup ? { reply_markup: replyMarkup } : {}),
+      }),
+      signal: AbortSignal.timeout(10_000),
+      cache: 'no-store',
+    });
+    return response.ok;
+  } catch {
+    return false;
+  }
+}
+
+const ensured = new Map<string, Promise<boolean>>();
+
+/**
+ * Makes Telegram send the bot's messages to this site: sets the webhook if it
+ * points elsewhere. Done on the first sign-in a server instance handles, so
+ * there is nothing to set up by hand. Telegram accepts only https addresses.
+ */
+export function ensureWebhook(
+  token: string,
+  url: string,
+  secret: string,
+  fetchImpl: typeof fetch = fetch,
+): Promise<boolean> {
+  if (!url.startsWith('https://')) return Promise.resolve(false);
+  const key = `${token}|${url}`;
+  const known = ensured.get(key);
+  if (known) return known;
+  const call = (method: string, body?: object) =>
+    fetchImpl(`${API}/bot${token}/${method}`, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify(body ?? {}),
+      signal: AbortSignal.timeout(10_000),
+      cache: 'no-store',
+    }).then(
+      async (r) =>
+        (await r.json().catch(() => ({}))) as { ok?: boolean; result?: { url?: string } },
+    );
+
+  const attempt = (async () => {
+    try {
+      const info = await call('getWebhookInfo');
+      if (info.ok && info.result?.url === url) return true;
+      const set = await call('setWebhook', {
+        url,
+        secret_token: secret,
+        allowed_updates: ['message'],
+        max_connections: 10,
+      });
+      return Boolean(set.ok);
+    } catch {
+      return false;
+    }
+  })();
+  ensured.set(key, attempt);
+  // Only a success is remembered: a failure is tried again next time.
+  void attempt.then((ok) => {
+    if (!ok) ensured.delete(key);
+  });
+  return attempt;
 }

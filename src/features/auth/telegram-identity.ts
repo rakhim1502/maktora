@@ -24,3 +24,9 @@ export function isPlaceholderEmail(email: string | null | undefined): boolean {
 export function realEmail(email: string | null | undefined): string | null {
   return email && !isPlaceholderEmail(email) ? email : null;
 }
+
+/** Who Telegram says the person is: their numeric id (as text) and display name. */
+export interface TelegramIdentity {
+  telegramId: string;
+  name: string | null;
+}

@@ -544,7 +544,7 @@
         "neverRead": "Biz xatlaringizni o‘qimaymiz va sotmaymiz. Reklama yo‘q.",
         "recipients": "Qabul qiluvchidan hisob ham, shaxsiy ma’lumot ham so‘ralmaydi.",
         "noTracking": "Qabul qiluvchining joylashuvi va qurilmasi hech qachon yozib olinmaydi. Siz faqat xat ochilgan-ochilmaganini va qachon ochilganini ko‘rasiz.",
-        "telegram": "Telegram orqali kirsangiz, faqat Telegram raqamingiz (ID) va ismingiz saqlanadi — username, rasm va telefon raqami olinmaydi. Bot sizga faqat o‘z xatlaringiz haqida yozadi.",
+        "telegram": "Telegram orqali kirishda telefon raqamingiz faqat Telegram hisobingizni tasdiqlash uchun ishlatiladi va saqlanmaydi. Hisobingizda faqat Telegram raqamingiz (ID) va ismingiz qoladi; bot sizga faqat o‘z xatlaringiz haqida yozadi.",
         "control": "Xatni istalgan paytda yopishingiz yoki o‘chirishingiz mumkin; yopilgan yoki o‘chirilgan xat boshqa ochilmaydi."
       },
       "pendingTitle": "To‘liq maxfiylik siyosati",
@@ -620,7 +620,43 @@
     "resetSubmitting": "Saqlanmoqda…",
     "resetExpiredTitle": "Havolaning muddati tugagan.",
     "resetExpiredBody": "Parolni tiklash havolasi bir marta va qisqa vaqt ishlaydi. Yangisini so‘rang.",
-    "resetExpiredCta": "Yangi havola so‘rash"
+    "resetExpiredCta": "Yangi havola so‘rash",
+    "telegram": {
+      "metaTitle": "Telegram orqali kirish",
+      "title": "Telegram orqali kirish",
+      "lead": "Telefon raqamingizni kiriting. Maktora boti uni tasdiqlab, sizga kirish kodini yuboradi.",
+      "linkLead": "Telegram’dagi telefon raqamingizni kiriting. Bot uni tasdiqlab, sizga kod yuboradi.",
+      "phoneLabel": "Telefon raqami",
+      "phoneHint": "Telegram hisobingizdagi raqam",
+      "phonePlaceholder": "+998 90 123 45 67",
+      "continue": "Davom etish",
+      "continuing": "Tayyorlanmoqda…",
+      "confirmTitle": "Botda raqamingizni tasdiqlang",
+      "phoneShown": "Raqam: {phone}",
+      "stepOpen": "Maktora botini oching va «Start» ni bosing.",
+      "openBot": "Botni ochish",
+      "stepShare": "Bot so‘raganda «Raqamni yuborish» tugmasini bosing.",
+      "stepCode": "Bot yuborgan 6 xonali kodni shu yerga kiriting.",
+      "codeLabel": "Kod",
+      "signIn": "Kirish",
+      "link": "Ulash",
+      "verifying": "Tekshirilmoqda…",
+      "changePhone": "Raqamni o‘zgartirish",
+      "cancel": "Bekor qilish",
+      "otherWays": "Boshqa usul bilan kirish",
+      "errors": {
+        "invalidPhone": "Raqamni to‘liq kiriting, masalan +998 90 123 45 67.",
+        "invalidCode": "Kod noto‘g‘ri. Bot yuborgan 6 xonali kodni kiriting.",
+        "notConfirmed": "Avval botda raqamingizni tasdiqlang: kod shundan keyin keladi.",
+        "expired": "Vaqt tugadi. Raqamni qaytadan kiriting.",
+        "tooManyAttempts": "Noto‘g‘ri urinishlar juda ko‘p bo‘ldi. Raqamni qaytadan kiriting.",
+        "taken": "Bu Telegram hisobi boshqa Maktora hisobiga ulangan.",
+        "rateLimited": "Urinishlar juda ko‘p bo‘ldi. Birozdan keyin qaytadan urinib ko‘ring.",
+        "sessionExpired": "Sessiya tugagan. Qaytadan kiring.",
+        "unavailable": "Telegram orqali kirish hozir ishlamayapti. Birozdan keyin urinib ko‘ring yoki email bilan kiring.",
+        "generic": "Nimadir xato ketdi. Qaytadan urinib ko‘ring."
+      }
+    }
   },
   "validation": {
     "emailRequired": "Xat yozadigan emailingizni kiriting.",
@@ -2047,9 +2083,7 @@
         "testSent": "Bot sizga xabar yubordi. Telegram’ni ko‘ring.",
         "testMessage": "Maktora xabarnomalari shu yerga keladi: xatingiz ochilganda, javob kelganda va ochilishdan oldingi eslatmalar.",
         "result": {
-          "linked": "Telegram ulandi.",
-          "taken": "Bu Telegram boshqa Maktora hisobiga ulangan.",
-          "failed": "Telegram ulanmadi. Qayta urinib ko‘ring."
+          "linked": "Telegram ulandi."
         }
       },
       "notifications": {
@@ -2167,5 +2201,18 @@
       "emailTaken": "Bu email bilan boshqa hisob bor.",
       "generic": "Saqlab bo‘lmadi. Qayta urinib ko‘ring."
     }
+  },
+  "telegramBot": {
+    "welcome": "Assalomu alaykum! Bu Maktora boti. Saytga kirish uchun {site} sahifasida «Telegram orqali kirish»ni bosing. Xatlaringiz haqidagi xabarlar ham shu yerga keladi.",
+    "askContact": "Maktora’ga kirish uchun telefon raqamingizni tasdiqlang: pastdagi «Raqamni yuborish» tugmasini bosing.",
+    "shareButton": "Raqamni yuborish",
+    "expired": "Bu havola eskirgan yoki allaqachon ishlatilgan. Saytda «Telegram orqali kirish»ni qaytadan bosing.",
+    "notOwn": "Iltimos, o‘z raqamingizni pastdagi «Raqamni yuborish» tugmasi orqali yuboring.",
+    "noRequest": "Kirish so‘rovi topilmadi yoki uning vaqti tugagan. Saytda qaytadan boshlang.",
+    "mismatch": "Bu raqam saytda kiritilgan raqamga mos kelmadi. Saytdagi raqamni tekshirib, qaytadan urinib ko‘ring.",
+    "tooMany": "Bu so‘rov uchun kod juda ko‘p marta so‘raldi. Saytda qaytadan boshlang.",
+    "codeIntro": "Maktora kodi:",
+    "codeBody": "Uni saytga kiriting, kod 5 daqiqa amal qiladi. Kodni hech kimga bermang: Maktora uni hech qachon so‘ramaydi.",
+    "unavailable": "Hozir kirib bo‘lmaydi. Birozdan keyin qaytadan urinib ko‘ring."
   }
 }

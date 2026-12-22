@@ -153,9 +153,13 @@ export function DemoDesk({ desk, view }: { desk: FixtureDesk; view: DemoDeskView
         await pause();
         return code === '123456' ? { ok: true } : { ok: false, code: 'invalidCode' };
       },
-      linkTelegram: async () => {
+      startTelegramLink: async () => {
         await pause();
-        return { ok: true };
+        return { ok: true, botUrl: 'https://t.me/maktora_bot?start=demo' };
+      },
+      verifyTelegramCode: async (code) => {
+        await pause();
+        return code.trim() === '123456' ? { ok: true } : { ok: false, code: 'invalidCode' };
       },
       unlinkTelegram: async () => {
         await pause();

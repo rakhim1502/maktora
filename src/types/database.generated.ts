@@ -665,6 +665,67 @@ export type Database = {
         };
         Relationships: [];
       };
+      telegram_logins: {
+        Row: {
+          attempts: number;
+          browser_hash: string;
+          code_expires_at: string | null;
+          code_hash: string | null;
+          codes_sent: number;
+          created_at: string;
+          display_name: string | null;
+          expires_at: string;
+          id: string;
+          intent: string;
+          locale: string;
+          next_path: string;
+          phone_hash: string;
+          start_token: string;
+          telegram_id: number | null;
+          used_at: string | null;
+          user_id: string | null;
+        };
+        ComputedFields: never;
+        Insert: {
+          attempts?: number;
+          browser_hash: string;
+          code_expires_at?: string | null;
+          code_hash?: string | null;
+          codes_sent?: number;
+          created_at?: string;
+          display_name?: string | null;
+          expires_at?: string;
+          id?: string;
+          intent: string;
+          locale?: string;
+          next_path?: string;
+          phone_hash: string;
+          start_token: string;
+          telegram_id?: number | null;
+          used_at?: string | null;
+          user_id?: string | null;
+        };
+        Update: {
+          attempts?: number;
+          browser_hash?: string;
+          code_expires_at?: string | null;
+          code_hash?: string | null;
+          codes_sent?: number;
+          created_at?: string;
+          display_name?: string | null;
+          expires_at?: string;
+          id?: string;
+          intent?: string;
+          locale?: string;
+          next_path?: string;
+          phone_hash?: string;
+          start_token?: string;
+          telegram_id?: number | null;
+          used_at?: string | null;
+          user_id?: string | null;
+        };
+        Relationships: [];
+      };
       templates: {
         Row: {
           created_at: string;
@@ -760,9 +821,7 @@ export type Tables<
     ? keyof (DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions['schema']]['Tables'] &
         DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions['schema']]['Views'])
     : never) = never,
-> = DefaultSchemaTableNameOrOptions extends {
-  schema: keyof DatabaseWithoutInternals;
-}
+> = DefaultSchemaTableNameOrOptions extends { schema: keyof DatabaseWithoutInternals }
   ? (DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions['schema']]['Tables'] &
       DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions['schema']]['Views'])[TableName] extends {
       Row: infer R;
@@ -785,9 +844,7 @@ export type TablesInsert<
   }
     ? keyof DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions['schema']]['Tables']
     : never) = never,
-> = DefaultSchemaTableNameOrOptions extends {
-  schema: keyof DatabaseWithoutInternals;
-}
+> = DefaultSchemaTableNameOrOptions extends { schema: keyof DatabaseWithoutInternals }
   ? DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions['schema']]['Tables'][TableName] extends {
       Insert: infer I;
     }
@@ -809,9 +866,7 @@ export type TablesUpdate<
   }
     ? keyof DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions['schema']]['Tables']
     : never) = never,
-> = DefaultSchemaTableNameOrOptions extends {
-  schema: keyof DatabaseWithoutInternals;
-}
+> = DefaultSchemaTableNameOrOptions extends { schema: keyof DatabaseWithoutInternals }
   ? DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions['schema']]['Tables'][TableName] extends {
       Update: infer U;
     }
@@ -833,9 +888,7 @@ export type Enums<
   }
     ? keyof DatabaseWithoutInternals[DefaultSchemaEnumNameOrOptions['schema']]['Enums']
     : never) = never,
-> = DefaultSchemaEnumNameOrOptions extends {
-  schema: keyof DatabaseWithoutInternals;
-}
+> = DefaultSchemaEnumNameOrOptions extends { schema: keyof DatabaseWithoutInternals }
   ? DatabaseWithoutInternals[DefaultSchemaEnumNameOrOptions['schema']]['Enums'][EnumName]
   : DefaultSchemaEnumNameOrOptions extends keyof DefaultSchema['Enums']
     ? DefaultSchema['Enums'][DefaultSchemaEnumNameOrOptions]
@@ -849,9 +902,7 @@ export type CompositeTypes<
   }
     ? keyof DatabaseWithoutInternals[PublicCompositeTypeNameOrOptions['schema']]['CompositeTypes']
     : never) = never,
-> = PublicCompositeTypeNameOrOptions extends {
-  schema: keyof DatabaseWithoutInternals;
-}
+> = PublicCompositeTypeNameOrOptions extends { schema: keyof DatabaseWithoutInternals }
   ? DatabaseWithoutInternals[PublicCompositeTypeNameOrOptions['schema']]['CompositeTypes'][CompositeTypeName]
   : PublicCompositeTypeNameOrOptions extends keyof DefaultSchema['CompositeTypes']
     ? DefaultSchema['CompositeTypes'][PublicCompositeTypeNameOrOptions]
