@@ -30,6 +30,7 @@ auth.users ─1:1─ profiles
 
 templates ─1:n─ letters
 rate_limit_buckets, email_log   (server only, not linked to users)
+admin_actions                   (server only, append-only)
 ```
 
 ### profiles
@@ -257,6 +258,19 @@ housekeeping job deletes expired rows.
 ### Telegram sign-in by phone (migration `20261224100000_telegram_phone_login.sql`)
 
 - `telegram_logins`, described above.
+
+### Admin panel (migration `20261225100000_admin.sql`)
+
+- `letters.closed_by_admin_at`: Maktora closed the letter's link. The
+  constraint `letters_closed_by_admin_has_no_link` keeps such a letter from
+  being published again until the mark is cleared. Owners can neither read nor
+  write the column.
+- `admin_actions`: what was done from the panel (action, ids, time). The
+  service role may only insert and select, so entries are never changed or
+  deleted. The targets have no foreign keys: a record outlives its account.
+- `admin_overview`, `admin_accounts`, `admin_letters`: the panel's reads,
+  executable by the service role only. They return no titles, words,
+  recipients, questions, files or replies.
 
 ## Storage
 

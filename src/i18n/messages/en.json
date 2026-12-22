@@ -1009,7 +1009,8 @@
       "rateLimited": "Too many attempts. Please try again in a moment.",
       "unavailable": "This is not available right now. Please try again later.",
       "generic": "Something went wrong. Please try again.",
-      "copyFailed": "Could not copy. The link: {url}"
+      "copyFailed": "Could not copy. The link: {url}",
+      "closedByMaktora": "Maktora closed this letter’s link. It cannot have a new one."
     },
     "pagination": {
       "label": "Pages",
@@ -2228,5 +2229,257 @@
     "failed": "Signing in through Telegram did not work. Open the Mini App again, or sign in with your phone number.",
     "rateLimited": "Too many tries. Please open it again in a little while.",
     "tryPhone": "Sign in with your phone number"
+  },
+  "admin": {
+    "metaTitle": "Admin",
+    "navLabel": "Admin panel",
+    "badge": "Admin",
+    "menu": "Menu",
+    "closeMenu": "Close menu",
+    "toDesk": "Back to your desk",
+    "signOut": "Sign out",
+    "items": {
+      "overview": "Overview",
+      "users": "Accounts",
+      "letters": "Letters",
+      "log": "Log"
+    },
+    "privacyNote": "Letters’ words, titles and recipients are not shown here: we do not read letters.",
+    "setup": {
+      "title": "The database is not ready yet",
+      "body": "The panel needs a new migration: 20261225100000_admin.sql. Run “pnpm db:push” in the project folder, then reload this page."
+    },
+    "overview": {
+      "title": "Overview",
+      "updated": "As of {date}",
+      "tiles": {
+        "accounts": "Accounts",
+        "sealed": "Sealed letters",
+        "opened": "Opened letters",
+        "scheduled": "Waiting to open",
+        "replies": "Replies",
+        "media": "Files stored"
+      },
+      "week": "+{n} in the last 7 days",
+      "draftsNote": "{n, plural, one {# draft} other {# drafts}}",
+      "blockedNote": "{n, plural, one {# account blocked} other {# accounts blocked}}",
+      "dailyTitle": "Last {days} days",
+      "series": {
+        "accounts": "New accounts",
+        "sealed": "Letters sealed",
+        "opened": "Letters first opened"
+      },
+      "chartLabel": "{title}: {total} in {days} days, at most {max} in one day",
+      "dayValue": "{date}: {n}",
+      "tableToggle": "Show as a table",
+      "tableLabel": "By day",
+      "day": "Day",
+      "messagesTitle": "Notifications, 7 days",
+      "messagesNone": "Nothing was sent this week.",
+      "channel": "Channel",
+      "channels": {
+        "email": "Email",
+        "telegram": "Telegram"
+      },
+      "sent": "Sent",
+      "notSent": "Not sent",
+      "failed": "Failed",
+      "systemTitle": "System",
+      "system": {
+        "email": "Sending email",
+        "telegram": "Telegram bot",
+        "jobs": "Scheduled jobs",
+        "links": "Link encryption",
+        "locks": "Letter locks"
+      },
+      "on": "Set up",
+      "off": "Not set up",
+      "testSite": "This is a test site, closed to search engines."
+    },
+    "users": {
+      "title": "Accounts",
+      "searchLabel": "Name or email",
+      "searchSubmit": "Search",
+      "searchClear": "Clear search",
+      "found": "{count, plural, one {# account found} other {# accounts found}}",
+      "total": "{count, plural, one {# account} other {# accounts}} in total",
+      "none": "Nobody found.",
+      "tableLabel": "Accounts",
+      "person": "Account",
+      "joined": "Joined",
+      "lastSeen": "Last sign-in",
+      "letters": "Letters",
+      "plan": "Plan",
+      "noName": "No name",
+      "noEmail": "No email (Telegram)",
+      "never": "Not yet",
+      "counts": "{sealed} sealed · {drafts, plural, one {# draft} other {# drafts}}",
+      "blocked": "Blocked",
+      "noPlan": "No plan"
+    },
+    "user": {
+      "back": "Accounts",
+      "facts": "Account",
+      "email": "Email",
+      "joined": "Joined",
+      "lastSeen": "Last sign-in",
+      "language": "Language",
+      "languages": {
+        "uz": "Uzbek",
+        "en": "English"
+      },
+      "telegram": "Telegram",
+      "twoStep": "Two-step sign-in",
+      "yes": "On",
+      "no": "Off",
+      "storage": "Files stored",
+      "opened": "Opened letters",
+      "sealed": "Sealed letters",
+      "drafts": "Drafts",
+      "id": "Account id",
+      "access": "Plan and letters",
+      "accessNote": "Billing is not on yet, so everyone has Maktubdosh limits for now. A plan or letters given here take effect once billing is on.",
+      "currentPlan": "Current plan",
+      "planNone": "No plan",
+      "planForever": "{plan}, no end date",
+      "planUntil": "{plan}, until {date}",
+      "planPaid": "This plan was not given from the panel, so it cannot be ended here.",
+      "unused": "Unused letters",
+      "planField": "Plan",
+      "monthsField": "Length",
+      "months": {
+        "m1": "1 month",
+        "m3": "3 months",
+        "m12": "1 year",
+        "forever": "No end date"
+      },
+      "give": "Give plan",
+      "end": "End plan",
+      "grant": "Give one more letter",
+      "blockTitle": "Block the account",
+      "blockBody": "A blocked person cannot sign in. Their letters and the links they sent stay as they are.",
+      "unblockBody": "This account is blocked: its owner cannot sign in.",
+      "block": "Block account",
+      "unblock": "Unblock account",
+      "isAdmin": "This is your own account; it cannot be blocked.",
+      "lettersTitle": "Their letters",
+      "lettersAll": "See all"
+    },
+    "letters": {
+      "title": "Letters",
+      "filterLabel": "Filter letters",
+      "filters": {
+        "all": "All",
+        "sealed": "Link works",
+        "opened": "Opened",
+        "closed": "Closed by us"
+      },
+      "ofUser": "One account’s letters only.",
+      "oneLetter": "Showing one letter.",
+      "showAll": "All letters",
+      "total": "{count, plural, one {# letter} other {# letters}} in total",
+      "none": "No such letters.",
+      "tableLabel": "Letters",
+      "letter": "Letter",
+      "sender": "Sender",
+      "state": "State",
+      "sealed": "Sealed",
+      "files": "Files",
+      "actions": "Actions",
+      "locked": "Locked",
+      "states": {
+        "draft": "Draft",
+        "scheduled": "Opens {date}",
+        "delivered": "Not opened yet",
+        "opened": "Opened",
+        "revoked": "Link revoked",
+        "expired": "Expired",
+        "closed": "Closed by Maktora"
+      },
+      "close": "Close link",
+      "allow": "Allow again",
+      "find": {
+        "title": "Find a reported link",
+        "body": "Paste the letter’s whole link. The letter is not opened and its sender is not told.",
+        "label": "Letter link",
+        "submit": "Find",
+        "loading": "Looking…",
+        "invalid": "This does not look like a letter link. Copy the whole link.",
+        "notFound": "No letter has this link: it may have been closed, replaced or deleted."
+      }
+    },
+    "log": {
+      "title": "Log",
+      "body": "The last {n} changes made from the panel. Entries cannot be edited or deleted.",
+      "none": "No changes have been made yet.",
+      "tableLabel": "Log of changes",
+      "when": "Time",
+      "what": "Action",
+      "target": "Target",
+      "account": "Account {id}",
+      "letter": "Letter {id}",
+      "actions": {
+        "block_account": "Account blocked",
+        "unblock_account": "Account unblocked",
+        "grant_letter": "One letter given",
+        "set_plan": "Plan given: {plan}",
+        "end_plan": "Plan ended",
+        "close_letter": "Letter link closed",
+        "allow_letter": "Letter allowed again"
+      }
+    },
+    "plans": {
+      "maktubdosh": "Maktubdosh",
+      "atelier": "Atelier"
+    },
+    "dialogs": {
+      "eyebrow": "Please confirm",
+      "cancel": "Cancel",
+      "working": "Working…",
+      "block": {
+        "title": "Block {name}?",
+        "body": "They cannot sign in. A session that is already open may last up to an hour. Their letters and links do not change. You can unblock them at any time.",
+        "confirm": "Block"
+      },
+      "end": {
+        "title": "End this plan?",
+        "body": "The plan given from the panel ends at once. You can give it again.",
+        "confirm": "End plan"
+      },
+      "close": {
+        "title": "Close letter {id}?",
+        "body": "The link stops working at once and its sender cannot make a new one. Allowing it later does not bring the old link back.",
+        "confirm": "Close link"
+      }
+    },
+    "done": {
+      "block": "Account blocked.",
+      "unblock": "Account unblocked.",
+      "grant": "One more letter given.",
+      "plan": "Plan given.",
+      "end": "Plan ended.",
+      "close": "Link closed. It no longer opens.",
+      "allow": "Allowed. The sender can make a new link."
+    },
+    "errors": {
+      "notAllowed": "Your session has ended or you do not have access. Sign in again.",
+      "notFound": "Not found: it may already be deleted.",
+      "invalid": "This cannot be done.",
+      "protected": "An admin’s account cannot be blocked.",
+      "rateLimited": "Too many changes. Try again in a little while.",
+      "generic": "Something went wrong. Try again."
+    },
+    "pagination": {
+      "label": "Pages",
+      "previous": "Previous",
+      "next": "Next",
+      "page": "Page {page} of {count}"
+    },
+    "twoStep": {
+      "title": "Turn on two-step sign-in first",
+      "body": "The panel manages every account, so a password alone is not enough. Connect an authenticator app, then come back to this page.",
+      "cta": "Go to privacy settings",
+      "retry": "It is on, open the panel"
+    }
   }
 }

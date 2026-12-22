@@ -229,6 +229,7 @@ does:
    | `SEND_EMAIL_HOOK_SECRET`          | from step 3, once the hook exists (Sensitive)                    |
    | `CONTACT_EMAIL`                   | the atelier's inbox                                              |
    | `TELEGRAM_BOT_TOKEN`, `_USERNAME` | optional, from "Telegram" in step 3 (the production bot)         |
+   | `ADMIN_ACCOUNTS`                  | your own account's email, to open `/admin` (optional)            |
    | `ENABLE_EXPERIMENTAL_COREPACK`    | `1` (so Vercel installs with the pnpm version in `package.json`) |
 
    Do **not** set `ENABLE_DEV_ROUTES`, `MAKTORA_TEST_SITE`,
@@ -336,6 +337,8 @@ Tick every line before announcing the site.
       bot asks for the contact and sends a code → the code signs in; the bot
       writes when a letter is opened; Settings → Account → "Send a test"
       arrives; the bot's "Maktora" menu button opens the Mini App, signed in.
+- [ ] `/admin` opens for your account after two-step sign-in, and is "page not
+      found" for another account.
 - [ ] A scheduled letter shows its countdown and opens at its time.
 - [ ] Revoke a link: the old link says "Bu xat endi mavjud emas."
 - [ ] Settings → Privacy: export downloads a file; deleting a test account

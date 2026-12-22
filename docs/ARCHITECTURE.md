@@ -61,6 +61,7 @@ src/
     security/      rate limiting
     templates/     catalogue, wax, favourites
     faq/           search
+    admin/         the owner's panel: model, fixture; server: who may enter, reads, actions
   lib/
     env.ts         every environment variable, validated
     supabase/      browser, server, admin clients; session refresh
@@ -242,6 +243,16 @@ reads Telegram's launch data and signs in through `signInWithMiniAppAction`
 (`src/lib/telegram/mini-app.ts` checks the signature). `src/instrumentation.ts`
 sets up the bot when a server starts (webhook, menu button):
 `src/features/auth/server/telegram-startup.ts`.
+
+## Admin panel
+
+`/admin` (`src/app/[locale]/(admin)`, `src/components/admin`,
+`src/features/admin`). `server/access.ts` decides who may enter and is called by
+the layout, every page, every read and every action. Reads go through three
+database functions that return only counts, dates and states; actions write to
+`admin_actions` before they change anything. The screens take their actions
+from `AdminServices`: Server Actions in the app, memory in `/dev/admin`.
+A page whose database lacks the migration says so instead of failing.
 
 ## Testing
 

@@ -140,6 +140,15 @@ describe('links', () => {
     expect(update!.filters).toContainEqual(['eq', 'owner_id', USER.id]);
   });
 
+  it('says so when Maktora closed the letter (the database refuses a new link)', async () => {
+    state.db.respond('letters:select', own('revoked'));
+    state.admin.respond('letters:update', err('23514'));
+    expect(await actions.regenerateLinkAction(LETTER)).toEqual({
+      ok: false,
+      code: 'closedByMaktora',
+    });
+  });
+
   it('cannot give a draft a link, and says so when the key is missing', async () => {
     state.db.respond('letters:select', own('draft'));
     expect(await actions.regenerateLinkAction(LETTER)).toEqual({ ok: false, code: 'invalid' });

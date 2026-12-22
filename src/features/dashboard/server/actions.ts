@@ -27,7 +27,13 @@ import { checkRateLimit, RATE_LIMITS } from '@/features/security/server/rate-lim
  */
 
 export type DashboardErrorCode =
-  'sessionExpired' | 'notFound' | 'invalid' | 'rateLimited' | 'unavailable' | 'generic';
+  | 'sessionExpired'
+  | 'notFound'
+  | 'invalid'
+  | 'rateLimited'
+  | 'unavailable'
+  | 'closedByMaktora'
+  | 'generic';
 
 export type DashboardResult<T extends object = object> =
   ({ ok: true } & T) | { ok: false; code: DashboardErrorCode };
@@ -116,7 +122,8 @@ export async function revokeLinkAction(letterId: unknown): Promise<DashboardResu
 
 /**
  * "Yangi havola yaratish": a fresh link replaces the old one, which stops
- * working at once. Also reopens a revoked letter under a new link.
+ * working at once. Also reopens a revoked letter under a new link, unless
+ * Maktora closed it (the database refuses: letters_closed_by_admin_has_no_link).
  */
 export async function regenerateLinkAction(
   letterId: unknown,
@@ -154,6 +161,7 @@ export async function regenerateLinkAction(
     .in('status', ['published', 'revoked'])
     .select('id')
     .maybeSingle();
+  if (error?.code === '23514') return fail('closedByMaktora');
   if (error || !data) return fail('generic');
   return {
     ok: true,

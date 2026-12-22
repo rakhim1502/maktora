@@ -246,6 +246,24 @@ noindex` and `Cache-Control: private, no-store`, and its link preview (title,
 - After the password, such an account is sent to `/login/verify`; code
   attempts are rate-limited (10 per 10 minutes).
 
+## Admin panel
+
+- Who: accounts named in `ADMIN_ACCOUNTS`, by id or by their **confirmed**
+  address as Supabase Auth has it now (not the session's copy). Empty means
+  nobody. The session must have passed two-step sign-in. Anyone else gets
+  "page not found"; the check runs on every page, read and action.
+- What it shows: counts, dates, states, and each account's name and email.
+  Never a letter's title, words, recipient, question, files or replies: the
+  database functions do not return them.
+- What it can do: block or unblock an account, give a letter or a plan, end a
+  plan given there, close a letter's link and allow it again. Admins cannot be
+  blocked from the panel. Each action is limited (120 an hour) and written to
+  `admin_actions` first; if the log cannot be written, nothing changes.
+- A reported link is looked up by the token's hash, through a Server Action, so
+  the token never enters an address or an access log.
+- Blocking stops signing in. A session that is already open lasts until its
+  access token expires (an hour by default).
+
 ## Media (live since Phase 4)
 
 - One private bucket. Files are uploaded with one-time signed URLs issued after

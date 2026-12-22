@@ -35,6 +35,7 @@ const NONCE_PATHS = [
   /^\/dashboard$/u,
   /^\/letters(?:\/|$)/u,
   /^\/settings(?:\/|$)/u,
+  /^\/admin(?:\/|$)/u,
   /^\/login\/verify$/u,
   /^\/tg$/u,
   /^\/dev\//u,

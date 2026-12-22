@@ -34,6 +34,19 @@ export const dashboardRoutes = {
   privacy: '/settings/privacy',
 } as const;
 
+/** The owner's admin panel (features/admin). Not linked from anywhere others can see. */
+export const adminRoutes = {
+  overview: '/admin',
+  users: '/admin/users',
+  letters: '/admin/letters',
+  log: '/admin/log',
+  twoStep: '/admin/two-step',
+} as const;
+
+export function adminUserRoute(userId: string) {
+  return `/admin/users/${userId}` as const;
+}
+
 /** The letter lists' tabs (D2–D5, plus sealed and put-away letters). */
 export const letterTabRoutes = {
   all: '/letters',

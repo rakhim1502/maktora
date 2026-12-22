@@ -251,9 +251,17 @@ Status of each phase in the approved plan ([PHASE-0-AUDIT.md](PHASE-0-AUDIT.md))
 - Privacy page: the phone number is only compared, never stored; the Telegram ID and name are kept.
 - Migrations `20261223100000_telegram.sql`, `20261224100000_telegram_phone_login.sql`. Tests: `tests/unit/telegram.test.ts`, `tests/integration/telegram-{flow,settings,database}.test.ts`.
 
+## Admin panel (2026-12-22)
+
+- `/admin` for the owner: overview (totals, 30 days of new accounts, sealed and opened letters, a week of notifications, what is configured), accounts (search, details, block, give a letter or a plan), letters (find a reported link, close it, allow it again), and a log of every change.
+- Only accounts in `ADMIN_ACCOUNTS`, only after two-step sign-in; "page not found" to everyone else. No letter's title, words or recipient is shown.
+- A sender whose letter Maktora closed is told so when they ask for a new link.
+- Migration `20261225100000_admin.sql`: tested on PGlite and applied to `maktora-dev` (2026-12-22); types regenerated from it. Not yet on a production project.
+- Tests: `tests/unit/admin.test.ts`, `tests/integration/admin-{actions,database}.test.ts`, `tests/e2e/admin.spec.ts`; the screens are in `responsive.spec.ts`.
+
 ## Known issues and gaps
 
-- **Supabase Cloud: verified except email.** All seven migrations are applied on `maktora-dev`. `pnpm test:live` (2026-12-22, 4 tests) covers sign-in, the studio, photo, voice and film uploads, a question lock, a scheduled reveal, sealing, the full ceremony with the wax seal, a written reply, the desk, revoking, two-step sign-in with a real authenticator code, and account deletion. Not yet tried: sign-up and its email links, and the email hook (no email provider on dev yet). The `email_change` hook mapping must still be confirmed.
+- **Supabase Cloud: verified except email.** All ten migrations are applied on `maktora-dev`. `pnpm test:live` (2026-12-22, 4 tests) covers sign-in, the studio, photo, voice and film uploads, a question lock, a scheduled reveal, sealing, the full ceremony with the wax seal, a written reply, the desk, revoking, two-step sign-in with a real authenticator code, and account deletion. Not yet tried: sign-up and its email links, and the email hook (no email provider on dev yet). The `email_change` hook mapping must still be confirmed.
 - Favourites are kept on the device (localStorage) until accounts exist.
 - No brand photography yet: the hero frame and the featured template band use stand-ins.
 - Privacy and terms are short shells. The full legal text needs the owner's legal details.

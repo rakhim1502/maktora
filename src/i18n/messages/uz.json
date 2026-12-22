@@ -1009,7 +1009,8 @@
       "rateLimited": "Urinishlar juda ko‘p. Birozdan so‘ng qayta urinib ko‘ring.",
       "unavailable": "Bu amal hozir mavjud emas. Keyinroq qayta urinib ko‘ring.",
       "generic": "Nimadir xato ketdi. Qayta urinib ko‘ring.",
-      "copyFailed": "Nusxalab bo‘lmadi. Havola: {url}"
+      "copyFailed": "Nusxalab bo‘lmadi. Havola: {url}",
+      "closedByMaktora": "Bu xatning havolasini Maktora yopgan. Unga yangi havola yaratib bo‘lmaydi."
     },
     "pagination": {
       "label": "Sahifalar",
@@ -2228,5 +2229,257 @@
     "failed": "Telegram orqali avtomatik kirish o‘xshamadi. Mini App’ni qayta oching yoki telefon raqami bilan kiring.",
     "rateLimited": "Urinishlar juda ko‘p bo‘ldi. Birozdan keyin qayta oching.",
     "tryPhone": "Telefon raqami bilan kirish"
+  },
+  "admin": {
+    "metaTitle": "Boshqaruv",
+    "navLabel": "Boshqaruv paneli",
+    "badge": "Boshqaruv",
+    "menu": "Menyu",
+    "closeMenu": "Menyuni yopish",
+    "toDesk": "Kabinetga qaytish",
+    "signOut": "Chiqish",
+    "items": {
+      "overview": "Umumiy holat",
+      "users": "Foydalanuvchilar",
+      "letters": "Xatlar",
+      "log": "Jurnal"
+    },
+    "privacyNote": "Xatlarning matni, sarlavhasi va qabul qiluvchisi bu yerda ko‘rinmaydi: biz xatlarni o‘qimaymiz.",
+    "setup": {
+      "title": "Baza hali tayyor emas",
+      "body": "Panel uchun yangi migratsiya kerak: 20261225100000_admin.sql. Loyiha papkasida «pnpm db:push» buyrug‘ini ishga tushiring va sahifani yangilang."
+    },
+    "overview": {
+      "title": "Umumiy holat",
+      "updated": "{date} holatiga ko‘ra",
+      "tiles": {
+        "accounts": "Foydalanuvchilar",
+        "sealed": "Muhrlangan xatlar",
+        "opened": "Ochilgan xatlar",
+        "scheduled": "Ochilishini kutmoqda",
+        "replies": "Javoblar",
+        "media": "Fayllar hajmi"
+      },
+      "week": "so‘nggi 7 kunda +{n}",
+      "draftsNote": "{n} ta qoralama",
+      "blockedNote": "{n} ta hisob bloklangan",
+      "dailyTitle": "So‘nggi {days} kun",
+      "series": {
+        "accounts": "Yangi foydalanuvchilar",
+        "sealed": "Muhrlangan xatlar",
+        "opened": "Ilk marta ochilgan xatlar"
+      },
+      "chartLabel": "{title}: {days} kunda jami {total}, eng ko‘pi bir kunda {max}",
+      "dayValue": "{date}: {n}",
+      "tableToggle": "Jadval ko‘rinishi",
+      "tableLabel": "Kunlar bo‘yicha",
+      "day": "Kun",
+      "messagesTitle": "Bildirishnomalar, 7 kun",
+      "messagesNone": "Bu hafta hech narsa yuborilmagan.",
+      "channel": "Kanal",
+      "channels": {
+        "email": "Email",
+        "telegram": "Telegram"
+      },
+      "sent": "Yuborildi",
+      "notSent": "Yuborilmadi",
+      "failed": "Xato",
+      "systemTitle": "Tizim holati",
+      "system": {
+        "email": "Email yuborish",
+        "telegram": "Telegram bot",
+        "jobs": "Rejali vazifalar",
+        "links": "Havolalarni shifrlash",
+        "locks": "Xat qulflari"
+      },
+      "on": "Sozlangan",
+      "off": "Sozlanmagan",
+      "testSite": "Bu sinov sayti: qidiruv tizimlariga yopiq."
+    },
+    "users": {
+      "title": "Foydalanuvchilar",
+      "searchLabel": "Ism yoki email",
+      "searchSubmit": "Qidirish",
+      "searchClear": "Qidiruvni tozalash",
+      "found": "{count} ta hisob topildi",
+      "total": "Jami {count} ta hisob",
+      "none": "Hech kim topilmadi.",
+      "tableLabel": "Foydalanuvchilar ro‘yxati",
+      "person": "Foydalanuvchi",
+      "joined": "Qo‘shilgan",
+      "lastSeen": "Oxirgi kirish",
+      "letters": "Xatlar",
+      "plan": "Reja",
+      "noName": "Ismsiz",
+      "noEmail": "Email yo‘q (Telegram)",
+      "never": "Hali kirmagan",
+      "counts": "{sealed} ta muhrlangan · {drafts} ta qoralama",
+      "blocked": "Bloklangan",
+      "noPlan": "Rejasiz"
+    },
+    "user": {
+      "back": "Foydalanuvchilar",
+      "facts": "Hisob",
+      "email": "Email",
+      "joined": "Qo‘shilgan",
+      "lastSeen": "Oxirgi kirish",
+      "language": "Til",
+      "languages": {
+        "uz": "O‘zbekcha",
+        "en": "Inglizcha"
+      },
+      "telegram": "Telegram",
+      "twoStep": "Ikki bosqichli kirish",
+      "yes": "Ulangan",
+      "no": "Ulanmagan",
+      "storage": "Fayllar hajmi",
+      "opened": "Ochilgan xatlar",
+      "sealed": "Muhrlangan xatlar",
+      "drafts": "Qoralamalar",
+      "id": "Hisob raqami",
+      "access": "Reja va kredit",
+      "accessNote": "To‘lov hali yoqilmagan, shuning uchun hozir hamma Maktubdosh imkoniyatlaridan foydalanadi. Bu yerda berilgan reja va xatlar to‘lov yoqilgach kuchga kiradi.",
+      "currentPlan": "Hozirgi reja",
+      "planNone": "Reja yo‘q",
+      "planForever": "{plan}, muddatsiz",
+      "planUntil": "{plan}, {date} gacha",
+      "planPaid": "Bu reja paneldan berilmagan, shuning uchun uni bu yerda tugatib bo‘lmaydi.",
+      "unused": "Ishlatilmagan xatlar",
+      "planField": "Reja",
+      "monthsField": "Muddat",
+      "months": {
+        "m1": "1 oy",
+        "m3": "3 oy",
+        "m12": "1 yil",
+        "forever": "Muddatsiz"
+      },
+      "give": "Rejani berish",
+      "end": "Rejani tugatish",
+      "grant": "Yana bitta xat berish",
+      "blockTitle": "Hisobni bloklash",
+      "blockBody": "Bloklangan odam hisobiga kira olmaydi. Xatlari va yuborgan havolalari o‘zgarmaydi.",
+      "unblockBody": "Bu hisob bloklangan: egasi kira olmaydi.",
+      "block": "Hisobni bloklash",
+      "unblock": "Blokdan chiqarish",
+      "isAdmin": "Bu sizning hisobingiz, uni bloklab bo‘lmaydi.",
+      "lettersTitle": "Xatlari",
+      "lettersAll": "Hammasini ko‘rish"
+    },
+    "letters": {
+      "title": "Xatlar",
+      "filterLabel": "Xatlarni saralash",
+      "filters": {
+        "all": "Hammasi",
+        "sealed": "Havolasi ishlaydi",
+        "opened": "Ochilgan",
+        "closed": "Biz yopgan"
+      },
+      "ofUser": "Faqat bitta foydalanuvchining xatlari.",
+      "oneLetter": "Bitta xat ko‘rsatilyapti.",
+      "showAll": "Hamma xatlar",
+      "total": "Jami {count} ta xat",
+      "none": "Bunday xat yo‘q.",
+      "tableLabel": "Xatlar ro‘yxati",
+      "letter": "Xat",
+      "sender": "Yuboruvchi",
+      "state": "Holat",
+      "sealed": "Muhrlangan",
+      "files": "Fayllar",
+      "actions": "Amallar",
+      "locked": "Qulflangan",
+      "states": {
+        "draft": "Qoralama",
+        "scheduled": "{date} ochiladi",
+        "delivered": "Hali ochilmagan",
+        "opened": "Ochilgan",
+        "revoked": "Havola bekor qilingan",
+        "expired": "Muddati tugagan",
+        "closed": "Maktora yopgan"
+      },
+      "close": "Havolani yopish",
+      "allow": "Yana ruxsat berish",
+      "find": {
+        "title": "Shikoyat kelgan havolani topish",
+        "body": "Xat havolasini to‘liq joylang. Xat ochilmaydi va egasiga hech narsa bildirilmaydi.",
+        "label": "Xat havolasi",
+        "submit": "Topish",
+        "loading": "Qidirilmoqda…",
+        "invalid": "Bu xat havolasiga o‘xshamaydi. Uni to‘liq nusxalang.",
+        "notFound": "Bu havolada xat yo‘q: u yopilgan, almashtirilgan yoki o‘chirilgan bo‘lishi mumkin."
+      }
+    },
+    "log": {
+      "title": "Jurnal",
+      "body": "Paneldan qilingan so‘nggi {n} ta o‘zgarish. Yozuvlarni tahrirlab yoki o‘chirib bo‘lmaydi.",
+      "none": "Hali hech qanday o‘zgarish qilinmagan.",
+      "tableLabel": "O‘zgarishlar jurnali",
+      "when": "Vaqt",
+      "what": "Amal",
+      "target": "Kimga yoki nimaga",
+      "account": "Hisob {id}",
+      "letter": "Xat {id}",
+      "actions": {
+        "block_account": "Hisob bloklandi",
+        "unblock_account": "Hisob blokdan chiqarildi",
+        "grant_letter": "Bitta xat berildi",
+        "set_plan": "Reja berildi: {plan}",
+        "end_plan": "Reja tugatildi",
+        "close_letter": "Xat havolasi yopildi",
+        "allow_letter": "Xatga yana ruxsat berildi"
+      }
+    },
+    "plans": {
+      "maktubdosh": "Maktubdosh",
+      "atelier": "Atelye"
+    },
+    "dialogs": {
+      "eyebrow": "Tasdiqlang",
+      "cancel": "Bekor qilish",
+      "working": "Bajarilmoqda…",
+      "block": {
+        "title": "{name} bloklansinmi?",
+        "body": "U hisobiga kira olmaydi. Ochiq turgan seansi yana bir soatgacha ishlashi mumkin. Xatlari va havolalari o‘zgarmaydi. Blokni istalgan paytda olib tashlaysiz.",
+        "confirm": "Bloklash"
+      },
+      "end": {
+        "title": "Reja tugatilsinmi?",
+        "body": "Paneldan berilgan reja darhol bekor bo‘ladi. Uni qaytadan berish mumkin.",
+        "confirm": "Rejani tugatish"
+      },
+      "close": {
+        "title": "{id} raqamli xat yopilsinmi?",
+        "body": "Havola darhol ishlamay qoladi va egasi yangi havola yarata olmaydi. Keyin ruxsat bersangiz ham eski havola tiklanmaydi.",
+        "confirm": "Havolani yopish"
+      }
+    },
+    "done": {
+      "block": "Hisob bloklandi.",
+      "unblock": "Hisob blokdan chiqarildi.",
+      "grant": "Yana bitta xat berildi.",
+      "plan": "Reja berildi.",
+      "end": "Reja tugatildi.",
+      "close": "Havola yopildi. Endi u ochilmaydi.",
+      "allow": "Ruxsat berildi. Egasi yangi havola yarata oladi."
+    },
+    "errors": {
+      "notAllowed": "Seans tugagan yoki ruxsat yo‘q. Qayta kiring.",
+      "notFound": "Topilmadi: ehtimol, allaqachon o‘chirilgan.",
+      "invalid": "Buni bajarib bo‘lmaydi.",
+      "protected": "Boshqaruvchi hisobini bloklab bo‘lmaydi.",
+      "rateLimited": "Amallar juda ko‘p. Birozdan so‘ng qayta urinib ko‘ring.",
+      "generic": "Nimadir xato ketdi. Qayta urinib ko‘ring."
+    },
+    "pagination": {
+      "label": "Sahifalar",
+      "previous": "Oldingi",
+      "next": "Keyingi",
+      "page": "{page}/{count}-sahifa"
+    },
+    "twoStep": {
+      "title": "Avval ikki bosqichli kirishni yoqing",
+      "body": "Panel hamma hisoblarni boshqaradi, shuning uchun faqat parol yetarli emas. Autentifikator ilovasini ulang, keyin shu sahifaga qayting.",
+      "cta": "Maxfiylik sozlamalariga o‘tish",
+      "retry": "Yoqdim, panelni ochish"
+    }
   }
 }

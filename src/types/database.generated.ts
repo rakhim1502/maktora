@@ -13,6 +13,37 @@ export type Database = {
   };
   public: {
     Tables: {
+      admin_actions: {
+        Row: {
+          action: string;
+          admin_id: string | null;
+          created_at: string;
+          detail: NonNullable<Json>;
+          id: string;
+          target_letter: string | null;
+          target_user: string | null;
+        };
+        ComputedFields: never;
+        Insert: {
+          action: string;
+          admin_id?: string | null;
+          created_at?: string;
+          detail?: NonNullable<Json>;
+          id?: string;
+          target_letter?: string | null;
+          target_user?: string | null;
+        };
+        Update: {
+          action?: string;
+          admin_id?: string | null;
+          created_at?: string;
+          detail?: NonNullable<Json>;
+          id?: string;
+          target_letter?: string | null;
+          target_user?: string | null;
+        };
+        Relationships: [];
+      };
       email_log: {
         Row: {
           channel: string;
@@ -381,6 +412,7 @@ export type Database = {
       letters: {
         Row: {
           archived_at: string | null;
+          closed_by_admin_at: string | null;
           created_at: string;
           current_step: number;
           delivered_at: string | null;
@@ -421,6 +453,7 @@ export type Database = {
         ComputedFields: never;
         Insert: {
           archived_at?: string | null;
+          closed_by_admin_at?: string | null;
           created_at?: string;
           current_step?: number;
           delivered_at?: string | null;
@@ -460,6 +493,7 @@ export type Database = {
         };
         Update: {
           archived_at?: string | null;
+          closed_by_admin_at?: string | null;
           created_at?: string;
           current_step?: number;
           delivered_at?: string | null;
@@ -780,6 +814,55 @@ export type Database = {
       [_ in never]: never;
     };
     Functions: {
+      admin_accounts: {
+        Args: { p_limit?: number; p_offset?: number; p_search?: string; p_user?: string };
+        Returns: {
+          banned_until: string;
+          created_at: string;
+          display_name: string;
+          drafts: number;
+          email: string;
+          has_telegram: boolean;
+          id: string;
+          last_sign_in_at: string;
+          locale: string;
+          media_bytes: number;
+          opened: number;
+          plan_id: string;
+          plan_provider: string;
+          plan_until: string;
+          sealed: number;
+          total: number;
+          two_step: boolean;
+          unused_credits: number;
+        }[];
+      };
+      admin_letters: {
+        Args: {
+          p_filter?: string;
+          p_letter?: string;
+          p_limit?: number;
+          p_offset?: number;
+          p_owner?: string;
+        };
+        Returns: {
+          closed_by_admin_at: string;
+          created_at: string;
+          expires_at: string;
+          first_opened_at: string;
+          id: string;
+          lock_type: Database['public']['Enums']['lock_type'];
+          media_count: number;
+          owner_email: string;
+          owner_id: string;
+          owner_name: string;
+          published_at: string;
+          scheduled_at: string;
+          status: Database['public']['Enums']['letter_status'];
+          total: number;
+        }[];
+      };
+      admin_overview: { Args: { p_days?: number; p_timezone?: string }; Returns: Json };
       rate_limit_hit: {
         Args: { p_key: string; p_limit: number; p_window_seconds: number };
         Returns: boolean;

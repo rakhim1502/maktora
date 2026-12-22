@@ -123,6 +123,20 @@ export function getEmailHookSecret(): string | null {
   return value ? value : null;
 }
 
+/**
+ * Who may open the admin panel (/admin): account emails or account ids,
+ * separated by commas. Empty or unset: nobody, and the panel does not exist.
+ * Server-only; checked in features/admin/server/access.ts.
+ */
+export function getAdminAccounts(): ReadonlySet<string> {
+  return new Set(
+    (process.env.ADMIN_ACCOUNTS ?? '')
+      .split(',')
+      .map((entry) => entry.trim().toLowerCase())
+      .filter(Boolean),
+  );
+}
+
 export type OAuthProvider = 'google' | 'apple';
 
 /**

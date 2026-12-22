@@ -36,6 +36,7 @@ export const CLIENT_MESSAGES = {
   letter: ['recipient', 'studio.cities'],
   // The Telegram Mini App's entry (/tg).
   miniApp: ['miniApp'],
+  admin: ['admin'],
   desk: [
     'dashboard',
     'settings',

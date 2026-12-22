@@ -108,12 +108,19 @@ export function fakeSupabase() {
     })),
   };
   const storage = { from: vi.fn((_bucket: string) => bucket) };
-  const users = new Map<string, { id: string; email: string | null }>();
+  const users = new Map<
+    string,
+    { id: string; email: string | null; email_confirmed_at?: string | null }
+  >();
   const auth = {
     admin: {
       getUserById: vi.fn(async (id: string) => ({
         data: { user: users.get(id) ?? null },
         error: null,
+      })),
+      updateUserById: vi.fn(async (id: string, _changes: Record<string, unknown>) => ({
+        data: { user: users.get(id) ?? null },
+        error: null as { message: string } | null,
       })),
     },
   };

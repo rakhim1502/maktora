@@ -102,6 +102,8 @@ export const RATE_LIMITS = {
     windowSeconds: 600,
     whenUnavailable: 'deny',
   },
+  // The admin panel's changes, per admin.
+  adminPerUser: { name: 'admin:user', limit: 120, windowSeconds: 3600, whenUnavailable: 'deny' },
   // Telegram sign-in: requests per address (each one opens a chat with the
   // bot); test messages go through the bot.
   telegramPerIp: { name: 'telegram:ip', limit: 20, windowSeconds: 600, whenUnavailable: 'allow' },

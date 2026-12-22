@@ -13,7 +13,13 @@ export const EMAIL_ADD_ROUTE = '/api/auth/email-add';
 export const EMAIL_HOOK_ROUTE = '/api/auth/email-hook';
 
 /** Paths that need a signed-in user (checked again by every page and action). */
-export const PROTECTED_PREFIXES = ['/dashboard', '/create', '/letters', '/settings'] as const;
+export const PROTECTED_PREFIXES = [
+  '/dashboard',
+  '/create',
+  '/letters',
+  '/settings',
+  '/admin',
+] as const;
 
 export function isProtectedPath(pathname: string): boolean {
   return PROTECTED_PREFIXES.some(

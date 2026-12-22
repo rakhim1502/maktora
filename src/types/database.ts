@@ -33,6 +33,7 @@ export type RetiredLinkRow = Tables<'retired_links'>;
 export type TelegramAccountRow = Tables<'telegram_accounts'>;
 export type TelegramLoginRow = Tables<'telegram_logins'>;
 export type EmailLogRow = Tables<'email_log'>;
+export type AdminActionRow = Tables<'admin_actions'>;
 
 export type LetterStatus = Enums<'letter_status'>;
 export type LockType = Enums<'lock_type'>;

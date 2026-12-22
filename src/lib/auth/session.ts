@@ -28,6 +28,8 @@ export interface AuthState {
    * second step yet (it knows only the password or the email link).
    */
   needsSecondStep: boolean;
+  /** The session passed a second factor ("aal2"). The admin panel requires it. */
+  passedSecondStep: boolean;
 }
 
 /**
@@ -47,10 +49,16 @@ export const getAuthState = cache(async (): Promise<AuthState | null> => {
   if (error || typeof sub !== 'string' || sub.length === 0) return null;
   const email = data?.claims?.email;
   const user = { id: sub, email: typeof email === 'string' ? email : null };
-  if (data?.claims?.aal === 'aal2') return { user, needsSecondStep: false };
+  if (data?.claims?.aal === 'aal2') {
+    return { user, needsSecondStep: false, passedSecondStep: true };
+  }
 
   const profile = await supabase.from('profiles').select('id').eq('id', sub).maybeSingle();
-  return { user, needsSecondStep: !profile.error && !profile.data };
+  return {
+    user,
+    needsSecondStep: !profile.error && !profile.data,
+    passedSecondStep: false,
+  };
 });
 
 /**

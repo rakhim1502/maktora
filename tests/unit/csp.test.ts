@@ -22,6 +22,8 @@ describe('Content-Security-Policy', () => {
       '/settings/privacy',
       '/login/verify',
       '/dev/dashboard/all',
+      '/admin',
+      '/admin/users/x',
     ])
       expect(needsNonce(path), path).toBe(true);
     for (const path of ['/', '/pricing', '/templates/oq-ahd', '/login', '/letter', '/lettersx'])

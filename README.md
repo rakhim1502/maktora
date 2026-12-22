@@ -205,24 +205,25 @@ jobs) and the launch checklist are in [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
 
 Every variable is documented in [`.env.example`](.env.example). In short:
 
-| Variable                                       | Scope      | Purpose                                                                                                 |
-| ---------------------------------------------- | ---------- | ------------------------------------------------------------------------------------------------------- |
-| `NEXT_PUBLIC_APP_URL`                          | public     | Base URL for links, QR codes and emails                                                                 |
-| `NEXT_PUBLIC_SUPABASE_URL`                     | public     | Supabase project URL                                                                                    |
-| `NEXT_PUBLIC_SUPABASE_ANON_KEY`                | public     | Client key. Safe only because of RLS                                                                    |
-| `SUPABASE_SERVICE_ROLE_KEY`                    | **server** | Bypasses RLS. Server code only, guarded at runtime and by lint                                          |
-| `SUPABASE_PROJECT_REF`, `SUPABASE_DB_PASSWORD` | CLI        | Migrations (`pnpm db:push`) and types (`pnpm db:types`)                                                 |
-| `SUPABASE_POOLER_HOST`                         | CLI        | Optional. Session pooler host; by default taken from `supabase link`                                    |
-| `TOKEN_ENCRYPTION_KEY`                         | **server** | Encrypts stored share tokens. **Required to seal letters**; generate with `openssl rand -base64 32`     |
-| `UNLOCK_COOKIE_SECRET`                         | **server** | Signs the "letter unlocked" cookie. **Required to open locked letters**; at least 32 characters         |
-| `SEND_EMAIL_HOOK_SECRET`                       | **server** | Verifies Supabase's Send Email hook. Empty means the hook is off                                        |
-| `AUTH_GOOGLE_ENABLED`, `AUTH_APPLE_ENABLED`    | server     | Show the Google or Apple sign-in buttons. Only after configuring the provider                           |
-| `TELEGRAM_BOT_TOKEN`, `TELEGRAM_BOT_USERNAME`  | **server** | The Maktora bot: Telegram sign-in (phone number + code) and notifications. Both or neither              |
-| `CRON_SECRET`                                  | **server** | Authenticates `/api/cron/*`. Empty means every call is refused                                          |
-| `RESEND_API_KEY`, `EMAIL_FROM`                 | **server** | Email. If missing, nothing is sent and the app says so                                                  |
-| `MAKTORA_TEST_SITE`                            | server     | `true` only on a test site: no indexing, email optional. Never on the real launch                       |
-| `ENABLE_DEV_ROUTES`                            | server     | Enables `/dev/*` (component gallery, demo studio) in a production build. Never in real production       |
-| `CONTACT_EMAIL`                                | server     | Atelier inbox. If empty, every contact action is hidden. Read at build time: redeploy after changing it |
+| Variable                                       | Scope      | Purpose                                                                                                        |
+| ---------------------------------------------- | ---------- | -------------------------------------------------------------------------------------------------------------- |
+| `NEXT_PUBLIC_APP_URL`                          | public     | Base URL for links, QR codes and emails                                                                        |
+| `NEXT_PUBLIC_SUPABASE_URL`                     | public     | Supabase project URL                                                                                           |
+| `NEXT_PUBLIC_SUPABASE_ANON_KEY`                | public     | Client key. Safe only because of RLS                                                                           |
+| `SUPABASE_SERVICE_ROLE_KEY`                    | **server** | Bypasses RLS. Server code only, guarded at runtime and by lint                                                 |
+| `SUPABASE_PROJECT_REF`, `SUPABASE_DB_PASSWORD` | CLI        | Migrations (`pnpm db:push`) and types (`pnpm db:types`)                                                        |
+| `SUPABASE_POOLER_HOST`                         | CLI        | Optional. Session pooler host; by default taken from `supabase link`                                           |
+| `TOKEN_ENCRYPTION_KEY`                         | **server** | Encrypts stored share tokens. **Required to seal letters**; generate with `openssl rand -base64 32`            |
+| `UNLOCK_COOKIE_SECRET`                         | **server** | Signs the "letter unlocked" cookie. **Required to open locked letters**; at least 32 characters                |
+| `SEND_EMAIL_HOOK_SECRET`                       | **server** | Verifies Supabase's Send Email hook. Empty means the hook is off                                               |
+| `AUTH_GOOGLE_ENABLED`, `AUTH_APPLE_ENABLED`    | server     | Show the Google or Apple sign-in buttons. Only after configuring the provider                                  |
+| `TELEGRAM_BOT_TOKEN`, `TELEGRAM_BOT_USERNAME`  | **server** | The Maktora bot: Telegram sign-in (phone number + code) and notifications. Both or neither                     |
+| `CRON_SECRET`                                  | **server** | Authenticates `/api/cron/*`. Empty means every call is refused                                                 |
+| `RESEND_API_KEY`, `EMAIL_FROM`                 | **server** | Email. If missing, nothing is sent and the app says so                                                         |
+| `ADMIN_ACCOUNTS`                               | **server** | Who may open the admin panel (`/admin`): account emails or ids, comma separated. Empty means there is no panel |
+| `MAKTORA_TEST_SITE`                            | server     | `true` only on a test site: no indexing, email optional. Never on the real launch                              |
+| `ENABLE_DEV_ROUTES`                            | server     | Enables `/dev/*` (component gallery, demo studio) in a production build. Never in real production              |
+| `CONTACT_EMAIL`                                | server     | Atelier inbox. If empty, every contact action is hidden. Read at build time: redeploy after changing it        |
 
 The service-role key can only be imported inside `src/features/**/server/**` and
 `src/app/api/**` (an ESLint rule). It also throws if it is ever read in a browser.
@@ -298,6 +299,19 @@ minutes; see [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md#8-scheduled-jobs).
 Settings → Privacy can turn on two-step sign-in with an authenticator app
 (TOTP). Enable **Authentication → Multi-Factor → TOTP** in each Supabase
 project (it is on by default in new projects).
+
+### Admin panel
+
+`/admin` (`/en/admin`) is for the site's owner: numbers, accounts, letters as
+dates and states, and a log of every change. It never shows a letter's title,
+words or recipient. To open it:
+
+1. put your account's email in `ADMIN_ACCOUNTS` (`.env.local`, and Vercel);
+2. apply the migration `20261225100000_admin.sql` (`pnpm db:push`);
+3. turn on two-step sign-in in Settings → Privacy.
+
+Everyone else gets "page not found". `/dev/admin/overview` shows the panel over
+made-up data. Details: [docs/SECURITY.md](docs/SECURITY.md#admin-panel).
 
 ## Project structure
 

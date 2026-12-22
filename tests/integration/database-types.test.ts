@@ -7,6 +7,7 @@
 import { beforeAll, expect, it } from 'vitest';
 import type { PGlite } from '@electric-sql/pglite';
 import type {
+  AdminActionRow,
   Database,
   EmailLogRow,
   LetterChapterRow,
@@ -36,6 +37,15 @@ function columnsOf<Row>() {
 }
 
 const COLUMNS = {
+  admin_actions: columnsOf<AdminActionRow>()([
+    'id',
+    'admin_id',
+    'action',
+    'target_user',
+    'target_letter',
+    'detail',
+    'created_at',
+  ]),
   profiles: columnsOf<ProfileRow>()([
     'id',
     'display_name',
@@ -107,6 +117,7 @@ const COLUMNS = {
     'delivery_attempts',
     'reveal_notified_at',
     'reminder_sent_at',
+    'closed_by_admin_at',
   ]),
   letter_chapters: columnsOf<LetterChapterRow>()([
     'id',

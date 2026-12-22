@@ -15,6 +15,8 @@ const PAGES = [
   '/dev/studio/letter',
   '/dev/dashboard/all',
   '/dev/dashboard/privacy',
+  '/dev/admin/overview',
+  '/dev/admin/letters',
 ];
 
 for (const path of PAGES) {

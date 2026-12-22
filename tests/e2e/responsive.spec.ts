@@ -54,6 +54,14 @@ const PAGES = [
   { name: 'desk-detail-uz', path: '/dev/dashboard/detail' },
   { name: 'desk-account-uz', path: '/dev/dashboard/account' },
   { name: 'desk-privacy-en', path: '/en/dev/dashboard/privacy' },
+  // The owner's admin panel, through its fixture.
+  { name: 'admin-overview-uz', path: '/dev/admin/overview' },
+  { name: 'admin-overview-en', path: '/en/dev/admin/overview' },
+  { name: 'admin-users-uz', path: '/dev/admin/users' },
+  { name: 'admin-user-uz', path: '/dev/admin/user' },
+  { name: 'admin-letters-uz', path: '/dev/admin/letters' },
+  { name: 'admin-log-en', path: '/en/dev/admin/log' },
+  { name: 'admin-two-step-uz', path: '/dev/admin/two-step' },
 ] as const;
 
 async function settle(page: Page) {
