@@ -9,6 +9,12 @@ import {
   type TwoStepResult,
 } from '@/features/auth/server/two-step';
 import {
+  startTelegramAction,
+  testTelegramAction,
+  unlinkTelegramAction,
+  type TelegramActionResult,
+} from '@/features/auth/server/telegram-actions';
+import {
   changeEmailAction,
   deleteAccountAction,
   updateSettingsAction,
@@ -27,6 +33,11 @@ export interface SettingsServices {
   startTwoStep(): Promise<TwoStepResult<{ factorId: string; uri: string; secret: string }>>;
   confirmTwoStep(factorId: string, code: string): Promise<TwoStepResult>;
   disableTwoStep(code: string): Promise<TwoStepResult>;
+  /** Leaves for Telegram to link it (the page is replaced on success). */
+  linkTelegram(): Promise<TelegramActionResult>;
+  unlinkTelegram(): Promise<TelegramActionResult>;
+  /** Sends a test message through the bot. */
+  testTelegram(): Promise<TelegramActionResult>;
   /** Address of the export download (D8 "Hammasini yuklab olish"). */
   exportUrl: string;
   refresh(): void;
@@ -62,6 +73,9 @@ export function LiveSettingsServices({ children }: { children: ReactNode }) {
       startTwoStep: () => startTwoStepAction().catch(() => failed),
       confirmTwoStep: (id, code) => confirmTwoStepAction(id, code).catch(() => failed),
       disableTwoStep: (code) => disableTwoStepAction(code).catch(() => failed),
+      linkTelegram: () => startTelegramAction('link'),
+      unlinkTelegram: () => unlinkTelegramAction().catch(() => failed),
+      testTelegram: () => testTelegramAction().catch(() => failed),
       exportUrl: '/api/account/export',
       refresh: () => router.refresh(),
     }),

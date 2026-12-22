@@ -80,7 +80,8 @@ describe('account emails', () => {
     expect(email.text).toContain('Leyla');
     if (kind === 'reauthentication') expect(email.text).toContain('123456');
     else expect(email.text).toContain('token_hash=abc');
-    if (kind === 'emailChange') expect(email.text).toContain('new@example.com');
+    if (kind === 'emailChange' || kind === 'emailAdd')
+      expect(email.text).toContain('new@example.com');
   });
 
   it('greets in the account’s language and escapes the name', () => {
@@ -230,6 +231,16 @@ describe('Send Email Hook', () => {
     expect(sent[0]!.subject).toBe('Confirm your email · Maktora');
     expect(sent[0]!.text).toContain(confirmUrl(APP, 'th_1', 'signup', '/en/create'));
     expect(sent[0]!.idempotencyKey).toBe('msg_1');
+  });
+
+  it('never writes to a Telegram account’s placeholder address', async () => {
+    const { sent, deps: d } = deps();
+    const body = payload({ email_action_type: 'email_change', token_hash_new: 'th_cur' });
+    body.user.email = 'tg-42@telegram.maktora.invalid';
+    body.user.new_email = 'leyla@example.com';
+    const result = await handleEmailHook(request(body), d);
+    expect(result.status).toBe(200);
+    expect(sent.map((m) => m.to)).toEqual(['leyla@example.com']);
   });
 
   it('refuses unsigned or badly signed calls, and calls when no secret is set', async () => {

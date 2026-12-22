@@ -4,6 +4,7 @@ import { useTranslations } from 'next-intl';
 import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
 import { ButtonLink } from '@/components/ui/button-link';
 import { Button } from '@/components/ui/button';
+import { InlineMessage } from '@/components/ui/inline-message';
 import { useToast } from '@/components/ui/toast';
 import { routes } from '@/config/routes';
 import type { Entitlements } from '@/features/billing/entitlements';
@@ -20,6 +21,7 @@ import {
 import { useLocale } from 'next-intl';
 import { cn } from '@/lib/utils/cn';
 import { useSettingsServices } from './services';
+import { TelegramControls } from './telegram-section';
 import { TwoStepControl } from './two-step';
 
 /**
@@ -156,10 +158,16 @@ export function AccountSettingsView({
   settings,
   plan,
   planRenewsOn,
+  notices = {},
 }: {
   settings: AccountSettings;
   plan: Pick<Entitlements, 'label' | 'source' | 'unusedCredits'>;
   planRenewsOn: string | null;
+  /** Results of returning from Telegram or from an email link. */
+  notices?: {
+    telegram?: 'linked' | 'taken' | 'failed' | null;
+    email?: 'added' | 'taken' | 'expired' | null;
+  };
 }) {
   const t = useTranslations('settings.account');
   const { values, save, services, toast, errorText } = useSaver(settings);
@@ -210,6 +218,15 @@ export function AccountSettingsView({
   return (
     <div className="flex flex-col">
       <SettingsSection title={t('profile.title')} intro={t('profile.intro')} first>
+        {notices.email ? (
+          <InlineMessage tone={notices.email === 'added' ? 'success' : 'error'}>
+            {notices.email === 'added'
+              ? t('profile.emailAdded')
+              : notices.email === 'taken'
+                ? t('profile.emailTaken')
+                : t('profile.emailAddExpired')}
+          </InlineMessage>
+        ) : null}
         <div className="grid gap-[18px] tablet:grid-cols-2">
           <div className="flex flex-col gap-1.5">
             <label htmlFor={`${ids}-name`} className="text-[13px] text-ink-soft">
@@ -263,14 +280,18 @@ export function AccountSettingsView({
             <span id={`${ids}-email-note`} className="text-[12px] leading-[1.5] text-ink-muted">
               {emailState === 'sent' ? (
                 <span role="status" className="text-success">
-                  {t('profile.emailSent', { email: email.trim() })}
+                  {settings.email
+                    ? t('profile.emailSent', { email: email.trim() })
+                    : t('profile.emailAddSent', { email: email.trim() })}
                 </span>
               ) : emailError ? (
                 <span role="alert" className="text-error">
                   {emailError}
                 </span>
-              ) : (
+              ) : settings.email ? (
                 t('profile.emailNote')
+              ) : (
+                t('profile.emailNoneNote')
               )}
             </span>
             {email.trim() &&
@@ -283,7 +304,7 @@ export function AccountSettingsView({
                 className="self-start"
                 loading={emailState === 'saving'}
               >
-                {t('profile.emailChange')}
+                {settings.email ? t('profile.emailChange') : t('profile.emailAdd')}
               </Button>
             ) : null}
           </form>
@@ -331,6 +352,20 @@ export function AccountSettingsView({
           </div>
         </div>
       </SettingsSection>
+
+      {settings.telegram.available || settings.telegram.linked ? (
+        <SettingsSection title={t('telegram.title')} intro={t('telegram.intro')}>
+          <TelegramControls
+            telegram={settings.telegram}
+            hasEmail={settings.email !== null}
+            channel={values.notifyChannel}
+            onChannel={(channel) =>
+              void save({ notifyChannel: channel }, { notifyChannel: channel })
+            }
+            initialNotice={notices.telegram ?? null}
+          />
+        </SettingsSection>
+      ) : null}
 
       <SettingsSection title={t('notifications.title')} intro={t('notifications.intro')}>
         <SwitchRow

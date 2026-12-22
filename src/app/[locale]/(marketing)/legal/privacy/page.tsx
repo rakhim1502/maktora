@@ -5,7 +5,14 @@ import { routes } from '@/config/routes';
 import { resolveLocaleParam, type LocaleParams } from '@/i18n/params';
 import { pageMetadata } from '@/lib/seo/page-metadata';
 
-const COMMITMENTS = ['private', 'neverRead', 'recipients', 'noTracking', 'control'] as const;
+const COMMITMENTS = [
+  'private',
+  'neverRead',
+  'recipients',
+  'noTracking',
+  'telegram',
+  'control',
+] as const;
 
 export async function generateMetadata({ params }: { params: LocaleParams }): Promise<Metadata> {
   const locale = await resolveLocaleParam(params);
@@ -35,7 +42,7 @@ export default async function PrivacyPage({ params }: { params: LocaleParams }) 
               className="flex gap-5 border-b border-ink/16 py-5 text-[16px] leading-[1.7]"
             >
               <span aria-hidden className="w-6 shrink-0 font-serif text-[20px] text-gold-ink">
-                {['i', 'ii', 'iii', 'iv', 'v'][index]}
+                {['i', 'ii', 'iii', 'iv', 'v', 'vi'][index]}
               </span>
               <span>{t(`privacy.commitments.${key}`)}</span>
             </li>

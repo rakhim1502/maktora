@@ -24,8 +24,17 @@ export async function generateMetadata({ params }: { params: LocaleParams }): Pr
 }
 
 /** D7 · Hisob: profile, signature, notifications and plan. */
-export default async function AccountPage({ params }: { params: LocaleParams }) {
+export default async function AccountPage({
+  params,
+  searchParams,
+}: {
+  params: LocaleParams;
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+}) {
   const locale = await resolveLocaleParam(params);
+  const query = await searchParams;
+  const telegramNotice = pick(query.telegram, ['linked', 'taken', 'failed'] as const);
+  const emailNotice = pick(query.email, ['added', 'taken', 'expired'] as const);
   const user = await requireUser(locale, getPathname({ href: dashboardRoutes.account, locale }));
   const [settings, entitlements] = await Promise.all([
     getAccountSettings(user.id),
@@ -47,8 +56,16 @@ export default async function AccountPage({ params }: { params: LocaleParams }) 
             unusedCredits: entitlements.unusedCredits,
           }}
           planRenewsOn={null}
+          notices={{ telegram: telegramNotice, email: emailNotice }}
         />
       </LiveSettingsServices>
     </DeskPage>
   );
+}
+
+/** A query value from a known list, or null (anything else is ignored). */
+function pick<T extends string>(value: unknown, allowed: readonly T[]): T | null {
+  return typeof value === 'string' && (allowed as readonly string[]).includes(value)
+    ? (value as T)
+    : null;
 }

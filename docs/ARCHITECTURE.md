@@ -221,6 +221,18 @@ development fallback that prints the message and reports `not_sent`. SMS
 (Eskiz) can be added later as another provider for the `sms` channel without
 changing callers. Every send is logged with a hashed address.
 
+Notifications to a sender go through `notifyOwner`
+(`src/features/notifications/server/notify-owner.ts`): it tries the channel the
+sender chose (`profiles.notify_channel`), then the other one, and never writes
+to a Telegram account's placeholder address. The Telegram channel is the
+Maktora bot (`src/lib/telegram/bot.ts`); the same message parts feed the email
+and the bot (`letterMessageParts`).
+
+Telegram sign-in: `src/lib/telegram/oidc.ts` (PKCE, code exchange, ID token
+check), `src/features/auth/server/telegram.ts` (find or create the account,
+open the session), `src/features/auth/server/telegram-actions.ts` and
+`src/app/api/auth/telegram/callback/route.ts`. See SECURITY.md.
+
 ## Testing
 
 | Layer       | Tool             | What it covers                                                                                                                                                                |

@@ -241,6 +241,15 @@ Status of each phase in the approved plan ([PHASE-0-AUDIT.md](PHASE-0-AUDIT.md))
 - Sign-up emails do not go out on a test site, so it is used with an account that already exists on `maktora-dev`.
 - Setup steps: docs/DEPLOYMENT.md, "A test site before the launch". Remove the variable for the real launch; the launch checklist says so.
 
+## Telegram sign-in and bot notifications (2026-12-22)
+
+- "Telegram orqali davom etish" on sign-in and registration (Telegram's OpenID Connect with PKCE; ID token checked on the server). New accounts need no email.
+- Notifications (sealed, opened, reply, reveal, reminder) go through the Maktora bot to Telegram accounts, by email to others; the channel can be chosen in Settings → Account. A blocked bot falls back to email.
+- Settings → Account: link and unlink Telegram, choose the channel, open the bot, send a test; Telegram accounts can add an email through a signed link.
+- Privacy page: the Telegram ID and name are the only things stored.
+- Migration `20261223100000_telegram.sql`. Tests: `tests/unit/telegram.test.ts`, `tests/integration/telegram-{flow,settings,database}.test.ts`.
+- Not yet tried against Telegram itself: it needs a bot registered for an https address (the test site).
+
 ## Known issues and gaps
 
 - **Supabase Cloud: verified except email.** All seven migrations are applied on `maktora-dev`. `pnpm test:live` (2026-12-22, 4 tests) covers sign-in, the studio, photo, voice and film uploads, a question lock, a scheduled reveal, sealing, the full ceremony with the wax seal, a written reply, the desk, revoking, two-step sign-in with a real authenticator code, and account deletion. Not yet tried: sign-up and its email links, and the email hook (no email provider on dev yet). The `email_change` hook mapping must still be confirmed.

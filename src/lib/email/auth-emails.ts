@@ -16,6 +16,8 @@ export const AUTH_EMAIL_KINDS = [
   'recovery',
   'emailChange',
   'reauthentication',
+  // Not from Supabase: confirms an email added to a Telegram account (ours).
+  'emailAdd',
 ] as const;
 export type AuthEmailKind = (typeof AUTH_EMAIL_KINDS)[number];
 
@@ -27,7 +29,7 @@ export interface AuthEmailInput {
   url?: string;
   /** The one-time code (reauthentication). */
   code?: string;
-  /** emailChange: the address being changed to. */
+  /** emailChange, emailAdd: the address being changed to or added. */
   newEmail?: string;
 }
 
@@ -46,7 +48,9 @@ export function renderAuthEmail(input: AuthEmailInput): {
 
   const paragraphs = [
     name ? t('greetingNamed', { name }) : t('greeting'),
-    k === 'emailChange' ? t('emailChange.body', { email: input.newEmail ?? '' }) : t(`${k}.body`),
+    k === 'emailChange' || k === 'emailAdd'
+      ? t(`${k}.body`, { email: input.newEmail ?? '' })
+      : t(`${k}.body`),
   ];
 
   if (k === 'reauthentication') {

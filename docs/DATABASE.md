@@ -161,6 +161,17 @@ addresses. The email log stores the kind, a hash of the recipient address, the
 provider, the outcome and the provider's message id. It never stores the address
 or the content.
 
+### telegram_accounts
+
+One row per account that uses Telegram: `user_id` (primary key, deleted with
+the account), `telegram_id` (unique), `display_name`, `messages_allowed`
+(false once Telegram reports the bot blocked), `linked_at`, `updated_at`.
+Server only: RLS on, no policies, no grants to `anon` or `authenticated`.
+
+`profiles.notify_channel` (`email` | `telegram`, default `email`) says where
+notifications go first; users may update it. `email_log.channel` records which
+channel a message went by (`provider` may now be `telegram`).
+
 ### retired_links
 
 The SHA-256 of every link that stopped working (`token_hash`, primary key) and
@@ -225,6 +236,11 @@ What this means in practice:
 
 - `retired_links` and the `letters_retire_link` trigger
   (`private.retire_letter_link()`), described above.
+
+### Telegram (migration `20261223100000_telegram.sql`)
+
+- `telegram_accounts`, `profiles.notify_channel`, `email_log.channel`,
+  described above.
 
 ## Storage
 

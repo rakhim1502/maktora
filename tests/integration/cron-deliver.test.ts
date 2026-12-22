@@ -175,7 +175,10 @@ describe('scheduled delivery', () => {
       const scan = state.admin.find('letters', 'select')[2]!;
       expect(scan.filters).toContainEqual(['is', 'reminder_sent_at', null]);
       expect(scan.filters).toContainEqual(['is', 'first_opened_at', null]);
-      const wanting = state.admin.find('profiles', 'select').at(-1)!;
+      // (The other profiles read is the notifier asking where the sender reads.)
+      const wanting = state.admin
+        .find('profiles', 'select')
+        .find((q) => q.filters.some((f) => f[1] === 'notify_before_reveal'))!;
       expect(wanting.filters).toContainEqual(['eq', 'notify_before_reveal', true]);
       const [claim] = state.admin.find('letters', 'update');
       expect(claim!.filters).toContainEqual(['is', 'reminder_sent_at', null]);

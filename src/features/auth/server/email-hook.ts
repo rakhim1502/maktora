@@ -2,6 +2,7 @@ import 'server-only';
 
 import { z } from 'zod';
 import { renderAuthEmail, type AuthEmailKind } from '@/lib/email/auth-emails';
+import { isPlaceholderEmail } from '../telegram-identity';
 import type { EmailMessage, SendResult } from '@/lib/notifications/types';
 import { safeNextPath } from '@/lib/security/redirect';
 import { decodeWebhookSecret, verifyWebhook, type WebhookRequest } from '@/lib/security/webhooks';
@@ -173,6 +174,9 @@ export async function handleEmailHook(
   }
 
   for (const message of messages) {
+    // A Telegram account's placeholder address can never receive mail: there
+    // is nobody to write to (e.g. the "current address" half of an email change).
+    if (isPlaceholderEmail(message.to)) continue;
     const result = await deps.send(message);
     if (result.status === 'failed') return failure(500, 'The email could not be sent.');
     // No provider: in production, tell Supabase so the user sees an error

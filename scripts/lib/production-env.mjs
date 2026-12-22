@@ -66,7 +66,7 @@ export function checkProductionEnv(env) {
   const serviceKey = get('SUPABASE_SERVICE_ROLE_KEY');
   for (const [name, value] of Object.entries(env)) {
     if (!name.startsWith('NEXT_PUBLIC_')) continue;
-    if (/SERVICE|SECRET|PASSWORD|PRIVATE|RESEND/u.test(name)) {
+    if (/SERVICE|SECRET|PASSWORD|PRIVATE|RESEND|TOKEN/u.test(name)) {
       errors.push(
         `${name} looks like a secret but is public (NEXT_PUBLIC_ goes into the browser).`,
       );
@@ -129,6 +129,35 @@ export function checkProductionEnv(env) {
     warnings.push(
       'SEND_EMAIL_HOOK_SECRET is not set: account emails come from Supabase (English only), not Maktora.',
     );
+  }
+
+  // Telegram (optional): sign-in needs both client values; notifications the bot token.
+  const tgId = get('TELEGRAM_CLIENT_ID');
+  const tgSecret = get('TELEGRAM_CLIENT_SECRET');
+  const tgToken = get('TELEGRAM_BOT_TOKEN');
+  if (tgId || tgSecret) {
+    if (!tgId || !tgSecret) {
+      errors.push(
+        'TELEGRAM_CLIENT_ID and TELEGRAM_CLIENT_SECRET go together (BotFather → Login Widget).',
+      );
+    } else if (!/^\d{1,20}$/u.test(tgId)) {
+      errors.push('TELEGRAM_CLIENT_ID must be the bot id (digits only).');
+    }
+    if (!tgToken) {
+      warnings.push(
+        'TELEGRAM_BOT_TOKEN is not set: people who sign in with Telegram get no notifications.',
+      );
+    }
+  }
+  if (tgToken) {
+    if (!/^\d+:[\w-]{20,}$/u.test(tgToken)) {
+      errors.push('TELEGRAM_BOT_TOKEN does not look like a bot token (123456:ABC…).');
+    } else if (tgId && tgToken.split(':')[0] !== tgId) {
+      errors.push('TELEGRAM_BOT_TOKEN and TELEGRAM_CLIENT_ID belong to different bots.');
+    }
+    if (!get('TELEGRAM_BOT_USERNAME')) {
+      warnings.push('TELEGRAM_BOT_USERNAME is not set: the settings cannot link to the bot.');
+    }
   }
 
   // Development switches

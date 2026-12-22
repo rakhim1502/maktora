@@ -54,6 +54,47 @@ and optional Google or Apple sign-in.
   proxy sends visitors without a session cookie to sign-in. That is only a
   shortcut; each page verifies the user itself with `requireUser()`.
 
+### Telegram sign-in
+
+"Continue with Telegram" uses Telegram's OpenID Connect (authorization code
+with PKCE), not the old login widget.
+
+- **Start** (`startTelegramAction`): a fresh random `state` and PKCE verifier
+  (32 bytes each) go into an HTTP-only, SameSite=Lax cookie scoped to
+  `/api/auth/telegram`, valid 10 minutes, together with the intent (sign in or
+  link), the safe next path and, for linking, the signed-in user's id.
+- **Callback** (`/api/auth/telegram/callback`): the cookie is deleted at once;
+  the `state` must match it (constant-time). The code is exchanged on the
+  server with the client secret and the verifier. The ID token's signature is
+  checked against Telegram's published keys (RS256/ES256), with issuer
+  `https://oauth.telegram.org`, audience = our bot id, expiry and an age of at
+  most 10 minutes. Anything else goes to sign-in with the generic error.
+- **The session:** the account is found by its Telegram id
+  (`telegram_accounts`, unique) or created with a placeholder address
+  `tg-<id>@telegram.maktora.invalid` (the reserved `.invalid` domain, so it
+  can never be delivered). The server then makes a one-time sign-in token with
+  the service role and verifies it at once, which sets the normal Supabase
+  session cookie. No email is sent; the token never leaves the server. Two-step
+  sign-in still applies: an account with an authenticator goes on to
+  `/login/verify`.
+- **Linking** happens only when the user signed in at the callback is the one
+  who started it, and never takes a Telegram id that belongs to another
+  account.
+- **Unlinking** is refused while the account has no real email, so it can
+  always be signed into.
+- **Adding an email** to a Telegram account: Supabase's own email change would
+  also write to the placeholder, so Maktora sends one link to the new address,
+  signed with HMAC (key derived from `TOKEN_ENCRYPTION_KEY` for this purpose
+  only), valid 24 hours. It sets the address, confirmed, only if the account
+  still has its placeholder.
+- **What is stored:** the Telegram id and name. No username, photo or phone.
+  The email hook skips placeholder addresses.
+- **The bot** writes only to people who linked Telegram, only about their own
+  letters (or a test they ask for). If Telegram says the bot is blocked, it
+  stops trying until the person signs in with Telegram or sends a test again,
+  and the notification goes by email if there is a real address. Bot tokens
+  and chat contents are never logged; the log keeps a hash of the chat id.
+
 ### Account emails
 
 With the Send Email hook on, Supabase posts each account email to

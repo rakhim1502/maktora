@@ -1,3 +1,5 @@
+import { realEmail } from '@/features/auth/telegram-identity';
+import { createAdminClient } from '@/lib/supabase/admin';
 import { NextResponse } from 'next/server';
 import { getCurrentUser } from '@/lib/auth/session';
 import { isSupabaseConfigured } from '@/lib/env';
@@ -97,9 +99,27 @@ export async function GET() {
   const byLetter = <T extends { letter_id: string | null }>(rows: T[] | null, id: string) =>
     (rows ?? []).filter((r) => r.letter_id === id).map(({ letter_id: _, ...rest }) => rest);
 
+  // Telegram link (server-only table, read for this verified user).
+  let telegram: { telegramId: number; name: string | null; linkedAt: string } | null = null;
+  try {
+    const { data } = await createAdminClient()
+      .from('telegram_accounts')
+      .select('telegram_id, display_name, linked_at')
+      .eq('user_id', user.id)
+      .maybeSingle();
+    if (data)
+      telegram = {
+        telegramId: data.telegram_id,
+        name: data.display_name,
+        linkedAt: data.linked_at,
+      };
+  } catch {
+    // Without the service key there is no Telegram link to export.
+  }
+
   const body = {
     exportedAt: new Date().toISOString(),
-    account: { email: user.email, ...profile.data },
+    account: { email: realEmail(user.email), telegram, ...profile.data },
     plan: { subscriptions: subs.data, letterCredits: credits.data },
     letters: ((letters.data ?? []) as unknown as ({ id: string } & Record<string, unknown>)[]).map(
       (letter) => ({

@@ -3,12 +3,12 @@
 import { cookies } from 'next/headers';
 import { z } from 'zod';
 import { getPublicEnv } from '@/lib/env';
-import { renderLetterEmail } from '@/lib/email/letter-emails';
+import type { LetterEmailInput } from '@/lib/email/letter-emails';
 import { MEDIA_BUCKET } from '@/features/letters/server/queries';
 import { verifyLockAnswer, verifyLockPassword } from '@/features/letters/server/secrets';
 import { AFTER_FIRST_OPEN_GRACE_MS } from '@/features/letters/schedule';
 import { HINT_AFTER_ATTEMPTS, LOCK_PASSWORD_MAX } from '@/features/letters/lock';
-import { sendEmail } from '@/features/notifications/server/send-email';
+import { notifyOwner } from '@/features/notifications/server/notify-owner';
 import { checkRateLimit, clientIp, RATE_LIMITS } from '@/features/security/server/rate-limit';
 import {
   REACTION_MESSAGE_MAX,
@@ -174,14 +174,13 @@ export async function openLetterAction(
         admin,
         letter.owner_id,
         profile?.locale,
-        (locale, dashboardUrl) =>
-          renderLetterEmail({
-            kind: 'opened',
-            locale,
-            senderName: profile?.display_name ?? null,
-            recipientName: letter.recipient_name ?? '',
-            dashboardUrl,
-          }),
+        (locale, dashboardUrl) => ({
+          kind: 'opened',
+          locale,
+          senderName: profile?.display_name ?? null,
+          recipientName: letter.recipient_name ?? '',
+          dashboardUrl,
+        }),
         'letter.opened',
       );
     }
@@ -286,16 +285,15 @@ export async function sendReactionAction(
       admin,
       letter.owner_id,
       profile?.locale,
-      (locale, dashboardUrl) =>
-        renderLetterEmail({
-          kind: 'reaction',
-          locale,
-          senderName: profile?.display_name ?? null,
-          recipientName: letter.recipient_name ?? '',
-          reaction: parsed.data.reaction,
-          wroteMessage: parsed.data.message !== null,
-          dashboardUrl,
-        }),
+      (locale, dashboardUrl) => ({
+        kind: 'reaction',
+        locale,
+        senderName: profile?.display_name ?? null,
+        recipientName: letter.recipient_name ?? '',
+        reaction: parsed.data.reaction,
+        wroteMessage: parsed.data.message !== null,
+        dashboardUrl,
+      }),
       'letter.reaction',
     );
   }
@@ -347,20 +345,15 @@ async function notifySender(
   admin: Gate['admin'],
   ownerId: string,
   profileLocale: string | undefined,
-  render: (
-    locale: 'uz' | 'en',
-    dashboardUrl: string,
-  ) => { subject: string; html: string; text: string },
+  build: (locale: 'uz' | 'en', dashboardUrl: string) => LetterEmailInput,
   kind: string,
 ): Promise<void> {
   try {
-    const owner = await admin.auth.admin.getUserById(ownerId);
-    const to = owner.data.user?.email;
-    if (!to) return;
     const locale = profileLocale === 'en' ? 'en' : 'uz';
     const dashboardUrl = `${getPublicEnv().NEXT_PUBLIC_APP_URL}${locale === 'en' ? '/en' : ''}/dashboard`;
-    await sendEmail({ to, ...render(locale, dashboardUrl), kind });
+    // By email or through the Maktora bot, whichever the sender reads.
+    await notifyOwner(admin, ownerId, kind, build(locale, dashboardUrl));
   } catch {
-    // Best effort: the opening or reply is recorded whether or not the email goes out.
+    // Best effort: the opening or reply is recorded whether or not the message goes out.
   }
 }

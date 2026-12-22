@@ -126,4 +126,56 @@ describe('production settings check', () => {
       expect(errors.join(' ')).toContain('RESEND_API_KEY');
     }
   });
+
+  describe('Telegram', () => {
+    const telegram = {
+      TELEGRAM_CLIENT_ID: '7123456789',
+      TELEGRAM_CLIENT_SECRET: 'client-secret-from-botfather',
+      TELEGRAM_BOT_TOKEN: '7123456789:AAH-throwaway_token_value_1234',
+      TELEGRAM_BOT_USERNAME: 'maktora_bot',
+    };
+
+    it('is optional, and passes when complete', () => {
+      expect(checkProductionEnv({ ...complete(), ...telegram })).toEqual({
+        errors: [],
+        warnings: [],
+      });
+    });
+
+    it('needs both client values, and the id in digits', () => {
+      const { errors } = checkProductionEnv({ ...complete(), TELEGRAM_CLIENT_ID: '7123456789' });
+      expect(errors.join(' ')).toContain('TELEGRAM_CLIENT_SECRET');
+      const named = checkProductionEnv({ ...complete(), ...telegram, TELEGRAM_CLIENT_ID: '@bot' });
+      expect(named.errors.join(' ')).toContain('digits');
+    });
+
+    it('catches a token from another bot or of the wrong shape', () => {
+      const other = checkProductionEnv({
+        ...complete(),
+        ...telegram,
+        TELEGRAM_BOT_TOKEN: '999:AAH-throwaway_token_value_1234',
+      });
+      expect(other.errors.join(' ')).toContain('different bots');
+      const shape = checkProductionEnv({ ...complete(), ...telegram, TELEGRAM_BOT_TOKEN: 'nope' });
+      expect(shape.errors.join(' ')).toContain('TELEGRAM_BOT_TOKEN');
+    });
+
+    it('warns when sign-in has no bot for notifications', () => {
+      const { errors, warnings } = checkProductionEnv({
+        ...complete(),
+        TELEGRAM_CLIENT_ID: telegram.TELEGRAM_CLIENT_ID,
+        TELEGRAM_CLIENT_SECRET: telegram.TELEGRAM_CLIENT_SECRET,
+      });
+      expect(errors).toEqual([]);
+      expect(warnings.join(' ')).toContain('TELEGRAM_BOT_TOKEN');
+    });
+
+    it('refuses the bot token under a public name', () => {
+      const { errors } = checkProductionEnv({
+        ...complete(),
+        NEXT_PUBLIC_TELEGRAM_BOT_TOKEN: telegram.TELEGRAM_BOT_TOKEN,
+      });
+      expect(errors.join(' ')).toContain('NEXT_PUBLIC_TELEGRAM_BOT_TOKEN');
+    });
+  });
 });

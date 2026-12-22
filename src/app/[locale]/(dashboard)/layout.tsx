@@ -1,3 +1,4 @@
+import { realEmail } from '@/features/auth/telegram-identity';
 import type { ReactNode } from 'react';
 import { DashNav } from '@/components/dashboard/dash-nav';
 import { LiveDashboardServices } from '@/components/dashboard/live-services';
@@ -38,7 +39,7 @@ export default async function DashboardLayout({
       <div className="min-h-dvh bg-ivory grain studio:grid studio:grid-cols-[248px_minmax(0,1fr)]">
         <DashNav
           name={profile?.display_name ?? null}
-          email={user.email}
+          email={realEmail(user.email)}
           plan={entitlements.label}
           counts={{
             all: counts.all,

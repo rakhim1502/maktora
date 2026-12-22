@@ -63,9 +63,12 @@ vi.mock('@/features/letters/server/queries', () => ({
 }));
 const delivery = vi.hoisted(() => ({
   deliverLetterEmail: vi.fn(async () => 'emailNow' as const),
-  sendSealedEmail: vi.fn(async () => undefined),
 }));
 vi.mock('@/features/letters/server/delivery', () => delivery);
+const notify = vi.hoisted(() => ({
+  notifyOwner: vi.fn(async () => ({ channel: 'email' as const, result: null })),
+}));
+vi.mock('@/features/notifications/server/notify-owner', () => notify);
 vi.mock('next-intl/server', () => ({ getLocale: async () => 'uz' }));
 vi.mock('@/i18n/navigation', () => ({
   getPathname: ({ href, locale }: { href: string; locale: string }) =>
@@ -113,7 +116,7 @@ beforeEach(() => {
   state.db = fakeSupabase();
   state.admin = fakeSupabase();
   delivery.deliverLetterEmail.mockClear();
-  delivery.sendSealedEmail.mockClear();
+  notify.notifyOwner.mockClear();
 });
 afterEach(() => {
   vi.unstubAllEnvs();
@@ -633,9 +636,13 @@ describe('sealing a letter', () => {
       ['eq', 'status', 'draft'],
       ['is', 'first_opened_at', null],
     ]);
-    expect(delivery.sendSealedEmail).toHaveBeenCalledWith(
+    // The sealed note goes to the owner, by email or the bot (notifyOwner decides).
+    expect(notify.notifyOwner).toHaveBeenCalledWith(
+      expect.anything(),
+      USER.id,
+      'letter.sealed',
       expect.objectContaining({
-        to: USER.email,
+        kind: 'sealed',
         delivery: 'link',
         studioUrl: expect.stringMatching(/\/sent$/u),
       }),
@@ -685,7 +692,7 @@ describe('sealing a letter', () => {
       ['is', 'consumed_at', null],
     ]);
     expect(giveBack!.payload).toEqual({ consumed_at: null, letter_id: null });
-    expect(delivery.sendSealedEmail).not.toHaveBeenCalled();
+    expect(notify.notifyOwner).not.toHaveBeenCalled();
   });
 
   it('emails the recipient now, or leaves it for the reveal time', async () => {

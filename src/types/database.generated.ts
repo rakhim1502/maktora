@@ -15,6 +15,7 @@ export type Database = {
     Tables: {
       email_log: {
         Row: {
+          channel: string;
           created_at: string;
           error: string | null;
           id: string;
@@ -26,6 +27,7 @@ export type Database = {
         };
         ComputedFields: never;
         Insert: {
+          channel?: string;
           created_at?: string;
           error?: string | null;
           id?: string;
@@ -36,6 +38,7 @@ export type Database = {
           to_hash: string;
         };
         Update: {
+          channel?: string;
           created_at?: string;
           error?: string | null;
           id?: string;
@@ -514,6 +517,7 @@ export type Database = {
           id: string;
           locale: string;
           notify_before_reveal: boolean;
+          notify_channel: string;
           notify_on_open: boolean;
           notify_on_reaction: boolean;
           notify_product: boolean;
@@ -532,6 +536,7 @@ export type Database = {
           id: string;
           locale?: string;
           notify_before_reveal?: boolean;
+          notify_channel?: string;
           notify_on_open?: boolean;
           notify_on_reaction?: boolean;
           notify_product?: boolean;
@@ -549,6 +554,7 @@ export type Database = {
           id?: string;
           locale?: string;
           notify_before_reveal?: boolean;
+          notify_channel?: string;
           notify_on_open?: boolean;
           notify_on_reaction?: boolean;
           notify_product?: boolean;
@@ -626,6 +632,34 @@ export type Database = {
           provider?: string | null;
           provider_ref?: string | null;
           status?: string;
+          updated_at?: string;
+          user_id?: string;
+        };
+        Relationships: [];
+      };
+      telegram_accounts: {
+        Row: {
+          display_name: string | null;
+          linked_at: string;
+          messages_allowed: boolean;
+          telegram_id: number;
+          updated_at: string;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          display_name?: string | null;
+          linked_at?: string;
+          messages_allowed?: boolean;
+          telegram_id: number;
+          updated_at?: string;
+          user_id: string;
+        };
+        Update: {
+          display_name?: string | null;
+          linked_at?: string;
+          messages_allowed?: boolean;
+          telegram_id?: number;
           updated_at?: string;
           user_id?: string;
         };

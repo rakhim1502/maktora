@@ -125,6 +125,12 @@ In **Authentication → Providers → Email** (or **Sign In / Providers**):
 **Authentication → Providers** and set `AUTH_GOOGLE_ENABLED=true` or
 `AUTH_APPLE_ENABLED=true`.
 
+**Telegram sign-in** appears once `TELEGRAM_CLIENT_ID` and
+`TELEGRAM_CLIENT_SECRET` are set; notifications through the bot also need
+`TELEGRAM_BOT_TOKEN`. Telegram only redirects to an https address registered
+with the bot, so it can be tried on the test site, not on localhost. Setup:
+docs/DEPLOYMENT.md, "Telegram".
+
 ### 3. Apply migrations
 
 The schema, RLS policies, storage buckets and storage policies are SQL files in
@@ -209,6 +215,8 @@ Every variable is documented in [`.env.example`](.env.example). In short:
 | `UNLOCK_COOKIE_SECRET`                         | **server** | Signs the "letter unlocked" cookie. **Required to open locked letters**; at least 32 characters         |
 | `SEND_EMAIL_HOOK_SECRET`                       | **server** | Verifies Supabase's Send Email hook. Empty means the hook is off                                        |
 | `AUTH_GOOGLE_ENABLED`, `AUTH_APPLE_ENABLED`    | server     | Show the Google or Apple sign-in buttons. Only after configuring the provider                           |
+| `TELEGRAM_CLIENT_ID`, `TELEGRAM_CLIENT_SECRET` | **server** | "Continue with Telegram" (Telegram's OpenID Connect). Both or neither                                   |
+| `TELEGRAM_BOT_TOKEN`, `TELEGRAM_BOT_USERNAME`  | **server** | The bot that sends notifications to Telegram accounts; the same bot as the client id                    |
 | `CRON_SECRET`                                  | **server** | Authenticates `/api/cron/*`. Empty means every call is refused                                          |
 | `RESEND_API_KEY`, `EMAIL_FROM`                 | **server** | Email. If missing, nothing is sent and the app says so                                                  |
 | `MAKTORA_TEST_SITE`                            | server     | `true` only on a test site: no indexing, email optional. Never on the real launch                       |

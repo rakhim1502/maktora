@@ -102,6 +102,15 @@ export const RATE_LIMITS = {
     windowSeconds: 600,
     whenUnavailable: 'deny',
   },
+  // Telegram: each return from Telegram makes a token request and may create
+  // an account; test messages go through the bot.
+  telegramPerIp: { name: 'telegram:ip', limit: 20, windowSeconds: 600, whenUnavailable: 'allow' },
+  telegramTestPerUser: {
+    name: 'telegram-test:user',
+    limit: 5,
+    windowSeconds: 600,
+    whenUnavailable: 'deny',
+  },
 } as const satisfies Record<string, RateLimitRule>;
 
 /** Returns true when the request may proceed. */

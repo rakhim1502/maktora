@@ -19,7 +19,8 @@ import { checkRateLimit, RATE_LIMITS } from '@/features/security/server/rate-lim
 import { checkReadiness, hasBlockers } from '../readiness';
 import { linkExpiresAt, zonedToUtc } from '../schedule';
 import { studioPath } from '../steps';
-import { deliverLetterEmail, sendSealedEmail, type DeliveryOutcome } from './delivery';
+import { notifyOwner } from '@/features/notifications/server/notify-owner';
+import { deliverLetterEmail, type DeliveryOutcome } from './delivery';
 import { loadStudioDraft } from './queries';
 import { failure, type StudioResult } from './results';
 
@@ -148,18 +149,17 @@ export async function publishLetterAction(
         });
   }
 
-  if (user.email) {
-    await sendSealedEmail({
-      to: user.email,
-      locale: profile?.locale === 'en' ? 'en' : locale,
-      senderName: profile?.display_name ?? null,
-      recipientName: draft.recipientName ?? '',
-      opensAt: opensLater ? scheduledAt : null,
-      timeZone: draft.schedule?.timeZone ?? profile?.timezone ?? 'Asia/Tashkent',
-      delivery,
-      studioUrl: appUrl + getPathname({ href: studioPath(letterId, 'sent'), locale }),
-    });
-  }
+  // The "sealed" note, by email or through the Maktora bot. Best effort.
+  await notifyOwner(admin, user.id, 'letter.sealed', {
+    kind: 'sealed',
+    locale: profile?.locale === 'en' ? 'en' : locale,
+    senderName: profile?.display_name ?? null,
+    recipientName: draft.recipientName ?? '',
+    opensAt: opensLater ? scheduledAt : null,
+    timeZone: draft.schedule?.timeZone ?? profile?.timezone ?? 'Asia/Tashkent',
+    delivery,
+    studioUrl: appUrl + getPathname({ href: studioPath(letterId, 'sent'), locale }),
+  }).catch(() => undefined);
 
   return { ok: true, delivery };
 }

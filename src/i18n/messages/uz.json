@@ -544,6 +544,7 @@
         "neverRead": "Biz xatlaringizni o‘qimaymiz va sotmaymiz. Reklama yo‘q.",
         "recipients": "Qabul qiluvchidan hisob ham, shaxsiy ma’lumot ham so‘ralmaydi.",
         "noTracking": "Qabul qiluvchining joylashuvi va qurilmasi hech qachon yozib olinmaydi. Siz faqat xat ochilgan-ochilmaganini va qachon ochilganini ko‘rasiz.",
+        "telegram": "Telegram orqali kirsangiz, faqat Telegram raqamingiz (ID) va ismingiz saqlanadi — username, rasm va telefon raqami olinmaydi. Bot sizga faqat o‘z xatlaringiz haqida yozadi.",
         "control": "Xatni istalgan paytda yopishingiz yoki o‘chirishingiz mumkin; yopilgan yoki o‘chirilgan xat boshqa ochilmaydi."
       },
       "pendingTitle": "To‘liq maxfiylik siyosati",
@@ -583,6 +584,7 @@
     "submitRegister": "Hisob ochish",
     "submittingRegister": "Hisob ochilmoqda…",
     "or": "yoki",
+    "continueWithTelegram": "Telegram orqali davom etish",
     "continueWithGoogle": "Google orqali davom etish",
     "continueWithApple": "Apple orqali davom etish",
     "legal": "Davom etib, <terms>shartlarimiz</terms> va <privacy>maxfiylik siyosatiga</privacy> rozilik bildirasiz. Xatni ochish uchun hech qachon hisob talab qilinmaydi.",
@@ -664,6 +666,13 @@
       "heading": "Yangi manzilni tasdiqlang.",
       "body": "Hisobingiz emaili {email} manziliga almashtirilmoqda. Tasdiqlash uchun tugmani bosing.",
       "cta": "Almashtirishni tasdiqlash"
+    },
+    "emailAdd": {
+      "subject": "Emailingizni tasdiqlang · Maktora",
+      "preheader": "Hisobingizga email qo‘shilmoqda.",
+      "heading": "Emailingizni tasdiqlang.",
+      "body": "Telegram orqali ochilgan Maktora hisobingizga {email} manzili qo‘shilmoqda. Tasdiqlash uchun tugmani bosing. Buni siz so‘ramagan bo‘lsangiz, xatni e’tiborsiz qoldiring.",
+      "cta": "Emailni tasdiqlash"
     },
     "reauthentication": {
       "subject": "Tasdiqlash kodi · Maktora",
@@ -2011,7 +2020,37 @@
         "signature": "Imzo uslubi",
         "signatureScript": "Qo‘lyozma",
         "signatureSerif": "Bosma",
-        "signatureSample": "{name}"
+        "signatureSample": "{name}",
+        "emailNoneNote": "Siz Telegram orqali kirasiz. Email qo‘shsangiz, u bilan ham kira olasiz.",
+        "emailAdd": "Email qo‘shish",
+        "emailAddSent": "{email} manziliga tasdiqlash havolasi yuborildi. Havolani bosganingizdan so‘ng email hisobingizga qo‘shiladi.",
+        "emailAdded": "Email hisobingizga qo‘shildi.",
+        "emailAddExpired": "Havolaning muddati tugagan yoki u allaqachon ishlatilgan. Emailni qaytadan kiriting."
+      },
+      "telegram": {
+        "title": "Telegram",
+        "intro": "Telegram orqali kirish va xabarnomalar.",
+        "notLinked": "Telegram’ni ulasangiz, u orqali bir bosishda kirasiz, xabarnomalar esa Maktora botidan keladi.",
+        "link": "Telegram’ni ulash",
+        "linked": "Ulangan: {name}",
+        "linkedNoName": "Telegram ulangan",
+        "unlink": "Uzish",
+        "unlinkNeedsEmail": "Uzishdan oldin email qo‘shing, aks holda hisobingizga kira olmay qolasiz.",
+        "unlinked": "Telegram uzildi.",
+        "channel": "Xabarnomalar qayerga kelsin",
+        "channelTelegram": "Telegram",
+        "channelEmail": "Email",
+        "channelOnlyTelegram": "Xabarnomalar Maktora botidan keladi.",
+        "blocked": "Bot sizga yoza olmayapti. Botni oching, «Start» tugmasini bosing, so‘ng «Tekshirish»ni bosing.",
+        "openBot": "Botni ochish",
+        "test": "Tekshirish",
+        "testSent": "Bot sizga xabar yubordi. Telegram’ni ko‘ring.",
+        "testMessage": "Maktora xabarnomalari shu yerga keladi: xatingiz ochilganda, javob kelganda va ochilishdan oldingi eslatmalar.",
+        "result": {
+          "linked": "Telegram ulandi.",
+          "taken": "Bu Telegram boshqa Maktora hisobiga ulangan.",
+          "failed": "Telegram ulanmadi. Qayta urinib ko‘ring."
+        }
       },
       "notifications": {
         "title": "Bildirishnomalar",

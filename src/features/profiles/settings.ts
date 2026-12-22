@@ -12,8 +12,24 @@ export const RETENTION_POLICIES: readonly RetentionPolicy[] = [
   'after_open_30d',
 ];
 
+export type NotifyChannel = 'email' | 'telegram';
+
+/** The Telegram part of D7 (sign-in and the bot's notifications). */
+export interface TelegramSettings {
+  /** "Telegram orqali davom etish" is configured on this site. */
+  available: boolean;
+  linked: boolean;
+  /** The name Telegram reported when it was linked. */
+  name: string | null;
+  /** False after the bot was refused (blocked, or never allowed to write). */
+  messagesAllowed: boolean;
+  /** t.me link to the bot, when its username is configured. */
+  botUrl: string | null;
+}
+
 export interface AccountSettings {
   displayName: string;
+  /** A real address; null for an account made with Telegram that has none yet. */
   email: string | null;
   signatureStyle: SignatureStyle;
   notifyOnOpen: boolean;
@@ -22,6 +38,8 @@ export interface AccountSettings {
   analyticsLevel: AnalyticsLevel;
   retentionPolicy: RetentionPolicy;
   twoStep: boolean;
+  notifyChannel: NotifyChannel;
+  telegram: TelegramSettings;
 }
 
 export function analyticsLevelOf(value: string | null | undefined): AnalyticsLevel {

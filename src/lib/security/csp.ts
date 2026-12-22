@@ -74,7 +74,7 @@ export function buildCsp({ nonce, supabaseUrl, dev = false }: CspInput): string 
     "object-src 'none'",
     "base-uri 'self'",
     // Sign-in with Google or Apple goes through Supabase Auth.
-    `form-action ${extra("'self'", supabase, 'https://accounts.google.com', 'https://appleid.apple.com')}`,
+    `form-action ${extra("'self'", supabase, 'https://accounts.google.com', 'https://appleid.apple.com', 'https://oauth.telegram.org')}`,
     "frame-src 'none'",
     "frame-ancestors 'none'",
   ];

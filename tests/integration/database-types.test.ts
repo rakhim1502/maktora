@@ -21,6 +21,7 @@ import type {
   ProfileRow,
   RateLimitBucketRow,
   RetiredLinkRow,
+  TelegramAccountRow,
   SubscriptionRow,
   TemplateRow,
 } from '@/types/database';
@@ -45,6 +46,7 @@ const COLUMNS = {
     'notify_on_reaction',
     'notify_product',
     'notify_before_reveal',
+    'notify_channel',
     'analytics_level',
     'retention_policy',
     'hide_names_in_preview',
@@ -188,6 +190,14 @@ const COLUMNS = {
   ]),
   rate_limit_buckets: columnsOf<RateLimitBucketRow>()(['key', 'window_start', 'count']),
   retired_links: columnsOf<RetiredLinkRow>()(['token_hash', 'retired_at']),
+  telegram_accounts: columnsOf<TelegramAccountRow>()([
+    'user_id',
+    'telegram_id',
+    'display_name',
+    'messages_allowed',
+    'linked_at',
+    'updated_at',
+  ]),
   email_log: columnsOf<EmailLogRow>()([
     'id',
     'kind',
@@ -197,6 +207,7 @@ const COLUMNS = {
     'provider_message_id',
     'error',
     'created_at',
+    'channel',
   ]),
 } satisfies Record<keyof Database['public']['Tables'], readonly string[]>;
 

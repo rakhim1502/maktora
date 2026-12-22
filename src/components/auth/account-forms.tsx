@@ -31,6 +31,7 @@ import {
   type AuthActionResult,
 } from '@/features/auth/server/actions';
 import type { OAuthProvider } from '@/lib/env';
+import { startTelegramAction } from '@/features/auth/server/telegram-actions';
 import { Link } from '@/i18n/navigation';
 
 /**
@@ -310,14 +311,24 @@ export function ResetPasswordForm() {
 }
 
 /**
- * "yoki" + Google / Apple (A7). Rendered only for providers that are switched
- * on and configured, so the buttons always work.
+ * "yoki" + Telegram / Google / Apple (A7). Rendered only for providers that
+ * are switched on and configured, so the buttons always work. Telegram comes
+ * first: it is what most people here already use.
  */
-export function OAuthButtons({ providers, next }: { providers: OAuthProvider[]; next?: string }) {
+export function OAuthButtons({
+  providers,
+  telegram = false,
+  next,
+}: {
+  providers: OAuthProvider[];
+  /** "Telegram orqali davom etish" is configured (lib/env isTelegramLoginEnabled). */
+  telegram?: boolean;
+  next?: string;
+}) {
   const t = useTranslations('auth');
   const [notice, setNotice] = useState<Notice | null>(null);
-  const [pending, setPending] = useState<OAuthProvider | null>(null);
-  if (providers.length === 0) return null;
+  const [pending, setPending] = useState<OAuthProvider | 'telegram' | null>(null);
+  if (providers.length === 0 && !telegram) return null;
 
   const start = async (provider: OAuthProvider) => {
     setPending(provider);
@@ -328,6 +339,28 @@ export function OAuthButtons({ providers, next }: { providers: OAuthProvider[]; 
     setNotice(applyResult(result, () => undefined));
   };
 
+  const startTelegram = async () => {
+    setPending('telegram');
+    setNotice(null);
+    // On success the browser leaves for Telegram and this never returns.
+    const result = await startTelegramAction('signIn', next).catch(() => null);
+    setPending(null);
+    if (result && result.ok) return;
+    const code = result?.code === 'rateLimited' ? 'rateLimited' : 'unavailable';
+    setNotice(applyResult({ status: 'error', code }, () => undefined));
+  };
+
+  const options: { key: OAuthProvider | 'telegram'; label: string; run: () => void }[] = [
+    ...(telegram
+      ? [{ key: 'telegram' as const, label: t('continueWithTelegram'), run: startTelegram }]
+      : []),
+    ...providers.map((provider) => ({
+      key: provider,
+      label: provider === 'google' ? t('continueWithGoogle') : t('continueWithApple'),
+      run: () => void start(provider),
+    })),
+  ];
+
   return (
     <div className="flex flex-col gap-5">
       <div className="flex items-center gap-3.5 text-[12px] tracking-[0.14em] text-ink-muted uppercase">
@@ -336,17 +369,17 @@ export function OAuthButtons({ providers, next }: { providers: OAuthProvider[]; 
         <span aria-hidden className="h-px flex-1 bg-ink/16" />
       </div>
       <div className="grid grid-cols-[repeat(auto-fit,minmax(min(200px,100%),1fr))] gap-3">
-        {providers.map((provider) => (
+        {options.map((option) => (
           <Button
-            key={provider}
+            key={option.key}
             variant="secondary"
             size="lg"
             className="min-h-[52px] tracking-normal"
-            loading={pending === provider}
+            loading={pending === option.key}
             disabled={pending !== null}
-            onClick={() => start(provider)}
+            onClick={() => void option.run()}
           >
-            {provider === 'google' ? t('continueWithGoogle') : t('continueWithApple')}
+            {option.label}
           </Button>
         ))}
       </div>

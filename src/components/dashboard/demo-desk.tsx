@@ -153,6 +153,18 @@ export function DemoDesk({ desk, view }: { desk: FixtureDesk; view: DemoDeskView
         await pause();
         return code === '123456' ? { ok: true } : { ok: false, code: 'invalidCode' };
       },
+      linkTelegram: async () => {
+        await pause();
+        return { ok: true };
+      },
+      unlinkTelegram: async () => {
+        await pause();
+        return { ok: true };
+      },
+      testTelegram: async () => {
+        await pause();
+        return { ok: true };
+      },
       exportUrl: '/api/dev/export',
       refresh: () => {},
     }),

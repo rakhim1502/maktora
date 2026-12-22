@@ -6,7 +6,7 @@ import { InlineMessage } from '@/components/ui/inline-message';
 import { routes } from '@/config/routes';
 import { authPageContext, type AuthSearchParams } from '@/features/auth/server/page-context';
 import { resolveLocaleParam, type LocaleParams } from '@/i18n/params';
-import { getEnabledOAuthProviders } from '@/lib/env';
+import { getEnabledOAuthProviders, isTelegramLoginEnabled } from '@/lib/env';
 import { pageMetadata } from '@/lib/seo/page-metadata';
 
 export async function generateMetadata({ params }: { params: LocaleParams }): Promise<Metadata> {
@@ -34,7 +34,11 @@ export default async function RegisterPage({
       </h1>
       {error ? <InlineMessage tone="error">{t(`errors.${error}`)}</InlineMessage> : null}
       <RegisterForm next={next} />
-      <OAuthButtons providers={getEnabledOAuthProviders()} next={next} />
+      <OAuthButtons
+        providers={getEnabledOAuthProviders()}
+        telegram={isTelegramLoginEnabled()}
+        next={next}
+      />
       <AuthLegalNote />
     </>
   );

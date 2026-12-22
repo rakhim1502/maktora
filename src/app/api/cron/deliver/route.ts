@@ -5,7 +5,6 @@ import {
   getTokenEncryptionKey,
   isSupabaseConfigured,
 } from '@/lib/env';
-import { renderLetterEmail } from '@/lib/email/letter-emails';
 import { safeEqual } from '@/lib/security/hash';
 import { DEFAULT_TIMEZONE } from '@/lib/utils/time';
 import { decryptToken, parseEncryptionKey } from '@/lib/security/tokens';
@@ -14,7 +13,7 @@ import { getPathname } from '@/i18n/navigation';
 import { isReminderDue } from '@/features/letters/schedule';
 import { deliverLetterEmail } from '@/features/letters/server/delivery';
 import { studioPath } from '@/features/letters/steps';
-import { sendEmail } from '@/features/notifications/server/send-email';
+import { notifyOwner } from '@/features/notifications/server/notify-owner';
 
 /**
  * Scheduled job: at a letter's opening time,
@@ -133,18 +132,15 @@ export async function GET(request: NextRequest) {
       .select('id')
       .maybeSingle();
     if (claimed.error || !claimed.data) continue;
-    const owner = await admin.auth.admin.getUserById(letter.owner_id);
-    const to = owner.data.user?.email;
-    if (!to) continue;
-    const email = renderLetterEmail({
+    // By email or through the Maktora bot, whichever the sender reads.
+    const sent = await notifyOwner(admin, letter.owner_id, 'letter.revealed', {
       kind: 'revealed',
       locale,
       senderName: profile?.display_name ?? null,
       recipientName: letter.recipient_name ?? '',
       dashboardUrl: `${getPublicEnv().NEXT_PUBLIC_APP_URL}${locale === 'en' ? '/en' : ''}/dashboard`,
     });
-    const result = await sendEmail({ to, ...email, kind: 'letter.revealed' });
-    if (result.status === 'sent') notified++;
+    if (sent.result?.status === 'sent') notified++;
   }
 
   // 3. "It opens tomorrow": the evening before, in the letter's time zone, for
@@ -190,11 +186,8 @@ export async function GET(request: NextRequest) {
       .select('id')
       .maybeSingle();
     if (claimed.error || !claimed.data) continue;
-    const owner = await admin.auth.admin.getUserById(letter.owner_id);
-    const to = owner.data.user?.email;
-    if (!to) continue;
     const locale = profile.locale === 'en' ? 'en' : 'uz';
-    const email = renderLetterEmail({
+    const sent = await notifyOwner(admin, letter.owner_id, 'letter.reminder', {
       kind: 'reminder',
       locale,
       senderName: letter.sender_display_name ?? profile.display_name ?? null,
@@ -203,8 +196,7 @@ export async function GET(request: NextRequest) {
       timeZone,
       editUrl: appUrl + getPathname({ href: studioPath(letter.id, 'letter'), locale }),
     });
-    const result = await sendEmail({ to, ...email, kind: 'letter.reminder' });
-    if (result.status === 'sent') reminded++;
+    if (sent.result?.status === 'sent') reminded++;
   }
 
   return NextResponse.json({ delivered, failed, notified, reminded });

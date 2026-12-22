@@ -134,6 +134,35 @@ and set `AUTH_GOOGLE_ENABLED` / `AUTH_APPLE_ENABLED` to `true` in Vercel.
 
 Finally, open **Advisors → Security Advisor** and confirm it reports no errors.
 
+### Telegram (optional)
+
+"Continue with Telegram" and the bot's notifications need one bot **per site
+address**: a test bot for the `vercel.app` test site and a production bot for
+the domain. For each:
+
+1. In Telegram, open **@BotFather**, send `/newbot`, and choose its name and
+   username (e.g. `maktora_bot`; for the test site `maktora_test_bot`).
+   BotFather replies with the bot's **token**: it is a password, keep it only
+   in your password manager and Vercel.
+2. In BotFather, open the bot → **Login Widget** (Bot Settings), and add to
+   **Allowed URLs**:
+   - `https://<site>` (the origin), and
+   - `https://<site>/api/auth/telegram/callback`.
+
+   BotFather then shows the **Client ID** (the bot's numeric id) and the
+   **Client Secret**.
+
+3. Add them to Vercel (step 6): `TELEGRAM_CLIENT_ID`, `TELEGRAM_CLIENT_SECRET`,
+   `TELEGRAM_BOT_TOKEN`, `TELEGRAM_BOT_USERNAME` (without `@`). Redeploy.
+
+`pnpm check:deploy` refuses a client id without its secret, and a bot token
+that belongs to a different bot than the client id. Without the bot token,
+sign-in works but Telegram accounts get no notifications (it warns).
+
+Telegram accounts have no email: Supabase holds a placeholder address
+(`tg-<id>@telegram.maktora.invalid`) that is never written to. People can add
+a real address later in Settings → Account.
+
 ## 4. Set up email (Resend)
 
 1. In Resend, **Domains → Add domain**, for example `maktora.uz` (or a
@@ -188,6 +217,7 @@ does:
    | `EMAIL_FROM`                    | from step 4                                                      |
    | `SEND_EMAIL_HOOK_SECRET`        | from step 3, once the hook exists (Sensitive)                    |
    | `CONTACT_EMAIL`                 | the atelier's inbox                                              |
+   | `TELEGRAM_*` (four)             | optional, from "Telegram" in step 3 (the production bot)         |
    | `ENABLE_EXPERIMENTAL_COREPACK`  | `1` (so Vercel installs with the pnpm version in `package.json`) |
 
    Do **not** set `ENABLE_DEV_ROUTES`, `MAKTORA_TEST_SITE`,
@@ -291,6 +321,8 @@ Tick every line before announcing the site.
 - [ ] The sender sees the opening on the desk and receives the emails they
       turned on.
 - [ ] A letter with a password: wrong answer refused, right answer opens.
+- [ ] If Telegram is on: "Continue with Telegram" signs in; the bot writes
+      when a letter is opened; Settings → Account → "Send a test" arrives.
 - [ ] A scheduled letter shows its countdown and opens at its time.
 - [ ] Revoke a link: the old link says "Bu xat endi mavjud emas."
 - [ ] Settings → Privacy: export downloads a file; deleting a test account
@@ -319,6 +351,7 @@ can sign in.
    | `UNLOCK_COOKIE_SECRET`          | from `.env.local` (dev), Sensitive                       |
    | `CRON_SECRET`                   | a new random value (step 5), Sensitive                   |
    | `CONTACT_EMAIL`                 | from `.env.local`                                        |
+   | `TELEGRAM_*` (four)             | optional, the **test** bot (see "Telegram" in step 3)    |
    | `ENABLE_EXPERIMENTAL_COREPACK`  | `1`                                                      |
 
 2. Deploy. `pnpm check:deploy` still checks every secret and the address; with

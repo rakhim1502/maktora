@@ -429,5 +429,13 @@ export function fixtureSettings(): AccountSettings {
     analyticsLevel: 'full',
     retentionPolicy: 'never',
     twoStep: false,
+    notifyChannel: 'email',
+    telegram: {
+      available: true,
+      linked: false,
+      name: null,
+      messagesAllowed: true,
+      botUrl: 'https://t.me/maktora_bot',
+    },
   };
 }

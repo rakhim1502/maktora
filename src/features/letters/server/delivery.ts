@@ -65,18 +65,3 @@ export async function deliverLetterEmail(
     .eq('id', input.letterId);
   return 'emailFailed';
 }
-
-/** The sender's "your letter is sealed" email. Failure is logged, not fatal. */
-export async function sendSealedEmail(input: {
-  to: string;
-  locale: 'uz' | 'en';
-  senderName: string | null;
-  recipientName: string;
-  opensAt: Date | null;
-  timeZone: string;
-  delivery: DeliveryOutcome;
-  studioUrl: string;
-}): Promise<void> {
-  const email = renderLetterEmail({ kind: 'sealed', ...input });
-  await sendEmail({ to: input.to, ...email, kind: 'letter.sealed' });
-}
