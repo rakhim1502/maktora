@@ -148,10 +148,21 @@ production bot for the domain. For each:
 2. Add to Vercel (step 6) `TELEGRAM_BOT_TOKEN` and `TELEGRAM_BOT_USERNAME`
    (without `@`), and redeploy.
 
-Nothing else to set up: on the first Telegram sign-in the site tells Telegram
-to send the bot's messages to `https://<site>/api/telegram/webhook`, with a
-secret header derived from the token; any other caller is refused. BotFather's
-Login Widget and OpenID Connect settings are not used.
+Nothing else to set up: when a server starts (and before each Telegram
+sign-in) the site tells Telegram to send the bot's messages to
+`https://<site>/api/telegram/webhook`, with a secret header derived from the
+token (any other caller is refused), and sets the bot's menu button to open
+the **Maktora Mini App** at `https://<site>/tg`. BotFather's Login Widget and
+OpenID Connect settings are not used.
+
+**Mini App.** Inside Telegram, the menu button, the bot's welcome and the
+buttons under its notifications open Maktora as a Mini App: Telegram's signed
+launch data signs the person in at once (no phone number or code). Optionally,
+in @BotFather → the bot → **Bot Settings → Configure Mini App**, set the same
+URL (`https://<site>/tg`) to also get the "Open" button on the bot's profile.
+In Telegram Web (web.telegram.org) Mini Apps run in a frame, where browsers
+block sign-in cookies; there `/tg` explains this and offers to open the site
+in the browser. The Telegram apps (phone and desktop) are not affected.
 
 How sign-in works: the person types their phone number on the site and opens
 the bot from the link shown. The bot asks them to share their contact, checks
@@ -324,7 +335,7 @@ Tick every line before announcing the site.
 - [ ] If Telegram is on: "Telegram orqali davom etish" → phone number → the
       bot asks for the contact and sends a code → the code signs in; the bot
       writes when a letter is opened; Settings → Account → "Send a test"
-      arrives.
+      arrives; the bot's "Maktora" menu button opens the Mini App, signed in.
 - [ ] A scheduled letter shows its countdown and opens at its time.
 - [ ] Revoke a link: the old link says "Bu xat endi mavjud emas."
 - [ ] Settings → Privacy: export downloads a file; deleting a test account

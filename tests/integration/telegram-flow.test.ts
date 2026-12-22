@@ -63,7 +63,7 @@ vi.mock('@/lib/telegram/bot', async (original) => ({
   ...(await original<typeof import('@/lib/telegram/bot')>()),
   getTelegramProvider: () => ({ channel: 'telegram', name: 'telegram', send: sent.bot }),
   sendBotMessage: sent.chat,
-  ensureWebhook: async (...args: unknown[]) => {
+  ensureBotSetup: async (...args: unknown[]) => {
     sent.hook(...args);
     return state.hooked;
   },
@@ -100,6 +100,7 @@ vi.mock('@/i18n/navigation', () => ({
 const { notifyOwner } = await import('@/features/notifications/server/notify-owner');
 const actions = await import('@/features/auth/server/telegram-actions');
 const { handleBotUpdate } = await import('@/features/auth/server/telegram-bot');
+const { initDataHash } = await import('@/lib/telegram/mini-app');
 const { POST: webhook } = await import('@/app/api/telegram/webhook/route');
 
 const opened = {
@@ -240,7 +241,7 @@ describe('signing in, step 1: the phone number', () => {
     // Telegram is told where to send what people write to the bot.
     expect(sent.hook).toHaveBeenCalledWith(
       BOT_TOKEN,
-      'https://maktora.example/api/telegram/webhook',
+      'https://maktora.example',
       webhookSecret(BOT_TOKEN),
     );
   });
@@ -304,6 +305,7 @@ describe('the bot', () => {
     reply: sent.chat,
     phoneKey: key(),
     siteName: 'maktora.example',
+    appUrl: 'https://maktora.example',
   });
   const lastReply = () => sent.chat.mock.calls.at(-1) as unknown as [number, string, object?];
 
@@ -402,12 +404,12 @@ describe('the webhook', () => {
       message: { chat: { id: TG, type: 'private' }, from: { id: TG }, text: '/start' },
     });
     expect(response.status).toBe(200);
-    expect(sent.chat).toHaveBeenCalledWith(
-      BOT_TOKEN,
-      TG,
-      expect.stringContaining('Maktora'),
-      undefined,
-    );
+    // The welcome opens Maktora as the Mini App.
+    expect(sent.chat).toHaveBeenCalledWith(BOT_TOKEN, TG, expect.stringContaining('Maktora'), {
+      inline_keyboard: [
+        [{ text: 'Maktora’ni ochish', web_app: { url: 'https://maktora.example/tg' } }],
+      ],
+    });
   });
 });
 
@@ -581,6 +583,68 @@ describe('signing in, step 2: the code', () => {
     counted();
     await expect(actions.verifyTelegramCodeAction('123456')).rejects.toThrow('NEXT_REDIRECT');
     expect(authAdmin().deleteUser).toHaveBeenCalledWith(OWNER);
+  });
+});
+
+describe('the Mini App', () => {
+  const launch = (over: Record<string, string> = {}) => {
+    const fields = Object.entries({
+      auth_date: String(Math.floor(Date.now() / 1000) - 30),
+      user: JSON.stringify({ id: TG, first_name: 'Leyla' }),
+      ...over,
+    });
+    const params = new URLSearchParams(fields);
+    params.set('hash', initDataHash(fields, BOT_TOKEN));
+    return params.toString();
+  };
+
+  it('signs in the account for the Telegram id that opened it, made on first use', async () => {
+    state.admin.users.set(OWNER, { id: OWNER, email: PLACEHOLDER });
+    expect(await actions.signInWithMiniAppAction(launch(), '/letters/abc')).toEqual({
+      ok: true,
+      next: '/letters/abc',
+    });
+    expect(authAdmin().createUser).toHaveBeenCalledWith(
+      expect.objectContaining({ email: PLACEHOLDER, email_confirm: true }),
+    );
+    expect(serverAuth().verifyOtp).toHaveBeenCalledWith({
+      token_hash: 'hashed',
+      type: 'magiclink',
+    });
+  });
+
+  it('keeps a session that is already this person’s, and sends two-step accounts to their code', async () => {
+    state.user = { id: OTHER, email: 'leyla@example.com' };
+    state.admin.respond('telegram_accounts:select', ok({ user_id: OTHER }));
+    expect(await actions.signInWithMiniAppAction(launch())).toEqual({
+      ok: true,
+      next: '/dashboard',
+    });
+    expect(serverAuth().verifyOtp).not.toHaveBeenCalled();
+
+    state.user = null;
+    state.aal = { currentLevel: 'aal1', nextLevel: 'aal2' };
+    state.admin.users.set(OTHER, { id: OTHER, email: 'leyla@example.com' });
+    state.admin.respond('telegram_accounts:select', ok({ user_id: OTHER }));
+    expect(await actions.signInWithMiniAppAction(launch(), '/create')).toEqual({
+      ok: true,
+      next: '/login/verify?next=%2Fcreate',
+    });
+  });
+
+  it('refuses data not signed for our bot, and goes only to pages of this site', async () => {
+    const forged = new URLSearchParams(launch());
+    forged.set('user', JSON.stringify({ id: 1, first_name: 'Mallory' }));
+    expect(await actions.signInWithMiniAppAction(forged.toString())).toEqual({
+      ok: false,
+      code: 'expired',
+    });
+    expect(authAdmin().createUser).not.toHaveBeenCalled();
+    state.admin.users.set(OWNER, { id: OWNER, email: PLACEHOLDER });
+    expect(await actions.signInWithMiniAppAction(launch(), 'https://evil.example')).toEqual({
+      ok: true,
+      next: '/dashboard',
+    });
   });
 });
 

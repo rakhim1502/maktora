@@ -30,3 +30,14 @@ export interface TelegramIdentity {
   telegramId: string;
   name: string | null;
 }
+
+/** First and last name, without control characters, at most 128 characters. */
+export function telegramName(first?: string, last?: string): string | null {
+  const name = [first, last]
+    .filter((part): part is string => typeof part === 'string')
+    .join(' ')
+    .replace(/[\p{Cc}\p{Cf}]/gu, '')
+    .trim()
+    .slice(0, 128);
+  return name || null;
+}

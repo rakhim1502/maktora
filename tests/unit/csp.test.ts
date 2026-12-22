@@ -1,5 +1,11 @@
 import { describe, expect, it } from 'vitest';
-import { buildCsp, createNonce, needsNonce } from '@/lib/security/csp';
+import {
+  buildCsp,
+  createNonce,
+  isMiniAppEntry,
+  MINI_APP_FRAME_ANCESTORS,
+  needsNonce,
+} from '@/lib/security/csp';
 
 const directive = (csp: string, name: string) =>
   csp.split('; ').find((d) => d.startsWith(`${name} `)) ?? '';
@@ -43,6 +49,19 @@ describe('Content-Security-Policy', () => {
     expect(directive(csp, 'media-src')).toContain('https://p.supabase.co');
     for (const d of ["object-src 'none'", "frame-ancestors 'none'", "base-uri 'self'"])
       expect(csp).toContain(d);
+  });
+
+  it('lets only Telegram Web frame only the Mini App entry', () => {
+    expect(isMiniAppEntry('/tg')).toBe(true);
+    for (const path of ['/', '/dashboard', '/letter/abc', '/tg/x', '/login']) {
+      expect(isMiniAppEntry(path)).toBe(false);
+    }
+    expect(needsNonce('/tg')).toBe(true);
+    const framed = buildCsp({ nonce: 'n', frameAncestors: MINI_APP_FRAME_ANCESTORS });
+    expect(directive(framed, 'frame-ancestors')).toBe(
+      "frame-ancestors 'self' https://web.telegram.org",
+    );
+    expect(directive(framed, 'frame-src')).toBe("frame-src 'none'");
   });
 
   it('ignores a missing or non-https Supabase address', () => {

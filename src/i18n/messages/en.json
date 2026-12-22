@@ -2213,6 +2213,20 @@
     "tooMany": "Too many codes were requested for this sign-in. Please start again on the site.",
     "codeIntro": "Your Maktora code:",
     "codeBody": "Enter it on the site; it is valid for 5 minutes. Never share it: Maktora will never ask you for it.",
-    "unavailable": "Signing in is not possible right now. Please try again shortly."
+    "unavailable": "Signing in is not possible right now. Please try again shortly.",
+    "openApp": "Open Maktora"
+  },
+  "miniApp": {
+    "metaTitle": "Maktora",
+    "opening": "Opening Maktora…",
+    "notInTelegram": "This page opens inside Telegram, from the “Maktora” button in the Maktora bot.",
+    "toDashboard": "Go to your desk",
+    "webTitle": "Not available in Telegram Web",
+    "web": "For security, Telegram Web does not let you sign in to Maktora. Open Maktora in the Telegram app or in your browser.",
+    "openInBrowser": "Open in the browser",
+    "failedTitle": "Could not sign in",
+    "failed": "Signing in through Telegram did not work. Open the Mini App again, or sign in with your phone number.",
+    "rateLimited": "Too many tries. Please open it again in a little while.",
+    "tryPhone": "Sign in with your phone number"
   }
 }

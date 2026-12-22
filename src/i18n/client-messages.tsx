@@ -34,9 +34,13 @@ export const CLIENT_MESSAGES = {
   // The studio's preview (S08) draws the recipient's screens.
   studio: ['studio', 'templates', 'recipient', 'auth'],
   letter: ['recipient', 'studio.cities'],
+  // The Telegram Mini App's entry (/tg).
+  miniApp: ['miniApp'],
   desk: [
     'dashboard',
     'settings',
+    // Linking Telegram in the account settings uses the sign-in flow's words.
+    'auth.telegram',
     'recipient.signature.reactions',
     'studio.steps',
     'studio.cities',

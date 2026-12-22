@@ -9,7 +9,6 @@ const withNextIntl = createNextIntlPlugin('./src/i18n/request.ts');
  */
 const securityHeaders = [
   { key: 'X-Content-Type-Options', value: 'nosniff' },
-  { key: 'X-Frame-Options', value: 'DENY' },
   { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
   {
     key: 'Permissions-Policy',
@@ -31,6 +30,13 @@ const nextConfig: NextConfig = {
   async headers() {
     return [
       { source: '/:path*', headers: [...securityHeaders, ...testSiteHeaders] },
+      {
+        // No framing, for browsers that predate CSP frame-ancestors. The Mini
+        // App entry (/tg) is the one exception: Telegram Web frames it (its
+        // CSP names Telegram Web; see src/lib/security/csp.ts).
+        source: '/:path((?!(?:en/)?tg$).*)',
+        headers: [{ key: 'X-Frame-Options', value: 'DENY' }],
+      },
       {
         // Recipient links carry a secret token in the path. Never leak it
         // through the Referer header, and never let it be indexed.

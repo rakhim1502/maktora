@@ -14,7 +14,8 @@ import { safeEqual, sha256Hex } from '@/lib/security/hash';
 import { safeNextPath } from '@/lib/security/redirect';
 import { createAdminClient } from '@/lib/supabase/admin';
 import { createSupabaseServerClient } from '@/lib/supabase/server';
-import { ensureWebhook, escapeTelegramHtml, getTelegramProvider } from '@/lib/telegram/bot';
+import { ensureBotSetup, escapeTelegramHtml, getTelegramProvider } from '@/lib/telegram/bot';
+import { verifyInitData } from '@/lib/telegram/mini-app';
 import { logSend, telegramHash } from '@/features/notifications/server/send-email';
 import { checkRateLimit, clientIp, RATE_LIMITS } from '@/features/security/server/rate-limit';
 import { realEmail } from '../telegram-identity';
@@ -110,11 +111,7 @@ export async function startTelegramLoginAction(
 
   const appUrl = getPublicEnv().NEXT_PUBLIC_APP_URL;
   // Telegram must know where to send what people write to the bot.
-  const hooked = await ensureWebhook(
-    config.token,
-    `${appUrl}/api/telegram/webhook`,
-    webhookSecret(config.token),
-  );
+  const hooked = await ensureBotSetup(config.token, appUrl, webhookSecret(config.token));
   if (!hooked) return fail('unavailable');
 
   const { secret, browserHash, startToken } = newLoginSecrets();
@@ -234,6 +231,62 @@ export async function verifyTelegramCodeAction(input: unknown): Promise<Telegram
     );
   }
   return nextRedirect(next);
+}
+
+export type MiniAppResult = { ok: true; next: string } | { ok: false; code: FailCode };
+
+/**
+ * The Mini App (/tg): Telegram's signed launch data says who opened it, so
+ * the account for that Telegram id is signed in (or made) at once, without a
+ * phone number or code. Answers where to go next; the page navigates there.
+ */
+export async function signInWithMiniAppAction(
+  initData: unknown,
+  next?: unknown,
+): Promise<MiniAppResult> {
+  const config = getTelegramBotConfig();
+  if (!config || !isSupabaseConfigured()) return fail('unavailable');
+  const launch = verifyInitData(initData, config.token);
+  if (!launch) return fail('expired');
+  if (!(await checkRateLimit(RATE_LIMITS.telegramMiniAppPerIp, await clientIp())))
+    return fail('rateLimited');
+
+  const locale = await currentLocale();
+  const target = safeNextPath(next, getPathname({ href: '/dashboard', locale }));
+  let admin: ReturnType<typeof createAdminClient>;
+  try {
+    admin = createAdminClient();
+  } catch {
+    return fail('unavailable');
+  }
+
+  // Already signed in here as this person: nothing to do.
+  const current = await getCurrentUser();
+  if (current) {
+    const { data } = await admin
+      .from('telegram_accounts')
+      .select('user_id')
+      .eq('telegram_id', Number(launch.telegramId))
+      .maybeSingle();
+    if (data?.user_id === current.id) return { ok: true, next: target };
+  }
+
+  const account = await findOrCreateTelegramUser(
+    admin,
+    { telegramId: launch.telegramId, name: launch.name },
+    locale,
+  );
+  if (!account) return fail('unavailable');
+  const server = await createSupabaseServerClient();
+  if (!(await openSession(admin, server, account.userId))) return fail('unavailable');
+  const { data: level } = await server.auth.mfa.getAuthenticatorAssuranceLevel();
+  if (level?.nextLevel === 'aal2' && level.currentLevel !== 'aal2') {
+    return {
+      ok: true,
+      next: getPathname({ href: { pathname: '/login/verify', query: { next: target } }, locale }),
+    };
+  }
+  return { ok: true, next: target };
 }
 
 /**

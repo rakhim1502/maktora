@@ -237,6 +237,12 @@ and webhook-secret helpers), `src/features/auth/server/telegram-actions.ts`
 session), `src/components/auth/telegram-phone-flow.tsx` (the screens, on
 `/login/telegram` and in Settings → Account). See SECURITY.md.
 
+The Mini App: `/tg` (`src/app/[locale]/tg`, `src/components/auth/mini-app-launcher.tsx`)
+reads Telegram's launch data and signs in through `signInWithMiniAppAction`
+(`src/lib/telegram/mini-app.ts` checks the signature). `src/instrumentation.ts`
+sets up the bot when a server starts (webhook, menu button):
+`src/features/auth/server/telegram-startup.ts`.
+
 ## Testing
 
 | Layer       | Tool             | What it covers                                                                                                                                                                |

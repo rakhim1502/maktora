@@ -79,6 +79,20 @@ Maktora bot, the code on the site.
   per-address limit.
 - The webhook registers itself on the first sign-in (`setWebhook` with the
   secret), only for an https address.
+- **The Mini App** (`/tg`, `signInWithMiniAppAction`): Telegram puts signed
+  launch data in the page's URL fragment (never sent to servers or logs). The
+  page reads it once, removes it from the address, and sends it to the server,
+  which checks it as Telegram documents: every field but `hash`, sorted
+  `key=value` lines, HMAC-SHA256 keyed with HMAC-SHA256("WebAppData", bot
+  token), constant-time comparison; repeated fields are refused, and the data
+  must be under 24 hours old. Then the account for that Telegram id is signed
+  in (or made), as below. `next` is a safe local path only. No Telegram script
+  is loaded; the page talks to Telegram through its event channels.
+- **Framing:** every page forbids framing (`frame-ancestors 'none'`,
+  `X-Frame-Options: DENY`) except `/tg`, which Telegram Web
+  (`https://web.telegram.org`) may frame. Sign-in cookies are SameSite=Lax, so
+  they are not sent in that foreign frame: `/tg` only explains this there and
+  links to the site.
 - **The session:** the account is found by its Telegram id
   (`telegram_accounts`, unique) or created with a placeholder address
   `tg-<id>@telegram.maktora.invalid` (the reserved `.invalid` domain, so it

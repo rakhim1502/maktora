@@ -11,7 +11,8 @@
  *   prerendered once, so they cannot carry a per-request nonce; they allow
  *   inline scripts from this origin only.
  *
- * Both forbid plugins, framing, foreign <base> and foreign form targets, and
+ * Both forbid plugins, framing (except the Mini App entry, by Telegram Web),
+ * foreign <base> and foreign form targets, and
  * limit network access to this site and its Supabase project (uploads go to
  * storage directly; photos, voice and film come from short-lived signed URLs).
  */
@@ -23,6 +24,8 @@ export interface CspInput {
   supabaseUrl?: string | null;
   /** next dev needs eval for fast refresh, and serves over http. */
   dev?: boolean;
+  /** Origins allowed to frame the page (only the Mini App's entry: Telegram Web). */
+  frameAncestors?: string[];
 }
 
 /** Where people's words are shown, or the page is always rendered per request. */
@@ -33,8 +36,20 @@ const NONCE_PATHS = [
   /^\/letters(?:\/|$)/u,
   /^\/settings(?:\/|$)/u,
   /^\/login\/verify$/u,
+  /^\/tg$/u,
   /^\/dev\//u,
 ];
+
+/**
+ * The Mini App's entry. Telegram Web shows Mini Apps in a frame, so this one
+ * page may be framed by it (it only explains that Maktora opens in the
+ * Telegram app or a browser: sign-in cookies do not work in a foreign frame).
+ */
+export const MINI_APP_FRAME_ANCESTORS = ['https://web.telegram.org'];
+
+export function isMiniAppEntry(pathname: string): boolean {
+  return pathname === '/tg';
+}
 
 /** `pathname` without the /en prefix. */
 export function needsNonce(pathname: string): boolean {
@@ -51,7 +66,12 @@ function origin(url: string | null | undefined): string | null {
   }
 }
 
-export function buildCsp({ nonce, supabaseUrl, dev = false }: CspInput): string {
+export function buildCsp({
+  nonce,
+  supabaseUrl,
+  dev = false,
+  frameAncestors = [],
+}: CspInput): string {
   const supabase = origin(supabaseUrl);
   const realtime = supabase ? supabase.replace(/^http/u, 'ws') : null;
   const extra = (...values: (string | null)[]) => values.filter(Boolean).join(' ');
@@ -76,7 +96,9 @@ export function buildCsp({ nonce, supabaseUrl, dev = false }: CspInput): string 
     // Sign-in with Google or Apple goes through Supabase Auth.
     `form-action ${extra("'self'", supabase, 'https://accounts.google.com', 'https://appleid.apple.com')}`,
     "frame-src 'none'",
-    "frame-ancestors 'none'",
+    frameAncestors.length > 0
+      ? `frame-ancestors 'self' ${frameAncestors.join(' ')}`
+      : "frame-ancestors 'none'",
   ];
   if (!dev) directives.push('upgrade-insecure-requests');
   return directives.join('; ');

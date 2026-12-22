@@ -39,6 +39,7 @@ export async function POST(request: NextRequest) {
       reply: (chatId, html, markup) => sendBotMessage(config.token, chatId, html, markup),
       phoneKey: phoneKey(),
       siteName: new URL(getPublicEnv().NEXT_PUBLIC_APP_URL).host,
+      appUrl: getPublicEnv().NEXT_PUBLIC_APP_URL,
     });
   } catch {
     // Nothing about the message is logged; the person can simply try again.

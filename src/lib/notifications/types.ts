@@ -32,8 +32,8 @@ export interface TelegramMessage {
   chatId: string;
   /** Telegram HTML (b, i, a); everything else escaped by the renderer. */
   html: string;
-  /** One link button under the message, e.g. "Arxivni ochish". */
-  button?: { text: string; url: string };
+  /** One button under the message, e.g. "Arxivni ochish"; `webApp` opens it as the Mini App. */
+  button?: { text: string; url: string; webApp?: boolean };
   kind: string;
 }
 

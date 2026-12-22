@@ -6,16 +6,22 @@
  * webhook; placeholder addresses never pass for real ones; the email-add
  * link cannot be forged.
  */
+import { createHmac } from 'node:crypto';
 import { describe, expect, it, vi } from 'vitest';
 import {
   createTelegramProvider,
+  ensureMenuButton,
   ensureWebhook,
   escapeTelegramHtml,
+  miniAppUrl,
   telegramLetterMessage,
 } from '@/lib/telegram/bot';
+import { initDataHash, verifyInitData } from '@/lib/telegram/mini-app';
+import { CLIENT_MESSAGES } from '@/i18n/client-messages';
 import {
   isPlaceholderEmail,
   realEmail,
+  telegramName,
   telegramPlaceholderEmail,
 } from '@/features/auth/telegram-identity';
 import {
@@ -31,7 +37,6 @@ import {
   phoneKey,
   webhookSecret,
 } from '@/features/auth/telegram-login';
-import { telegramName } from '@/features/auth/server/telegram-bot';
 import {
   EMAIL_ADD_TTL_SECONDS,
   emailAddKey,
@@ -135,6 +140,29 @@ describe('sign-in request', () => {
   });
 });
 
+describe('menu button', () => {
+  const reply = (body: object) => new Response(JSON.stringify(body), { status: 200 });
+
+  it('opens the Mini App, set once', async () => {
+    const fetchImpl = vi.fn(async (url: string | URL | Request, _init?: RequestInit) =>
+      String(url).endsWith('/getChatMenuButton')
+        ? reply({ ok: true, result: { type: 'commands' } })
+        : reply({ ok: true }),
+    );
+    const url = 'https://maktora.example/tg';
+    expect(
+      await ensureMenuButton('9:tok_menu_value_1234567890', url, fetchImpl as typeof fetch),
+    ).toBe(true);
+    const set = fetchImpl.mock.calls.find(([u]) => String(u).endsWith('/setChatMenuButton'))!;
+    expect(JSON.parse((set[1] as RequestInit).body as string)).toEqual({
+      menu_button: { type: 'web_app', text: 'Maktora', web_app: { url } },
+    });
+    expect(await ensureMenuButton('9:tok_menu_value_1234567890', 'http://localhost/tg')).toBe(
+      false,
+    );
+  });
+});
+
 describe('webhook setup', () => {
   const TOKEN = '7123456789:AAH-throwaway_token_value_1234';
   const URL_ = 'https://maktora.example/api/telegram/webhook';
@@ -175,6 +203,81 @@ describe('webhook setup', () => {
     await Promise.resolve();
     expect(await ensureWebhook(TOKEN, `${URL_}?b`, 's', failing as typeof fetch)).toBe(false);
     expect(failing).toHaveBeenCalledTimes(2);
+  });
+});
+
+describe('Mini App launch data', () => {
+  const TOKEN = '7123456789:AAH-throwaway_token_value_1234';
+  const NOW = new Date('2026-12-22T12:00:00Z');
+  const seconds = Math.floor(NOW.getTime() / 1000);
+  const sign = (fields: Record<string, string>, token = TOKEN) => {
+    const entries = Object.entries(fields);
+    const params = new URLSearchParams(entries);
+    params.set('hash', initDataHash(entries, token));
+    return params.toString();
+  };
+  const user = JSON.stringify({
+    id: 987654321,
+    first_name: 'Leyla',
+    last_name: 'K',
+    language_code: 'uz',
+  });
+  const fields = { auth_date: String(seconds - 60), query_id: 'AAH', user, signature: 'sig' };
+
+  it('gives who opened it, when Telegram signed it for our bot', () => {
+    expect(verifyInitData(sign(fields), TOKEN, NOW)).toEqual({
+      telegramId: '987654321',
+      name: 'Leyla K',
+      startParam: null,
+    });
+    expect(verifyInitData(sign({ ...fields, start_param: 'desk' }), TOKEN, NOW)?.startParam).toBe(
+      'desk',
+    );
+  });
+
+  it('refuses data signed for another bot, or changed after signing', () => {
+    expect(verifyInitData(sign(fields, '1:another_token_value_123456789'), TOKEN, NOW)).toBeNull();
+    const changed = new URLSearchParams(sign(fields));
+    changed.set('user', JSON.stringify({ id: 1, first_name: 'Mallory' }));
+    expect(verifyInitData(changed.toString(), TOKEN, NOW)).toBeNull();
+    const doubled = `${sign(fields)}&auth_date=${seconds}`;
+    expect(verifyInitData(doubled, TOKEN, NOW)).toBeNull();
+  });
+
+  it('refuses old or future data, and data without a usable person', () => {
+    expect(
+      verifyInitData(sign({ ...fields, auth_date: String(seconds - 2 * 86400) }), TOKEN, NOW),
+    ).toBeNull();
+    expect(
+      verifyInitData(sign({ ...fields, auth_date: String(seconds + 3600) }), TOKEN, NOW),
+    ).toBeNull();
+    expect(verifyInitData(sign({ ...fields, user: '{"id":"x"}' }), TOKEN, NOW)).toBeNull();
+    expect(verifyInitData(sign({ auth_date: fields.auth_date }), TOKEN, NOW)).toBeNull();
+    for (const junk of ['', 'hash=zz', 42, null, 'x'.repeat(5000)]) {
+      expect(verifyInitData(junk, TOKEN, NOW)).toBeNull();
+    }
+  });
+
+  it('matches Telegram’s published algorithm', () => {
+    // HMAC-SHA256 over sorted "key=value" lines, keyed with HMAC-SHA256("WebAppData", token).
+    const secret = createHmac('sha256', 'WebAppData').update(TOKEN).digest();
+    const expected = createHmac('sha256', secret).update('a=1\nb=2').digest('hex');
+    expect(
+      initDataHash(
+        [
+          ['b', '2'],
+          ['hash', 'x'],
+          ['a', '1'],
+        ],
+        TOKEN,
+      ),
+    ).toBe(expected);
+  });
+});
+
+describe('the desk’s messages', () => {
+  it('include the Telegram sign-in words, used to link Telegram in the settings', () => {
+    expect(CLIENT_MESSAGES.desk).toContain('auth.telegram');
   });
 });
 
@@ -263,9 +366,33 @@ describe('the bot', () => {
     expect(message.html).toContain('&lt;Leyla &amp; co&gt;');
     expect(message.html).not.toContain('<Leyla');
     expect(message.html.startsWith('<b>')).toBe(true);
+    // The button opens the desk inside Telegram, as the Mini App.
     expect(message.button).toEqual({
       text: parts.action.label,
-      url: 'https://maktora.example/dashboard',
+      url: 'https://maktora.example/tg?next=%2Fdashboard',
+      webApp: true,
+    });
+  });
+
+  it('opens the Mini App at the right page', () => {
+    expect(miniAppUrl('https://maktora.example/')).toBe('https://maktora.example/tg');
+    expect(miniAppUrl('https://maktora.example/en/letters/abc?x=1')).toBe(
+      'https://maktora.example/tg?next=%2Fen%2Fletters%2Fabc%3Fx%3D1',
+    );
+  });
+
+  it('sends a Mini App button as such', async () => {
+    const fetchImpl = ok();
+    const bot = createTelegramProvider('1:token', fetchImpl as unknown as typeof fetch);
+    await bot.send({
+      chatId: '1',
+      kind: 'letter.opened',
+      html: 'x',
+      button: { text: 'Ochish', url: 'https://maktora.example/tg', webApp: true },
+    });
+    const [, init] = fetchImpl.mock.calls[0] as unknown as [string, RequestInit];
+    expect(JSON.parse(String(init.body)).reply_markup).toEqual({
+      inline_keyboard: [[{ text: 'Ochish', web_app: { url: 'https://maktora.example/tg' } }]],
     });
   });
 

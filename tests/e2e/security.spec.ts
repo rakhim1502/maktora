@@ -55,6 +55,27 @@ test('baseline headers on every page', async ({ request }) => {
   expect(headers['x-powered-by']).toBeUndefined();
 });
 
+test('only the Mini App entry may be framed, and only by Telegram Web', async ({ request }) => {
+  for (const path of ['/tg', '/en/tg']) {
+    const headers = (await request.get(path)).headers();
+    expect(headers['x-frame-options']).toBeUndefined();
+    expect(headers['content-security-policy']).toContain(
+      "frame-ancestors 'self' https://web.telegram.org",
+    );
+  }
+  for (const path of ['/', '/login', '/tg/other', '/letter/sample']) {
+    const headers = (await request.get(path)).headers();
+    expect(headers['x-frame-options']).toBe('DENY');
+    expect(headers['content-security-policy']).toContain("frame-ancestors 'none'");
+  }
+});
+
+test('the Mini App entry, opened outside Telegram, points to the desk', async ({ page }) => {
+  await page.goto('/tg');
+  await expect(page.getByText(/Telegram ichida/u)).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Kabinetga o‘tish' })).toBeVisible();
+});
+
 test('robots.txt keeps crawlers out of everything private', async ({ request }) => {
   const body = await (await request.get('/robots.txt')).text();
   for (const path of [

@@ -105,6 +105,13 @@ export const RATE_LIMITS = {
   // Telegram sign-in: requests per address (each one opens a chat with the
   // bot); test messages go through the bot.
   telegramPerIp: { name: 'telegram:ip', limit: 20, windowSeconds: 600, whenUnavailable: 'allow' },
+  // Mini App launches per address (mobile networks share addresses widely).
+  telegramMiniAppPerIp: {
+    name: 'telegram-miniapp:ip',
+    limit: 60,
+    windowSeconds: 600,
+    whenUnavailable: 'allow',
+  },
   // One phone number: 5 sign-in requests an hour.
   telegramPerPhone: {
     name: 'telegram:phone',

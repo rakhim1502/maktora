@@ -2213,6 +2213,20 @@
     "tooMany": "Bu so‘rov uchun kod juda ko‘p marta so‘raldi. Saytda qaytadan boshlang.",
     "codeIntro": "Maktora kodi:",
     "codeBody": "Uni saytga kiriting, kod 5 daqiqa amal qiladi. Kodni hech kimga bermang: Maktora uni hech qachon so‘ramaydi.",
-    "unavailable": "Hozir kirib bo‘lmaydi. Birozdan keyin qaytadan urinib ko‘ring."
+    "unavailable": "Hozir kirib bo‘lmaydi. Birozdan keyin qaytadan urinib ko‘ring.",
+    "openApp": "Maktora’ni ochish"
+  },
+  "miniApp": {
+    "metaTitle": "Maktora",
+    "opening": "Maktora ochilmoqda…",
+    "notInTelegram": "Bu sahifa Telegram ichida, Maktora botidagi «Maktora» tugmasi orqali ochiladi.",
+    "toDashboard": "Kabinetga o‘tish",
+    "webTitle": "Telegram Web’da ochilmaydi",
+    "web": "Telegram Web xavfsizlik sababli Maktora’ga kirishga ruxsat bermaydi. Maktora’ni Telegram ilovasida yoki brauzerda oching.",
+    "openInBrowser": "Brauzerda ochish",
+    "failedTitle": "Kirib bo‘lmadi",
+    "failed": "Telegram orqali avtomatik kirish o‘xshamadi. Mini App’ni qayta oching yoki telefon raqami bilan kiring.",
+    "rateLimited": "Urinishlar juda ko‘p bo‘ldi. Birozdan keyin qayta oching.",
+    "tryPhone": "Telefon raqami bilan kirish"
   }
 }

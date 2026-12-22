@@ -44,7 +44,15 @@ export function createTelegramProvider(
     async send(message: TelegramMessage): Promise<SendResult> {
       const button =
         message.button && /^https:\/\//.test(message.button.url)
-          ? { inline_keyboard: [[{ text: message.button.text, url: message.button.url }]] }
+          ? {
+              inline_keyboard: [
+                [
+                  message.button.webApp
+                    ? { text: message.button.text, web_app: { url: message.button.url } }
+                    : { text: message.button.text, url: message.button.url },
+                ],
+              ],
+            }
           : undefined;
       try {
         const response = await fetchImpl(`${API}/bot${token}/sendMessage`, {
@@ -90,6 +98,13 @@ export function getTelegramProvider(): NotificationProvider<'telegram'> {
   };
 }
 
+/** The Mini App's address on this site, opening `target` (a page of the same site) once signed in. */
+export function miniAppUrl(target: string): string {
+  const url = new URL(target);
+  const next = url.pathname + url.search;
+  return next === '/' ? `${url.origin}/tg` : `${url.origin}/tg?next=${encodeURIComponent(next)}`;
+}
+
 /** A letter notification as a short Telegram message: heading, body, one button. */
 export function telegramLetterMessage(parts: {
   heading: string;
@@ -106,7 +121,10 @@ export function telegramLetterMessage(parts: {
     html: https
       ? lines.join('\n\n')
       : [...lines, escapeTelegramHtml(parts.action.url)].join('\n\n'),
-    button: https ? { text: parts.action.label, url: parts.action.url } : undefined,
+    // The button opens the page inside Telegram, as the Mini App (signed in there).
+    button: https
+      ? { text: parts.action.label, url: miniAppUrl(parts.action.url), webApp: true }
+      : undefined,
   };
 }
 
@@ -153,6 +171,68 @@ export async function sendBotMessage(
 }
 
 const ensured = new Map<string, Promise<boolean>>();
+
+/**
+ * The bot's setup, done by the site itself (on start, and before a sign-in):
+ * the webhook (see ensureWebhook) and the menu button that opens the Maktora
+ * Mini App at `<appUrl>/tg`. Only for an https address.
+ */
+export async function ensureBotSetup(
+  token: string,
+  appUrl: string,
+  secret: string,
+  fetchImpl: typeof fetch = fetch,
+): Promise<boolean> {
+  const hooked = await ensureWebhook(token, `${appUrl}/api/telegram/webhook`, secret, fetchImpl);
+  if (hooked) await ensureMenuButton(token, `${appUrl}/tg`, fetchImpl);
+  return hooked;
+}
+
+const menus = new Map<string, Promise<boolean>>();
+
+/** The "Maktora" button beside the message field opens the Mini App. */
+export function ensureMenuButton(
+  token: string,
+  url: string,
+  fetchImpl: typeof fetch = fetch,
+): Promise<boolean> {
+  if (!url.startsWith('https://')) return Promise.resolve(false);
+  const key = `${token}|${url}`;
+  const known = menus.get(key);
+  if (known) return known;
+  const attempt = (async () => {
+    try {
+      const call = (method: string, body: object) =>
+        fetchImpl(`${API}/bot${token}/${method}`, {
+          method: 'POST',
+          headers: { 'content-type': 'application/json' },
+          body: JSON.stringify(body),
+          signal: AbortSignal.timeout(10_000),
+          cache: 'no-store',
+        }).then(
+          async (r) =>
+            (await r.json().catch(() => ({}))) as {
+              ok?: boolean;
+              result?: { type?: string; web_app?: { url?: string } };
+            },
+        );
+      const current = await call('getChatMenuButton', {});
+      if (current.ok && current.result?.type === 'web_app' && current.result.web_app?.url === url)
+        return true;
+      const set = await call('setChatMenuButton', {
+        menu_button: { type: 'web_app', text: 'Maktora', web_app: { url } },
+      });
+      return Boolean(set.ok);
+    } catch {
+      return false;
+    }
+  })();
+  menus.set(key, attempt);
+  void attempt.then((ok) => {
+    if (!ok) menus.delete(key);
+  });
+  return attempt;
+}
 
 /**
  * Makes Telegram send the bot's messages to this site: sets the webhook if it

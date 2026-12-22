@@ -7,6 +7,7 @@ import type { Locale } from '@/i18n/routing';
 import { safeEqual } from '@/lib/security/hash';
 import type { createAdminClient } from '@/lib/supabase/admin';
 import { contactKeyboard, escapeTelegramHtml, REMOVE_KEYBOARD } from '@/lib/telegram/bot';
+import { telegramName } from '../telegram-identity';
 import {
   CODE_SECONDS,
   codeHash,
@@ -58,6 +59,8 @@ export interface BotDeps {
   phoneKey: Buffer | null;
   /** Shown in the welcome message, e.g. maktora.uz */
   siteName: string;
+  /** The site's address; with https the welcome carries a button that opens the Mini App. */
+  appUrl: string;
   now?: Date;
 }
 
@@ -69,17 +72,6 @@ function translator(locale: Locale) {
     messages: locale === 'en' ? en : uz,
     namespace: 'telegramBot',
   });
-}
-
-/** First and last name, without control characters, at most 128 characters. */
-export function telegramName(first?: string, last?: string): string | null {
-  const name = [first, last]
-    .filter((part): part is string => typeof part === 'string')
-    .join(' ')
-    .replace(/[\p{Cc}\p{Cf}]/gu, '')
-    .trim()
-    .slice(0, 128);
-  return name || null;
 }
 
 export async function handleBotUpdate(update: BotUpdate, deps: BotDeps): Promise<void> {
@@ -99,12 +91,20 @@ export async function handleBotUpdate(update: BotUpdate, deps: BotDeps): Promise
       escapeTelegramHtml(translator(locale)(key, { site: deps.siteName })),
       markup,
     );
+  // The welcome opens Maktora right here, as the Mini App.
+  const welcome = () => {
+    const t = translator(fallbackLocale);
+    const button = deps.appUrl.startsWith('https://')
+      ? { inline_keyboard: [[{ text: t('openApp'), web_app: { url: `${deps.appUrl}/tg` } }]] }
+      : undefined;
+    return deps.reply(chatId, escapeTelegramHtml(t('welcome', { site: deps.siteName })), button);
+  };
 
   // ── The person arrives from the site ──
   const start = typeof message.text === 'string' ? START.exec(message.text.trim()) : null;
   if (start) {
     const token = start[1];
-    if (!token) return void (await say(fallbackLocale, 'welcome'));
+    if (!token) return void (await welcome());
     const { data: login } = await deps.admin
       .from('telegram_logins')
       .select('id, telegram_id, locale')
@@ -179,5 +179,5 @@ export async function handleBotUpdate(update: BotUpdate, deps: BotDeps): Promise
   }
 
   // ── Anything else ──
-  await say(fallbackLocale, 'welcome');
+  await welcome();
 }

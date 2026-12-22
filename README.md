@@ -128,7 +128,8 @@ In **Authentication → Providers → Email** (or **Sign In / Providers**):
 **Telegram sign-in** appears once `TELEGRAM_BOT_TOKEN` and
 `TELEGRAM_BOT_USERNAME` are set: the person types their phone number, the
 Maktora bot confirms it and sends a code, and the code signs them in. The bot
-also sends their notifications. Telegram delivers the bot's messages only to an
+also sends their notifications, and opens Maktora inside Telegram as a Mini
+App (`/tg`), signed in from Telegram's launch data. Telegram delivers the bot's messages only to an
 https address, so it can be tried on the test site, not on localhost. Setup:
 docs/DEPLOYMENT.md, "Telegram".
 

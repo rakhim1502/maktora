@@ -2,7 +2,13 @@ import createIntlMiddleware from 'next-intl/middleware';
 import { NextRequest, NextResponse } from 'next/server';
 import { isProtectedPath } from '@/features/auth/routes';
 import { routing } from '@/i18n/routing';
-import { buildCsp, createNonce, needsNonce } from '@/lib/security/csp';
+import {
+  buildCsp,
+  createNonce,
+  isMiniAppEntry,
+  MINI_APP_FRAME_ANCESTORS,
+  needsNonce,
+} from '@/lib/security/csp';
 import { hasSupabaseAuthCookie, refreshSupabaseSession } from '@/lib/supabase/session';
 
 const intlMiddleware = createIntlMiddleware(routing);
@@ -38,6 +44,7 @@ export async function proxy(request: NextRequest) {
     nonce,
     supabaseUrl: process.env.NEXT_PUBLIC_SUPABASE_URL,
     dev: process.env.NODE_ENV === 'development',
+    frameAncestors: isMiniAppEntry(unprefixed) ? MINI_APP_FRAME_ANCESTORS : [],
   });
 
   const headers = new Headers(request.headers);
