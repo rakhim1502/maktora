@@ -1,5 +1,5 @@
-import { createClient } from '@supabase/supabase-js';
 import { expect, test } from '../e2e/fixtures';
+import { admin, createThrowaway, removeThrowaway, signIn, type Throwaway } from './support';
 
 /**
  * One sender and one recipient, for real, on the dev project. See
@@ -7,17 +7,7 @@ import { expect, test } from '../e2e/fixtures';
  * product's own "delete account" (and, if a step failed, by the service role).
  */
 
-const url = process.env.NEXT_PUBLIC_SUPABASE_URL!;
-const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY!;
-const ref = /^https:\/\/([a-z0-9]+)\.supabase\.co/u.exec(url ?? '')?.[1];
-if (!ref || !serviceKey) throw new Error('The live check needs the dev project in .env.local.');
-if (process.env.SUPABASE_PROJECT_REF && process.env.SUPABASE_PROJECT_REF !== ref)
-  throw new Error('NEXT_PUBLIC_SUPABASE_URL and SUPABASE_PROJECT_REF disagree; refusing to run.');
-
-const admin = createClient(url, serviceKey, { auth: { persistSession: false } });
-const stamp = Date.now().toString(36);
-const email = `maktora-live-${stamp}@example.com`;
-const password = `Live-${stamp}-${Math.random().toString(36).slice(2)}!`;
+let user: Throwaway;
 let userId: string | null = null;
 
 // A 2×2 PNG: enough for the browser to decode, redraw and re-encode.
@@ -27,37 +17,16 @@ const PNG = Buffer.from(
 );
 
 test.beforeAll(async () => {
-  const { data, error } = await admin.auth.admin.createUser({
-    email,
-    password,
-    email_confirm: true,
-    user_metadata: { display_name: 'Jonli Sinov', locale: 'uz' },
-  });
-  if (error) throw error;
-  userId = data.user.id;
+  user = await createThrowaway();
+  userId = user.id;
 });
 
-test.afterAll(async () => {
-  if (!userId) return;
-  // Only if the product's own deletion did not run: files, then the account.
-  const { data: still } = await admin.auth.admin.getUserById(userId);
-  if (!still.user) return;
-  const { data: letters } = await admin.from('letters').select('id').eq('owner_id', userId);
-  for (const letter of letters ?? []) {
-    const folder = `${userId}/${letter.id}`;
-    const { data: files } = await admin.storage.from('letter-media').list(folder);
-    if (files?.length)
-      await admin.storage.from('letter-media').remove(files.map((f) => `${folder}/${f.name}`));
-  }
-  await admin.auth.admin.deleteUser(userId);
-});
+// Only if the product's own deletion did not run.
+test.afterAll(async () => removeThrowaway(userId));
 
 test('write, seal, open, revoke and leave — on the real dev project', async ({ page, browser }) => {
   // Sign in.
-  await page.goto('/login');
-  await page.getByLabel('Email').fill(email);
-  await page.getByLabel('Parol', { exact: true }).fill(password);
-  await page.getByRole('button', { name: 'Kirish' }).click();
+  await signIn(page, user);
   await expect(page).toHaveURL(/\/dashboard$/u);
 
   // Write.

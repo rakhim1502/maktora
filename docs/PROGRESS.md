@@ -229,9 +229,14 @@ Status of each phase in the approved plan ([PHASE-0-AUDIT.md](PHASE-0-AUDIT.md))
 - Checks at the end of Phase 8 (2026-12-19): typecheck, lint, formatting and brand check clean; Vitest 421 passed; Playwright on a fresh production build 1,456 passed, 9 skipped, 0 failed; `pnpm test:live` on `maktora-dev` passed.
 - Not done, because it needs the owner's accounts: the Vercel project, the `maktora-prod` Supabase project, the domain and Resend. The plan's "dry run against a staging Supabase project" was done with `maktora-dev` standing in: a production build against it passed the whole live journey.
 
+## Testing on dev (2026-12-22)
+
+- Live checks extended (`tests/live/live-extras.spec.ts`): voice note and film, question lock, the whole ceremony, a written reply read on the desk, a scheduled letter before and after its time, and two-step sign-in. Small generated media fixtures live in `tests/live/fixtures/`.
+- **Fixed:** saving a lock bumped the letter's version on the server, but the studio kept the old one, so the next autosave was refused as "changed in another window" and sealing failed. The lock action now returns the new version, the studio adopts it, and pending autosaves finish before a lock is saved. The demo studio now bumps the version the same way, and the studio browser test edits a field after the lock, so this cannot come back unnoticed.
+
 ## Known issues and gaps
 
-- **Supabase Cloud: mostly verified.** All seven migrations are applied on `maktora-dev`. The live check covers sign-in, the studio, uploads, sealing, the recipient, revoking and account deletion. Not yet tried: sign-up and its email links (no email provider yet), the email hook, voice notes and films, locked letters and two-step sign-in on the real project. The `email_change` hook mapping must still be confirmed.
+- **Supabase Cloud: verified except email.** All seven migrations are applied on `maktora-dev`. `pnpm test:live` (2026-12-22, 4 tests) covers sign-in, the studio, photo, voice and film uploads, a question lock, a scheduled reveal, sealing, the full ceremony with the wax seal, a written reply, the desk, revoking, two-step sign-in with a real authenticator code, and account deletion. Not yet tried: sign-up and its email links, and the email hook (no email provider on dev yet). The `email_change` hook mapping must still be confirmed.
 - Favourites are kept on the device (localStorage) until accounts exist.
 - No brand photography yet: the hero frame and the featured template band use stand-ins.
 - Privacy and terms are short shells. The full legal text needs the owner's legal details.

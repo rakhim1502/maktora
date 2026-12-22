@@ -97,7 +97,8 @@ interface StudioContextValue {
   addPage: () => Promise<StudioPage | StudioFailure>;
   removePage: (pageId: string) => Promise<boolean>;
   setMedia: (update: (media: StudioMedia[]) => StudioMedia[]) => void;
-  setLock: (lock: LockSummary) => void;
+  /** Records a saved lock and the letter version the save produced. */
+  setLock: (lock: LockSummary, version: number) => void;
   /** Saves everything queued now; resolves true when nothing is left unsaved. */
   flush: () => Promise<boolean>;
   retry: () => void;
@@ -370,7 +371,10 @@ export function StudioProvider({
     setDraft((d) => ({ ...d, media: update(d.media) }));
   }, []);
 
-  const setLock = useCallback((lock: LockSummary) => setDraft((d) => ({ ...d, lock })), []);
+  const setLock = useCallback((lock: LockSummary, savedVersion: number) => {
+    version.current = Math.max(version.current, savedVersion);
+    setDraft((d) => ({ ...d, lock }));
+  }, []);
 
   const flush = useCallback(() => runSaveRef.current(), []);
 

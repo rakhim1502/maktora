@@ -246,12 +246,17 @@ In development:
 ### The live check (`pnpm test:live`)
 
 `pnpm test:e2e` runs without Supabase, through in-memory fixtures. `pnpm
-test:live` is the one run that uses the real dev project from `.env.local`: on a
-390 px phone it registers a throwaway confirmed account
-(`maktora-live-…@example.com`), writes a letter with a photo, seals it, opens
-the link as the recipient, sees the opening on the desk, revokes the link, and
-finally deletes the account through Settings, checking that the account and its
-files are gone. If a step fails, it still deletes what it created.
+test:live` is the one run that uses the real dev project from `.env.local`, on a
+390 px phone, with throwaway confirmed accounts (`maktora-live-…@example.com`):
+
+- `live-flow.spec.ts`: write a letter with a photo, seal it, open the link as
+  the recipient, see the opening on the desk, revoke the link, and delete the
+  account through Settings, checking that the account and its files are gone;
+- `live-extras.spec.ts`: a voice note and a film, a question lock, the full
+  ceremony with the wax seal, a written reply, a scheduled letter, and two-step
+  sign-in with a real authenticator code.
+
+Every account it creates is deleted, also when a step fails.
 
 It refuses to run if `SUPABASE_PROJECT_REF` does not match
 `NEXT_PUBLIC_SUPABASE_URL`, so it cannot be pointed at production by a mixed-up

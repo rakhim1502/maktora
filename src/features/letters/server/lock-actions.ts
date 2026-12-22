@@ -13,12 +13,14 @@ import { hashLockAnswer, hashLockPassword } from './secrets';
  * S07 "Qulf". Lock columns are not writable by users at all (column grants),
  * so this runs with the service role — AFTER proving, as the user, that the
  * letter is theirs and still unopened. Secrets are hashed here and never
- * returned; the answer is a summary the studio can show.
+ * returned; the answer is a summary the studio can show, with the letter's new
+ * version (every update to a letter bumps it), so the studio's next autosave
+ * is not mistaken for an edit from another window.
  */
 export async function saveLockAction(
   letterId: string,
   input: LockInput,
-): Promise<StudioResult<{ lock: LockSummary }>> {
+): Promise<StudioResult<{ lock: LockSummary; version: number }>> {
   if (!isSupabaseConfigured()) return failure('unavailable');
   const user = await getCurrentUser();
   if (!user) return failure('sessionExpired');
@@ -53,17 +55,21 @@ export async function saveLockAction(
   }
 
   if (lock.type === 'none') {
-    const { error } = await admin
+    const { data: updated, error } = await admin
       .from('letters')
       .update({ lock_type: 'none', password_hash: null, lock_question: null, lock_hint: null })
       .eq('id', letterId)
       .eq('owner_id', user.id)
-      .is('first_opened_at', null);
+      .is('first_opened_at', null)
+      .select('version')
+      .maybeSingle();
     if (error) return failure('generic');
+    if (!updated) return failure('frozen');
     await admin.from('letter_lock_answers').delete().eq('letter_id', letterId);
     return {
       ok: true,
       lock: { type: 'none', hasPassword: false, question: null, hint: null, answerCount: 0 },
+      version: updated.version,
     };
   }
 
@@ -79,23 +85,27 @@ export async function saveLockAction(
             lock_question: null,
             lock_hint: null,
           };
-    const { error } = await admin
+    const { data: updated, error } = await admin
       .from('letters')
       .update(update)
       .eq('id', letterId)
       .eq('owner_id', user.id)
-      .is('first_opened_at', null);
+      .is('first_opened_at', null)
+      .select('version')
+      .maybeSingle();
     if (error) return failure('generic');
+    if (!updated) return failure('frozen');
     await admin.from('letter_lock_answers').delete().eq('letter_id', letterId);
     return {
       ok: true,
       lock: { type: 'password', hasPassword: true, question: null, hint: null, answerCount: 0 },
+      version: updated.version,
     };
   }
 
   // Secret question.
   const hint = lock.hint?.trim() || null;
-  const { error } = await admin
+  const { data: updated, error } = await admin
     .from('letters')
     .update({
       lock_type: 'question',
@@ -105,8 +115,11 @@ export async function saveLockAction(
     })
     .eq('id', letterId)
     .eq('owner_id', user.id)
-    .is('first_opened_at', null);
+    .is('first_opened_at', null)
+    .select('version')
+    .maybeSingle();
   if (error) return failure('generic');
+  if (!updated) return failure('frozen');
 
   let answerCount: number;
   if (lock.answers !== undefined) {
@@ -133,5 +146,6 @@ export async function saveLockAction(
   return {
     ok: true,
     lock: { type: 'question', hasPassword: false, question: lock.question, hint, answerCount },
+    version: updated.version,
   };
 }

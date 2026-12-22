@@ -129,8 +129,10 @@ export function memoryPersistence(
                 answerCount: input.answers?.length ?? state.lock?.answerCount ?? 0,
               };
       state.lock = lock;
+      // As on the server, any change to the letter bumps its version.
+      state.version += 1;
       persist();
-      return { ok: true, lock };
+      return { ok: true, lock, version: state.version };
     },
     async requestUpload(_letterId, request) {
       await wait();

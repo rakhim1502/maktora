@@ -76,6 +76,12 @@ test('a sender writes, decorates, locks, previews and seals a letter', async ({ 
   await page.getByRole('button', { name: 'Qulfni saqlash' }).click();
   await expect(page.getByText('Qulf saqlandi')).toBeVisible();
   await expect(page.getByText(/1 ta javob saqlangan/)).toBeVisible();
+  // Saving a lock changes the letter's version; the next autosave must use the
+  // new one, not be mistaken for an edit from another window.
+  await page.getByLabel('Havola muddati').selectOption('after_30_days');
+  await expect(page.getByText('Xat ochiq bo‘lganidan 30 kun o‘tib havola yopiladi.')).toBeVisible();
+  await page.waitForTimeout(2500);
+  await expect(page.getByText(/boshqa oynada o‘zgartirildi/u)).toHaveCount(0);
   await next(page, 'Leyla ko‘zi bilan ko‘rish');
 
   // S08 · the recipient's moments, one at a time.

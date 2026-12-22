@@ -19,7 +19,11 @@ export interface StudioPersistence {
   addPage(letterId: string): Promise<StudioResult<{ id: string }>>;
   removePage(letterId: string, pageId: string): Promise<StudioResult>;
   saveSurprise(letterId: string, input: SurpriseInput | null): Promise<StudioResult>;
-  saveLock(letterId: string, input: LockInput): Promise<StudioResult<{ lock: LockSummary }>>;
+  /** Saving a lock changes the letter, so it answers with the letter's new version. */
+  saveLock(
+    letterId: string,
+    input: LockInput,
+  ): Promise<StudioResult<{ lock: LockSummary; version: number }>>;
   requestUpload(
     letterId: string,
     request: UploadRequest,

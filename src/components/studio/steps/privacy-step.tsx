@@ -36,7 +36,7 @@ function LockEditor({ disabled }: { disabled: boolean }) {
   const t = useTranslations('studio.privacy');
   const tErrors = useTranslations('studio.errors');
   const tAuth = useTranslations('auth');
-  const { draft, persistence, setLock } = useStudio();
+  const { draft, persistence, setLock, flush } = useStudio();
   const { name } = useLetterNames();
   const lock = draft.lock;
 
@@ -56,13 +56,16 @@ function LockEditor({ disabled }: { disabled: boolean }) {
     setSaving(true);
     setError(null);
     setSavedNote(false);
+    // Pending edits go first: the lock bumps the letter's version, and an
+    // autosave still carrying the old one would then look like a conflict.
+    await flush();
     const result = await persistence.saveLock(draft.id, input);
     setSaving(false);
     if (!result.ok) {
       setError(tErrors(result.code));
       return;
     }
-    setLock(result.lock);
+    setLock(result.lock, result.version);
     setPassword('');
     setAnswers([]);
     setChangingPassword(!result.lock.hasPassword);

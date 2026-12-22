@@ -342,6 +342,8 @@ describe('locks', () => {
       'letters:select',
       ok({ id: LETTER, lock_type: 'none', status: 'draft', first_opened_at: null }),
     );
+    // Every update to a letter bumps its version (database trigger).
+    state.admin.respond('letters:update', ok({ version: 8 }));
   });
 
   it('stores only an Argon2id hash of the password, never the password', async () => {
@@ -349,6 +351,7 @@ describe('locks', () => {
     expect(result).toEqual({
       ok: true,
       lock: { type: 'password', hasPassword: true, question: null, hint: null, answerCount: 0 },
+      version: 8,
     });
     const [update] = state.admin.find('letters', 'update');
     const stored = (update!.payload as { password_hash: string }).password_hash;
@@ -374,6 +377,7 @@ describe('locks', () => {
     expect(result).toMatchObject({
       ok: true,
       lock: { type: 'question', answerCount: 2, hint: null },
+      version: 8,
     });
     const rows = state.admin.find('letter_lock_answers', 'insert')[0]!.payload as {
       answer_hash: string;
@@ -382,6 +386,17 @@ describe('locks', () => {
     const hashes = rows.map((r) => r.answer_hash);
     expect(await verifyLockAnswer(hashes, 'SAMARQAND ')).toBe(true);
     expect(await verifyLockAnswer(hashes, 'Buxoro')).toBe(false);
+  });
+
+  it('answers with the letter’s new version, so the next autosave is not a conflict', async () => {
+    expect(await saveLockAction(LETTER, { type: 'none' })).toMatchObject({ ok: true, version: 8 });
+  });
+
+  it('refuses when the letter was opened between the check and the save', async () => {
+    state.admin = fakeSupabase();
+    state.admin.respond('letters:update', ok(null));
+    expect(await saveLockAction(LETTER, { type: 'none' })).toEqual({ ok: false, code: 'frozen' });
+    expect(state.admin.find('letter_lock_answers', 'delete')).toHaveLength(0);
   });
 
   it('refuses a lock on an opened letter, or someone else’s', async () => {
