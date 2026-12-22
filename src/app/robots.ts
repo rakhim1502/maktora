@@ -1,5 +1,5 @@
 import type { MetadataRoute } from 'next';
-import { getPublicEnv } from '@/lib/env';
+import { getPublicEnv, isTestSite } from '@/lib/env';
 
 /**
  * Search engines may read the public site, never anything private: letter
@@ -18,6 +18,8 @@ const PRIVATE = [
 ];
 
 export default function robots(): MetadataRoute.Robots {
+  // A test site is closed to search engines altogether.
+  if (isTestSite()) return { rules: { userAgent: '*', disallow: '/' } };
   const { NEXT_PUBLIC_APP_URL } = getPublicEnv();
   return {
     rules: {

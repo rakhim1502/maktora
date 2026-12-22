@@ -1,13 +1,14 @@
 import type { MetadataRoute } from 'next';
 import { routes, templateRoute } from '@/config/routes';
 import { getActiveTemplates } from '@/features/templates/catalog';
-import { getPublicEnv } from '@/lib/env';
+import { getPublicEnv, isTestSite } from '@/lib/env';
 
 /**
  * The public pages, in Uzbek (no prefix) with their English twins as
  * alternates. Nothing private: no letters, studio, desk or settings.
  */
 export default function sitemap(): MetadataRoute.Sitemap {
+  if (isTestSite()) return [];
   const { NEXT_PUBLIC_APP_URL: base } = getPublicEnv();
   const paths = [
     routes.home,

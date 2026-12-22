@@ -136,6 +136,15 @@ export function getEnabledOAuthProviders(): OAuthProvider[] {
   return providers;
 }
 
+/**
+ * A test site (MAKTORA_TEST_SITE=true), e.g. on *.vercel.app with the dev
+ * project's keys: closed to search engines, may run without email. Never set
+ * on the real launch (docs/DEPLOYMENT.md).
+ */
+export function isTestSite(): boolean {
+  return process.env.MAKTORA_TEST_SITE?.trim() === 'true';
+}
+
 /** Dev-only routes (component gallery). Off in production unless explicitly enabled. */
 export function areDevRoutesEnabled(): boolean {
   return process.env.NODE_ENV !== 'production' || process.env.ENABLE_DEV_ROUTES === 'true';

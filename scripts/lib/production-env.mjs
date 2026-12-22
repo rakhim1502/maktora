@@ -4,7 +4,17 @@
  *
  * Used by scripts/check-deploy.mjs (run in Vercel's production build) and by
  * tests/unit/production-env.test.ts.
+ *
+ * MAKTORA_TEST_SITE=true marks a test site (for example on *.vercel.app with
+ * the dev project's keys): email may be missing, and the site is closed to
+ * search engines (src/app/robots.ts, next.config.ts). Everything else is
+ * still enforced. The real launch must not have it (docs/DEPLOYMENT.md).
  */
+
+/** True when this deployment is a test site, not the real product. */
+export function isTestSite(env) {
+  return env.MAKTORA_TEST_SITE?.trim() === 'true';
+}
 
 const isHttpsUrl = (value) => {
   try {
@@ -91,14 +101,23 @@ export function checkProductionEnv(env) {
     }
   }
 
-  // Email: production never pretends to send.
-  if (
+  // Email: production never pretends to send. A test site may go without it.
+  const testSite = isTestSite(env);
+  if (testSite) {
+    warnings.push(
+      'MAKTORA_TEST_SITE is on: a test site, closed to search engines. Remove it for the real launch.',
+    );
+    if (!get('RESEND_API_KEY') || !get('EMAIL_FROM')) {
+      warnings.push('No email provider: this test site sends no emails (sign-up needs one).');
+    }
+  } else if (
     required('RESEND_API_KEY', 'every email Maktora sends') &&
     !get('RESEND_API_KEY').startsWith('re_')
   ) {
     errors.push('RESEND_API_KEY does not look like a Resend key (re_…).');
   }
   if (
+    !testSite &&
     required('EMAIL_FROM', 'the sender of every email') &&
     !/@[^@\s>]+\.[^@\s>]+/u.test(get('EMAIL_FROM'))
   ) {
@@ -106,7 +125,7 @@ export function checkProductionEnv(env) {
       'EMAIL_FROM must contain an address on your verified domain, e.g. "Maktora <letters@your-domain>".',
     );
   }
-  if (!get('SEND_EMAIL_HOOK_SECRET')) {
+  if (!testSite && !get('SEND_EMAIL_HOOK_SECRET')) {
     warnings.push(
       'SEND_EMAIL_HOOK_SECRET is not set: account emails come from Supabase (English only), not Maktora.',
     );

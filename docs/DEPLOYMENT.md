@@ -175,22 +175,24 @@ does:
 3. **Settings → General → Node.js Version:** 22.x or newer.
 4. **Settings → Environment Variables**, scope **Production**:
 
-   | Variable                        | Value                                                |
-   | ------------------------------- | ---------------------------------------------------- |
-   | `NEXT_PUBLIC_APP_URL`           | `https://<your-domain>` (no trailing slash)          |
-   | `NEXT_PUBLIC_SUPABASE_URL`      | the production Project URL                           |
-   | `NEXT_PUBLIC_SUPABASE_ANON_KEY` | the production anon / publishable key                |
-   | `SUPABASE_SERVICE_ROLE_KEY`     | the production service_role key (mark **Sensitive**) |
-   | `TOKEN_ENCRYPTION_KEY`          | from step 5 (Sensitive)                              |
-   | `UNLOCK_COOKIE_SECRET`          | from step 5 (Sensitive)                              |
-   | `CRON_SECRET`                   | from step 5 (Sensitive)                              |
-   | `RESEND_API_KEY`                | from step 4 (Sensitive)                              |
-   | `EMAIL_FROM`                    | from step 4                                          |
-   | `SEND_EMAIL_HOOK_SECRET`        | from step 3, once the hook exists (Sensitive)        |
-   | `CONTACT_EMAIL`                 | the atelier's inbox                                  |
+   | Variable                        | Value                                                            |
+   | ------------------------------- | ---------------------------------------------------------------- |
+   | `NEXT_PUBLIC_APP_URL`           | `https://<your-domain>` (no trailing slash)                      |
+   | `NEXT_PUBLIC_SUPABASE_URL`      | the production Project URL                                       |
+   | `NEXT_PUBLIC_SUPABASE_ANON_KEY` | the production anon / publishable key                            |
+   | `SUPABASE_SERVICE_ROLE_KEY`     | the production service_role key (mark **Sensitive**)             |
+   | `TOKEN_ENCRYPTION_KEY`          | from step 5 (Sensitive)                                          |
+   | `UNLOCK_COOKIE_SECRET`          | from step 5 (Sensitive)                                          |
+   | `CRON_SECRET`                   | from step 5 (Sensitive)                                          |
+   | `RESEND_API_KEY`                | from step 4 (Sensitive)                                          |
+   | `EMAIL_FROM`                    | from step 4                                                      |
+   | `SEND_EMAIL_HOOK_SECRET`        | from step 3, once the hook exists (Sensitive)                    |
+   | `CONTACT_EMAIL`                 | the atelier's inbox                                              |
+   | `ENABLE_EXPERIMENTAL_COREPACK`  | `1` (so Vercel installs with the pnpm version in `package.json`) |
 
-   Do **not** set `ENABLE_DEV_ROUTES`, `SUPABASE_DB_PASSWORD` or
-   `SUPABASE_PROJECT_REF` in Vercel: the app does not need them.
+   Do **not** set `ENABLE_DEV_ROUTES`, `MAKTORA_TEST_SITE`,
+   `SUPABASE_DB_PASSWORD` or `SUPABASE_PROJECT_REF` in Vercel for the real
+   launch: the app does not need them.
 
 5. Deploy. The build starts with `pnpm check:deploy`. On a production
    deployment it stops the build if anything above is missing or malformed:
@@ -272,6 +274,8 @@ Tick every line before announcing the site.
       (`curl -I https://<your-domain>`).
 - [ ] `/robots.txt` and `/sitemap.xml` use the real domain.
 - [ ] `/dev/components` returns 404.
+- [ ] `MAKTORA_TEST_SITE` is not set, and `/robots.txt` lists the sitemap
+      (a test site would say `Disallow: /`).
 - [ ] `/api/cron/deliver` without the secret answers 401.
 
 **A real journey, on a phone** (iPhone Safari and Android Chrome)
@@ -292,6 +296,44 @@ Tick every line before announcing the site.
 - [ ] Settings → Privacy: export downloads a file; deleting a test account
       removes it.
 - [ ] Vercel → Cron Jobs shows both jobs, and their last runs succeeded.
+
+## A test site before the launch (optional)
+
+Before the domain and the production project exist, the same Vercel project
+can serve a **test site** on its free `*.vercel.app` address, using the **dev**
+project (`maktora-dev`). It is for trying Maktora on real phones, not for real
+users: it sends no emails, so nobody can sign up there; existing dev accounts
+can sign in.
+
+1. Vercel → **Add New → Project**, import the repository. Before **Deploy**,
+   open **Environment Variables** and add (scope: Production):
+
+   | Variable                        | Value                                                    |
+   | ------------------------------- | -------------------------------------------------------- |
+   | `MAKTORA_TEST_SITE`             | `true`                                                   |
+   | `NEXT_PUBLIC_APP_URL`           | `https://<project-name>.vercel.app` (shown after import) |
+   | `NEXT_PUBLIC_SUPABASE_URL`      | from `.env.local` (dev)                                  |
+   | `NEXT_PUBLIC_SUPABASE_ANON_KEY` | from `.env.local` (dev)                                  |
+   | `SUPABASE_SERVICE_ROLE_KEY`     | from `.env.local` (dev), Sensitive                       |
+   | `TOKEN_ENCRYPTION_KEY`          | from `.env.local` (dev), Sensitive                       |
+   | `UNLOCK_COOKIE_SECRET`          | from `.env.local` (dev), Sensitive                       |
+   | `CRON_SECRET`                   | a new random value (step 5), Sensitive                   |
+   | `CONTACT_EMAIL`                 | from `.env.local`                                        |
+   | `ENABLE_EXPERIMENTAL_COREPACK`  | `1`                                                      |
+
+2. Deploy. `pnpm check:deploy` still checks every secret and the address; with
+   `MAKTORA_TEST_SITE=true` it allows the missing email and says so.
+3. If the address Vercel gave differs from `NEXT_PUBLIC_APP_URL`, correct the
+   variable and **Redeploy**.
+4. In the dev project's **Authentication → URL Configuration**, add
+   `https://<project-name>.vercel.app/**` to Redirect URLs.
+
+The test site is closed to search engines: `robots.txt` says `Disallow: /` and
+every response carries `X-Robots-Tag: noindex`. Its scheduled jobs run against
+the dev project, which is harmless.
+
+**For the real launch**, replace these variables with the production ones from
+step 6, and delete `MAKTORA_TEST_SITE`.
 
 ## Running it
 

@@ -19,12 +19,18 @@ const securityHeaders = [
   { key: 'Strict-Transport-Security', value: 'max-age=63072000; includeSubDomains; preload' },
 ];
 
+/** A test site (MAKTORA_TEST_SITE=true) asks search engines not to index anything. */
+const testSiteHeaders =
+  process.env.MAKTORA_TEST_SITE?.trim() === 'true'
+    ? [{ key: 'X-Robots-Tag', value: 'noindex, nofollow, noarchive' }]
+    : [];
+
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   reactStrictMode: true,
   async headers() {
     return [
-      { source: '/:path*', headers: securityHeaders },
+      { source: '/:path*', headers: [...securityHeaders, ...testSiteHeaders] },
       {
         // Recipient links carry a secret token in the path. Never leak it
         // through the Referer header, and never let it be indexed.

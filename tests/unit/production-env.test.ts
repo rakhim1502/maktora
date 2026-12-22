@@ -1,6 +1,6 @@
 import { randomBytes } from 'node:crypto';
 import { describe, expect, it } from 'vitest';
-import { checkProductionEnv } from '../../scripts/lib/production-env.mjs';
+import { checkProductionEnv, isTestSite } from '../../scripts/lib/production-env.mjs';
 
 const secret = () => randomBytes(32).toString('base64');
 
@@ -94,6 +94,36 @@ describe('production settings check', () => {
     for (const [name, value] of Object.entries(env)) {
       if (value.length > 8 && !['ENABLE_DEV_ROUTES'].includes(name))
         expect(text).not.toContain(value);
+    }
+  });
+
+  it('a test site may go without email, says so, and keeps every other rule', () => {
+    const env = {
+      ...complete(),
+      MAKTORA_TEST_SITE: 'true',
+      RESEND_API_KEY: '',
+      EMAIL_FROM: '',
+      SEND_EMAIL_HOOK_SECRET: '',
+    };
+    expect(isTestSite(env)).toBe(true);
+    const { errors, warnings } = checkProductionEnv(env);
+    expect(errors).toEqual([]);
+    expect(warnings.join(' ')).toContain('MAKTORA_TEST_SITE is on');
+    expect(warnings.join(' ')).toContain('sends no emails');
+
+    const weak = checkProductionEnv({ ...env, CRON_SECRET: 'short', ENABLE_DEV_ROUTES: 'true' });
+    expect(weak.errors.join(' ')).toMatch(/CRON_SECRET.*ENABLE_DEV_ROUTES/su);
+  });
+
+  it('only the exact value "true" makes a test site', () => {
+    for (const value of ['', 'false', 'yes', '1']) {
+      expect(isTestSite({ MAKTORA_TEST_SITE: value })).toBe(false);
+      const { errors } = checkProductionEnv({
+        ...complete(),
+        MAKTORA_TEST_SITE: value,
+        RESEND_API_KEY: '',
+      });
+      expect(errors.join(' ')).toContain('RESEND_API_KEY');
     }
   });
 });

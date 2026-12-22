@@ -234,6 +234,13 @@ Status of each phase in the approved plan ([PHASE-0-AUDIT.md](PHASE-0-AUDIT.md))
 - Live checks extended (`tests/live/live-extras.spec.ts`): voice note and film, question lock, the whole ceremony, a written reply read on the desk, a scheduled letter before and after its time, and two-step sign-in. Small generated media fixtures live in `tests/live/fixtures/`.
 - **Fixed:** saving a lock bumped the letter's version on the server, but the studio kept the old one, so the next autosave was refused as "changed in another window" and sealing failed. The lock action now returns the new version, the studio adopts it, and pending autosaves finish before a lock is saved. The demo studio now bumps the version the same way, and the studio browser test edits a field after the lock, so this cannot come back unnoticed.
 
+## Test site mode (2026-12-22)
+
+- `MAKTORA_TEST_SITE=true` lets the app run on a `*.vercel.app` address with the `maktora-dev` keys and no email provider, for trying it on a phone before the real launch. The deploy check then allows a missing Resend key (with a warning) but keeps every other rule.
+- A test site is closed to search engines: `/robots.txt` disallows everything, the sitemap is empty, and every response carries `X-Robots-Tag: noindex, nofollow, noarchive`. Verified on a production build.
+- Sign-up emails do not go out on a test site, so it is used with an account that already exists on `maktora-dev`.
+- Setup steps: docs/DEPLOYMENT.md, "A test site before the launch". Remove the variable for the real launch; the launch checklist says so.
+
 ## Known issues and gaps
 
 - **Supabase Cloud: verified except email.** All seven migrations are applied on `maktora-dev`. `pnpm test:live` (2026-12-22, 4 tests) covers sign-in, the studio, photo, voice and film uploads, a question lock, a scheduled reveal, sealing, the full ceremony with the wax seal, a written reply, the desk, revoking, two-step sign-in with a real authenticator code, and account deletion. Not yet tried: sign-up and its email links, and the email hook (no email provider on dev yet). The `email_change` hook mapping must still be confirmed.
@@ -241,7 +248,6 @@ Status of each phase in the approved plan ([PHASE-0-AUDIT.md](PHASE-0-AUDIT.md))
 - No brand photography yet: the hero frame and the featured template band use stand-ins.
 - Privacy and terms are short shells. The full legal text needs the owner's legal details.
 - The "most opened" sort in the collection is left out until real opening data exists.
-- No git commits yet.
 
 - The live preview beside each studio step still uses sketches; the full preview (S08) shows the real screens.
 - Emails have not been tried for real: no Resend key yet, so every email reports "not sent".
@@ -254,7 +260,7 @@ Status of each phase in the approved plan ([PHASE-0-AUDIT.md](PHASE-0-AUDIT.md))
 
 ## Next
 
-1. Commit the code and push it to a GitHub repository.
+1. Open the test site on Vercel (docs/DEPLOYMENT.md, "A test site before the launch") and try it on a phone.
 2. Create the accounts and follow docs/DEPLOYMENT.md: `maktora-prod` on Supabase (Pro), Resend with the domain, the Vercel project, the domain.
 3. Add a Resend key to the dev project too, and try a real sign-up and the account emails.
 4. Work through the launch checklist on a phone.

@@ -211,6 +211,7 @@ Every variable is documented in [`.env.example`](.env.example). In short:
 | `AUTH_GOOGLE_ENABLED`, `AUTH_APPLE_ENABLED`    | server     | Show the Google or Apple sign-in buttons. Only after configuring the provider                           |
 | `CRON_SECRET`                                  | **server** | Authenticates `/api/cron/*`. Empty means every call is refused                                          |
 | `RESEND_API_KEY`, `EMAIL_FROM`                 | **server** | Email. If missing, nothing is sent and the app says so                                                  |
+| `MAKTORA_TEST_SITE`                            | server     | `true` only on a test site: no indexing, email optional. Never on the real launch                       |
 | `ENABLE_DEV_ROUTES`                            | server     | Enables `/dev/*` (component gallery, demo studio) in a production build. Never in real production       |
 | `CONTACT_EMAIL`                                | server     | Atelier inbox. If empty, every contact action is hidden. Read at build time: redeploy after changing it |
 
